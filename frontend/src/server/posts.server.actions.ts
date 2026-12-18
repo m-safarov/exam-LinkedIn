@@ -1,40 +1,73 @@
 // OWNER: DEV 2 — Server Actions постов ленты, лайков и комментариев (/api/posts).
-'use server';
+"use server"
 
-import { api } from '@/lib/api';
-import type { Comment, Post, PostPayload, ToggleLikeResponse } from '@/types';
+import { refresh } from "next/cache"
+import { api } from "@/lib/api"
+import type { Comment, Post } from "@/types"
 
-// GET /api/posts — получить список всех постов для ленты
 export async function getPosts() {
-  return await api.get<Post[]>('/posts');
+  try {
+    return await api.get<Post[]>("/posts")
+  } catch {
+    return null
+  }
 }
 
-// POST /api/posts — создать новый пост (text и необязательный imageUrl)
-export async function createPost(data: PostPayload) {
-  return await api.post<Post>('/posts', data);
+export async function createPost(formData: FormData) {
+  try {
+    await api.post("/posts", {
+      text: formData.get("text"),
+      imageUrl: formData.get("imageUrl") ?? "",
+    })
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
 }
 
-// PUT /api/posts/:id — отредактировать свой пост
-export async function updatePost(id: number, data: Partial<PostPayload>) {
-  return await api.put<Post>(`/posts/${id}`, data);
+export async function updatePost(id: number, formData: FormData) {
+  try {
+    await api.put(`/posts/${id}`, {
+      text: formData.get("text"),
+      imageUrl: formData.get("imageUrl") ?? "",
+    })
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
 }
 
-// DELETE /api/posts/:id — удалить свой пост
 export async function deletePost(id: number) {
-  return await api.delete<{ message: string }>(`/posts/${id}`);
+  try {
+    await api.delete(`/posts/${id}`)
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
 }
 
-// POST /api/posts/:id/like — поставить или убрать лайк (toggle)
 export async function toggleLike(id: number) {
-  return await api.post<ToggleLikeResponse>(`/posts/${id}/like`);
+  try {
+    await api.post(`/posts/${id}/like`)
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
 }
 
-// GET /api/posts/:id/comments — получить комментарии к посту
 export async function getComments(id: number) {
-  return await api.get<Comment[]>(`/posts/${id}/comments`);
+  try {
+    return await api.get<Comment[]>(`/posts/${id}/comments`)
+  } catch {
+    return null
+  }
 }
 
-// POST /api/posts/:id/comments — добавить новый комментарий к посту
-export async function addComment(id: number, text: string) {
-  return await api.post<Comment>(`/posts/${id}/comments`, { text });
+export async function addComment(id: number, formData: FormData) {
+  try {
+    await api.post(`/posts/${id}/comments`, { text: formData.get("text") })
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
 }
