@@ -35,7 +35,7 @@ export default function RegisterPage() {
   return (
     <Card className="mx-auto my-8 max-w-[400px] gap-0 rounded-lg p-6 shadow-lg ring-0">
       <h1 className="text-3xl font-semibold text-black/90">Create account</h1>
-      <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+      <form method="post" onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <Label htmlFor="firstName" className="font-normal text-black/60">
             First name

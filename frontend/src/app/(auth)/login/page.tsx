@@ -43,7 +43,7 @@ export default function LoginPage() {
           </h1>
           <div className="mx-auto mt-6 max-w-[400px] lg:mx-0">
             {emailOpen ? (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <form method="post" onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
                   <Label htmlFor="email" className="font-normal text-black/60">
                     Адрес эл. почты

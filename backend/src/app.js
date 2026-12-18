@@ -16,12 +16,14 @@ import notificationsRoutes from './routes/notifications.js'; // DEV 2
 import errorHandler from './middleware/errorHandler.js';
 import httpLogger from './middleware/httpLogger.js';
 import logger from './logger.js';
+import { dataContext } from './utils/db.js';
 
 const app = express();
 
 app.use(httpLogger);
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3000' }));
 app.use(express.json());
+if (process.env.BLOB_READ_WRITE_TOKEN) app.use(dataContext);
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 

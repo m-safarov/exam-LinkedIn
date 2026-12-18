@@ -2,7 +2,6 @@
 import axios from 'axios';
 import { cookies } from 'next/headers';
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 export const TOKEN_KEY = 'token';
 
 // Тип ошибки API: обычный Error + HTTP-статус (400, 401, 404, 500 или 0)
@@ -17,10 +16,14 @@ export function createApiError(message: string, status: number): ApiError {
   return err;
 }
 
-const client = axios.create({ baseURL: API_URL });
+const client = axios.create();
 
 // Перед каждым запросом подставляем JWT-токен из cookie
 client.interceptors.request.use(async (config) => {
+  const backend = process.env.BACKEND_URL;
+  config.baseURL = backend
+    ? new URL('api/', backend.endsWith('/') ? backend : backend + '/').href
+    : process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
   const store = await cookies();
   const token = store.get(TOKEN_KEY)?.value;
   if (token) {
