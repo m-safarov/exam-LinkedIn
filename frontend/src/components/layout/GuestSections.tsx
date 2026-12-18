@@ -3,7 +3,8 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -12,6 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import PillSection, { type SectionLink } from '@/components/layout/PillSection';
 import { Button } from '@/components/ui/button';
+import type { AuthInput } from '@/types';
 
 const TOPICS: SectionLink[] = [
   { label: 'Career', href: 'https://www.linkedin.com/top-content/career/' },
@@ -281,7 +283,7 @@ function drawPassword(canvas: HTMLCanvasElement, motion: PasswordMotion) {
 
 interface GuestSectionsProps {
   mode: 'login' | 'register';
-  action: (data: FormData) => Promise<string | undefined>;
+  action: (data: AuthInput) => Promise<string | undefined>;
 }
 
 export default function GuestSections({ mode, action }: GuestSectionsProps) {
@@ -295,11 +297,15 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
   const [slide, setSlide] = useState(0);
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState('');
-  const [saving, setSaving] = useState(false);
+  const { register, handleSubmit, setFocus, formState } = useForm<AuthInput>();
+  const saving = formState.isSubmitting;
   const [length, setLength] = useState(0);
   const [motion, setMotion] = useState<PasswordMotion | null>(null);
   const success = motion?.success === true;
   const rejected = motion?.success === false;
+  const serverEmailError = error !== '' && (error === errors('Email is already registered') || error === errors('Invalid email address'));
+  const emailError = serverEmailError ? error : formState.errors.email?.message;
+  const passwordError = error && !serverEmailError ? error : formState.errors.password?.message;
   const faded = success ? 'pointer-events-none opacity-0' : 'opacity-100';
   const title = registering ? t('createAccount') : t('signInTitle');
   const done = registering ? t('accountCreated') : t('signedIn');
@@ -322,43 +328,32 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
     return () => window.clearTimeout(timer);
   }, [user, saving, success, router]);
 
-  function rejectPassword(input: HTMLInputElement, message: string) {
+  function rejectPassword(message: string) {
     setError(message);
-    setMotion({ success: false, count: input.value.length });
+    setMotion({ success: false, count: length });
     setVisible(false);
-    input.focus();
+    setFocus('password');
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (saving || success) return;
-    const input = event.currentTarget.querySelector('input[name="password"]');
-    if (!(input instanceof HTMLInputElement)) return;
-    const count = input.value.length;
-    if (count < 6) {
-      rejectPassword(input, t('short'));
-      return;
-    }
+  async function onSubmit(data: AuthInput) {
+    if (success) return;
 
     setError('');
     setMotion(null);
     setVisible(false);
-    setSaving(true);
     try {
-      const message = await action(new FormData(event.currentTarget));
+      const message = await action(data);
       if (message === errors('Wrong email or password')) {
-        rejectPassword(input, message);
+        rejectPassword(message);
         return;
       }
       if (message) {
         setError(message);
         return;
       }
-      setMotion({ success: true, count });
+      setMotion({ success: true, count: data.password.length });
     } catch {
       setError(t('noConnection'));
-    } finally {
-      setSaving(false);
     }
   }
 
@@ -373,7 +368,11 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
         </div>
         <form
           method="post"
-          onSubmit={handleSubmit}
+          noValidate
+          onSubmit={handleSubmit(onSubmit, (fields) => {
+            // Аниматсияи рад танҳо вақте, ки хато фақат дар парол аст
+            if (fields.password?.type === 'minLength' && !fields.email && !fields.firstName && !fields.lastName) rejectPassword(t('short'));
+          })}
           aria-busy={saving}
           inert={success}
           onInput={() => {
@@ -388,16 +387,18 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="flex min-w-0 flex-col gap-1">
                     <Label htmlFor="firstName">{t('firstName')}</Label>
-                    <Input id="firstName" name="firstName" autoComplete="given-name" required minLength={2} maxLength={50} className="px-3.5!" readOnly={saving} />
+                    <Input id="firstName" autoComplete="given-name" className="px-3.5!" readOnly={saving} aria-invalid={formState.errors.firstName !== undefined} {...register('firstName', { required: errors('First name is required'), minLength: { value: 2, message: errors('First name must be at least 2 characters') }, maxLength: { value: 50, message: errors('First name must be at most 50 characters') } })} />
+                    {formState.errors.firstName && <p role="alert" className="text-sm leading-5 text-red-600">{formState.errors.firstName.message}</p>}
                   </div>
                   <div className="flex min-w-0 flex-col gap-1">
                     <Label htmlFor="lastName">{t('lastName')}</Label>
-                    <Input id="lastName" name="lastName" autoComplete="family-name" required minLength={2} maxLength={50} className="px-3.5!" readOnly={saving} />
+                    <Input id="lastName" autoComplete="family-name" className="px-3.5!" readOnly={saving} aria-invalid={formState.errors.lastName !== undefined} {...register('lastName', { required: errors('Last name is required'), minLength: { value: 2, message: errors('Last name must be at least 2 characters') }, maxLength: { value: 50, message: errors('Last name must be at most 50 characters') } })} />
+                    {formState.errors.lastName && <p role="alert" className="text-sm leading-5 text-red-600">{formState.errors.lastName.message}</p>}
                   </div>
                 </div>
                 <div className="flex flex-col gap-1">
                   <Label htmlFor="headline">{t('headline')} <span className="font-normal text-slate-500">{t('optional')}</span></Label>
-                  <Input id="headline" name="headline" autoComplete="organization-title" placeholder={t('headlineExample')} maxLength={100} className="px-3.5!" readOnly={saving} />
+                  <Input id="headline" autoComplete="organization-title" placeholder={t('headlineExample')} maxLength={100} className="px-3.5!" readOnly={saving} {...register('headline')} />
                 </div>
               </>
             )}
@@ -405,8 +406,9 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
               <Label htmlFor="email">{t('email')}</Label>
               <div className="relative">
                 <Mail aria-hidden className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-slate-500" />
-                <Input type="email" id="email" name="email" autoComplete={registering ? 'email' : 'username'} placeholder="name@example.com" required className="pl-11! pr-3.5!" readOnly={saving} />
+                <Input type="email" id="email" autoComplete={registering ? 'email' : 'username'} placeholder="name@example.com" aria-invalid={emailError !== undefined} aria-describedby="email-note" className="pl-11! pr-3.5! aria-invalid:border-red-400! aria-invalid:ring-red-100!" readOnly={saving} {...register('email', { required: errors('Email is required'), pattern: { value: /^\S+@\S+\.\S+$/, message: errors('Invalid email address') } })} />
               </div>
+              <p id="email-note" role="status" className="text-sm leading-5 text-red-600 empty:hidden">{emailError}</p>
             </div>
           </div>
           <div className="flex flex-col gap-1">
@@ -416,24 +418,17 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
                 <LockKeyhole aria-hidden className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-slate-500" />
                 <Input
                   id="password"
-                  name="password"
                   type={visible ? 'text' : 'password'}
                   autoComplete={registering ? 'new-password' : 'current-password'}
-                  required
-                  minLength={6}
                   readOnly={saving}
                   aria-describedby="password-note"
                   aria-invalid={rejected}
                   className={`px-11! aria-invalid:border-red-400! aria-invalid:ring-red-100! ${visible ? '' : 'tracking-[3px]'}`}
-                  onInput={(event) => {
-                    setLength(event.currentTarget.value.length);
-                  }}
-                  onInvalid={(event) => {
-                    if (event.currentTarget.validity.tooShort && event.currentTarget.form?.querySelector(':invalid') === event.currentTarget) {
-                      event.preventDefault();
-                      rejectPassword(event.currentTarget, t('short'));
-                    }
-                  }}
+                  {...register('password', {
+                    required: errors('Password is required'),
+                    minLength: { value: 6, message: t('short') },
+                    onChange: (event) => setLength(event.target.value.length),
+                  })}
                 />
                 <Button
                   type="button"
@@ -464,12 +459,12 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
               )}
             </div>
             <div id="password-note" role="status" className={`min-h-5 text-sm leading-5 ${faded}`}>
-              {error && (
+              {passwordError && (
                 <p className={`text-sm text-red-600 ${rejected ? 'motion-safe:animate-[enter_150ms_ease-out_700ms_both] [--tw-enter-opacity:0]' : ''}`}>
-                  {error}
+                  {passwordError}
                 </p>
               )}
-              {!error && <p className={length >= 6 ? 'text-emerald-700' : 'text-slate-600'}>{hint}</p>}
+              {!passwordError && <p className={length >= 6 ? 'text-emerald-700' : 'text-slate-600'}>{hint}</p>}
             </div>
           </div>
           <Button

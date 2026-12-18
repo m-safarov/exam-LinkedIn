@@ -1,5 +1,5 @@
 // OWNER: DEV 2 — Main posts feed page (/feed) stub.
-import { BriefcaseBusiness, Newspaper, Users } from "lucide-react"
+import { Bookmark, BriefcaseBusiness, Newspaper, Users } from "lucide-react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { getTranslations } from "next-intl/server"
@@ -7,17 +7,27 @@ import CreatePost from "@/components/feed/CreatePost"
 import PostCard from "@/components/feed/PostCard"
 import ProfileCard from "@/components/profile/ProfileCard"
 import ProfileSidebar from "@/components/profile/ProfileSidebar"
+import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { getMe } from "@/server/auth.server.actions"
 import { getPosts } from "@/server/posts.server.actions"
 
-export default async function FeedPage() {
+interface FeedPageProps {
+  searchParams: Promise<{ page?: string; saved?: string }>
+}
+
+export default async function FeedPage({ searchParams }: FeedPageProps) {
+  const { page, saved } = await searchParams
   const t = await getTranslations("Feed")
   const user = await getMe()
   if (!user) redirect("/login")
 
-  const posts = await getPosts()
-  const ownPosts = posts?.filter((el) => el.authorId === user.id)
+  const allPosts = await getPosts()
+  const posts = saved ? allPosts?.filter((el) => el.bookmarked) : allPosts
+  // Дар як саҳифа 5 пост, «Бештар» боз 5-тои дигар мекушояд
+  const pageNumber = Number(page) || 1
+  const count = pageNumber * 5
+  const ownPosts = allPosts?.filter((el) => el.authorId === user.id)
   let likes = 0
   let comments = 0
   for (const post of ownPosts ?? []) {
@@ -46,6 +56,12 @@ export default async function FeedPage() {
             <Link href="/network"><Users /> {t("myNetwork")}</Link>
             <Link href="/jobs"><BriefcaseBusiness /> {t("findJobs")}</Link>
           </div>
+          <div className="border-t-[1px] border-gray-200 px-4 py-3 font-semibold">
+            <Link href={saved ? "/feed" : "/feed?saved=1"} className="flex items-center gap-2 hover:underline">
+              {saved ? <Newspaper className="size-4" /> : <Bookmark className="size-4" />}
+              {saved ? t("allPosts") : t("savedPosts")}
+            </Link>
+          </div>
         </Card>
       </aside>
       <div className="flex min-w-0 flex-col gap-4 lg:flex-1">
@@ -59,7 +75,12 @@ export default async function FeedPage() {
         )}
         {posts && posts.length > 0 && (
           <div className="flex min-w-0 flex-col gap-4">
-            {posts.map((el) => <PostCard key={el.id} post={el} />)}
+            {posts.slice(0, count).map((el) => <PostCard key={el.id} post={el} />)}
+            {posts.length > count && (
+              <Button asChild variant="outline" className="h-10 self-center rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50">
+                <Link href={saved ? `/feed?saved=1&page=${pageNumber + 1}` : `/feed?page=${pageNumber + 1}`} scroll={false}>{t("more")}</Link>
+              </Button>
+            )}
           </div>
         )}
       </div>

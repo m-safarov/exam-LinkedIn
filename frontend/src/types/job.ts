@@ -14,4 +14,5 @@ export interface Job {
   createdAt: string
   applicationsCount?: number
   applied?: boolean
+  saved?: boolean
 }

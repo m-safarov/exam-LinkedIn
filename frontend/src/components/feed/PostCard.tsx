@@ -2,9 +2,10 @@
 "use client"
 
 import Link from "next/link"
-import { MessageSquareText, Pencil, ThumbsUp, Trash2 } from "lucide-react"
+import { Bookmark, MessageSquareText, Pencil, Repeat2, ThumbsUp, Trash2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState, type FormEvent, type KeyboardEvent } from "react"
+import { toast } from "sonner"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
 import Modal from "@/components/ui/Modal"
 import { Button } from "@/components/ui/button"
@@ -14,7 +15,7 @@ import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { useAuth } from "@/hooks/useAuth"
-import { addComment, deletePost, getComments, toggleLike, updatePost } from "@/server/posts.server.actions"
+import { addComment, deletePost, getComments, toggleBookmark, toggleLike, toggleRepost, updatePost } from "@/server/posts.server.actions"
 import type { Comment, Post } from "@/types"
 
 interface PostCardProps {
@@ -45,6 +46,7 @@ export default function PostCard({ post }: PostCardProps) {
     setSaving(false)
     if (message) return setError(message)
 
+    toast.success(common("saved"))
     closeModal()
   }
 
@@ -61,6 +63,7 @@ export default function PostCard({ post }: PostCardProps) {
     setSaving(false)
     if (message) return setError(message)
 
+    toast.success(common("deleted"))
     closeModal()
   }
 
@@ -94,13 +97,15 @@ export default function PostCard({ post }: PostCardProps) {
           </div>
           {isOwner && (
             <div className="flex shrink-0">
-              <Button
-                type="button" variant="ghost" size="icon-lg" aria-label={t("editPost")}
-                className="rounded-full text-black/60"
-                onClick={() => setModal("edit")}
-              >
-                <Pencil className="size-[20px]" />
-              </Button>
+              {!post.repost && (
+                <Button
+                  type="button" variant="ghost" size="icon-lg" aria-label={t("editPost")}
+                  className="rounded-full text-black/60"
+                  onClick={() => setModal("edit")}
+                >
+                  <Pencil className="size-[20px]" />
+                </Button>
+              )}
               <Button
                 type="button" variant="ghost" size="icon-lg" aria-label={t("deletePost")}
                 className="rounded-full text-black/60 hover:bg-red-50 hover:text-red-700"
@@ -111,7 +116,22 @@ export default function PostCard({ post }: PostCardProps) {
             </div>
           )}
         </div>
-        <p className="text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90">{post.text}</p>
+        {post.repost && (
+          <>
+            <p className="flex items-center gap-2 text-sm text-black/60"><Repeat2 className="size-4" /> {t("repostedPost")}</p>
+            <div className="flex min-w-0 flex-col gap-3 rounded-lg border border-gray-300 p-3">
+              {post.repost.author && (
+                <Link href={`/profile/${post.repost.authorId}`} className="flex items-center gap-3 hover:text-[#0a66c2]!">
+                  <ProfileAvatar user={post.repost.author} size="sm" />
+                  <h3 className="text-base font-semibold wrap-anywhere">{post.repost.author.firstName} {post.repost.author.lastName}</h3>
+                </Link>
+              )}
+              <p className="text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90">{post.repost.text}</p>
+              {post.repost.imageUrl && <img src={post.repost.imageUrl} alt={t("postImage")} className="max-h-[65dvh] w-full rounded-lg bg-gray-50 object-contain" />}
+            </div>
+          </>
+        )}
+        {post.text && <p className="text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90">{post.text}</p>}
         {post.imageUrl && <img src={post.imageUrl} alt={t("postImage")} className="max-h-[65dvh] w-full rounded-lg bg-gray-50 object-contain" />}
         <PostActions post={post} commentsOpen={comments !== null} onComment={handleComment} />
         {commentError && <p role="alert" className="text-sm text-red-600">{commentError}</p>}
@@ -177,9 +197,11 @@ interface PostActionsProps {
 
 function PostActions({ post, commentsOpen, onComment }: PostActionsProps) {
   const t = useTranslations("Feed")
+  const common = useTranslations("Common")
   const { user } = useAuth()
   const [liking, setLiking] = useState(false)
   const [commenting, setCommenting] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
   const liked = user ? post.likes.includes(user.id) : false
 
@@ -191,6 +213,26 @@ function PostActions({ post, commentsOpen, onComment }: PostActionsProps) {
     if (message) setError(message)
   }
 
+  const handleRepost = async () => {
+    setError("")
+    setSaving(true)
+    const message = await toggleRepost(post.id)
+    setSaving(false)
+    if (message) return setError(message)
+
+    toast.success(post.reposted ? t("repostRemoved") : t("repostAdded"))
+  }
+
+  const handleBookmark = async () => {
+    setError("")
+    setSaving(true)
+    const message = await toggleBookmark(post.id)
+    setSaving(false)
+    if (message) return setError(message)
+
+    toast.success(post.bookmarked ? t("bookmarkRemoved") : t("bookmarkAdded"))
+  }
+
   const handleComment = async () => {
     setCommenting(true)
     await onComment()
@@ -200,7 +242,7 @@ function PostActions({ post, commentsOpen, onComment }: PostActionsProps) {
   return (
     <div>
       <Separator />
-      <div className="grid grid-cols-2 gap-2 pt-2 [&>button]:h-10 [&>button]:gap-2 [&>button]:rounded-full [&>button]:px-2 [&>button]:text-sm! [&>button]:font-semibold!">
+      <div className="grid grid-cols-4 gap-1 pt-2 [&>button]:h-13 [&>button]:min-w-0 [&>button]:flex-col [&>button]:gap-1 [&>button]:rounded-lg [&>button]:px-0 [&>button]:text-xs! [&>button]:font-semibold! sm:gap-2 sm:[&>button]:h-10 sm:[&>button]:flex-row sm:[&>button]:gap-2 sm:[&>button]:rounded-full">
         <Button type="button" variant="ghost" className={liked ? "group bg-blue-50 text-[#0a66c2]! [&_svg]:fill-blue-200" : "group text-black/60"} aria-pressed={liked} disabled={liking} onClick={handleLike}>
           <ThumbsUp className="size-[20px] motion-safe:transition-transform motion-safe:group-hover:scale-110" />
           {t("like")} {post.likes.length}
@@ -208,6 +250,14 @@ function PostActions({ post, commentsOpen, onComment }: PostActionsProps) {
         <Button type="button" variant="ghost" className="text-black/60 aria-expanded:bg-blue-50 aria-expanded:text-[#0a66c2]" aria-expanded={commentsOpen} disabled={commenting} onClick={handleComment}>
           <MessageSquareText className="size-[20px]" />
           {t("comment")} {post.commentsCount > 0 && post.commentsCount}
+        </Button>
+        <Button type="button" variant="ghost" className="text-black/60 aria-pressed:bg-blue-50 aria-pressed:text-[#0a66c2]" aria-pressed={post.reposted} disabled={saving} onClick={handleRepost}>
+          <Repeat2 className="size-[20px]" />
+          {t("repost")} {post.repostsCount > 0 && post.repostsCount}
+        </Button>
+        <Button type="button" variant="ghost" className="text-black/60 aria-pressed:bg-blue-50 aria-pressed:text-[#0a66c2] aria-pressed:[&_svg]:fill-current" aria-pressed={post.bookmarked} disabled={saving} onClick={handleBookmark}>
+          <Bookmark className="size-[20px]" />
+          {common("save")}
         </Button>
       </div>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}

@@ -134,14 +134,38 @@ input, textarea, select { font: inherit; padding: 8px 10px; border: 1px solid va
 }
 
 .dark {
+  color-scheme: dark;
+  --bg: #111518;
+  --text: #e9eaec;
+  /* Рангҳои Tailwind: ҳамон классҳо дар темаи торик ранги дигар мегиранд */
+  --color-white: #1d2226;
+  --color-black: #fff;
+  --color-gray-50: #262c31;
+  --color-gray-100: #2d343a;
+  --color-gray-200: #363e45;
+  --color-gray-300: #434c54;
+  --color-gray-400: #77828b;
+  --color-gray-500: #a5aeb6;
+  --color-slate-50: #262c31;
+  --color-slate-100: #2d343a;
+  --color-slate-200: #363e45;
+  --color-slate-500: #a5aeb6;
+  --color-slate-600: #b6bec5;
+  --color-blue-50: #1c2f42;
+  --color-blue-100: #24415c;
+  --color-blue-200: #3b6d99;
+  --color-red-50: #3a2022;
+  --color-red-600: #ff8a80;
+  --color-green-50: #17301f;
+  --color-green-800: #8bdca4;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --card: #1d2226;
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
+  --popover: #1d2226;
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
+  --primary: #0a66c2;
+  --primary-foreground: #fff;
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -177,4 +201,20 @@ input, textarea, select { font: inherit; padding: 8px 10px; border: 1px solid va
   html {
     @apply font-sans;
   }
+}
+
+/* Темаи торик: матни сафед сафед мемонад, кабуди LinkedIn равшантар мешавад.
+   Layer base пеш аз utilities аст, бинобар ин !important аз классҳои бо "!" боло меистад */
+@layer base {
+  .dark :is(.text-white, .text-white\!) { color: #fff !important; }
+  .dark :is(.text-\[\#0a66c2\], .text-\[\#0a66c2\]\!, .text-\[\#004182\]),
+  .dark [class*="hover:text-[#0a66c2]"]:hover,
+  .dark [class*="focus:text-[#0a66c2]"]:focus,
+  .dark [class*="aria-pressed:text-[#0a66c2]"][aria-pressed="true"],
+  .dark [class*="aria-expanded:text-[#0a66c2]"][aria-expanded="true"],
+  .dark [class*="data-[state=open]:text-[#0a66c2]"][data-state="open"],
+  .dark [class*="[&_strong]:text-[#0a66c2]"] strong { color: #71b7fb !important; }
+  .dark .border-\[\#0a66c2\] { border-color: #71b7fb !important; }
+  .dark .bg-\[\#edf3f8\] { background-color: #24415c !important; }
+  .dark .bg-black\/45 { background-color: rgb(0 0 0 / 65%) !important; }
 }

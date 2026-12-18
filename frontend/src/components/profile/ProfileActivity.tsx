@@ -14,7 +14,10 @@ interface ProfileActivityProps {
 export default function ProfileActivity({ posts, profile, isOwner }: ProfileActivityProps) {
   const t = useTranslations("Profile")
   const common = useTranslations("Common")
-  const activity = posts?.filter((el) => el.authorId === profile.id)
+  // Саҳифаи лента, ки пост дар он меистад (5 пост дар як саҳифа)
+  const activity = posts
+    ?.map((el, index) => ({ ...el, page: Math.ceil((index + 1) / 5) }))
+    .filter((el) => el.authorId === profile.id)
 
   return (
     <Card id="activity" className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 [scroll-margin-top:120px] md:p-6">
@@ -36,10 +39,10 @@ export default function ProfileActivity({ posts, profile, isOwner }: ProfileActi
         <ul className="divide-y divide-gray-200">
           {activity.slice(0, 3).map((el) => (
             <li key={el.id} className="flex gap-3 py-4 last:pb-0">
-              <Link href={`/feed#post-${el.id}`} className="flex w-full min-w-0 items-center gap-3 hover:text-[#0a66c2]!">
-                {el.imageUrl && <img src={el.imageUrl} alt="" className="size-16 shrink-0 rounded-lg object-cover" />}
+              <Link href={`/feed?page=${el.page}#post-${el.id}`} className="flex w-full min-w-0 items-center gap-3 hover:text-[#0a66c2]!">
+                {(el.repost ?? el).imageUrl && <img src={(el.repost ?? el).imageUrl} alt="" className="size-16 shrink-0 rounded-lg object-cover" />}
                 <div className="min-w-0">
-                  <p className="line-clamp-2 text-sm leading-6 wrap-anywhere">{el.text}</p>
+                  <p className="line-clamp-2 text-sm leading-6 wrap-anywhere">{(el.repost ?? el).text}</p>
                   <p className="mt-1 text-xs text-black/60">
                     {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
                     {el.likes.length > 0 && ` · ${t("likes", { count: el.likes.length })}`}

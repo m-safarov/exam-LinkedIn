@@ -55,6 +55,24 @@ export async function toggleLike(id: number) {
   }
 }
 
+export async function toggleRepost(id: number) {
+  try {
+    await api.post(`/posts/${id}/repost`)
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
+}
+
+export async function toggleBookmark(id: number) {
+  try {
+    await api.post(`/posts/${id}/bookmark`)
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
+}
+
 export async function getComments(id: number) {
   try {
     return await api.get<Comment[]>(`/posts/${id}/comments`)

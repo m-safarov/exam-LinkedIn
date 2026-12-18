@@ -1,7 +1,7 @@
 // OWNER: DEV 1 — Profile header displaying user name, headline, location, and about summary.
 "use client"
 
-import { Building2, CalendarDays, GraduationCap, MapPin } from "lucide-react"
+import { Building2, CalendarDays, GraduationCap, MapPin, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -47,6 +47,10 @@ export default function ProfileHeader({ profile, isOwner }: ProfileHeaderProps) 
                   <CalendarDays className="size-4 shrink-0" />
                   {t("joined", { date: new Date(profile.createdAt).toLocaleDateString(common("dateLocale"), { month: "long", year: "numeric", timeZone: "UTC" }) })}
                 </p>
+                <p className="flex items-center gap-1.5">
+                  <Users className="size-4 shrink-0" />
+                  {t("connections", { count: profile.connectionsCount ?? 0 })} · {t("followers", { count: profile.followersCount ?? 0 })}
+                </p>
               </div>
             </div>
             <div className="flex flex-col gap-2 text-sm font-medium text-black/90 empty:hidden md:w-[32%] md:shrink-0">
@@ -54,7 +58,7 @@ export default function ProfileHeader({ profile, isOwner }: ProfileHeaderProps) 
               {education && <p className="flex items-center gap-2"><GraduationCap className="shrink-0 text-black/60" />{education.school}</p>}
             </div>
           </div>
-          <ProfileActions key={profile.id} profileId={profile.id} isOwner={isOwner} onEdit={() => setEditOpen(true)} />
+          <ProfileActions key={profile.id} profile={profile} isOwner={isOwner} onEdit={() => setEditOpen(true)} />
         </div>
       </Card>
       {(profile.about || isOwner) && (

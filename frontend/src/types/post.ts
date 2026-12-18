@@ -12,6 +12,11 @@ export interface Post {
   createdAt: string
   updatedAt: string
   author?: UserSummary | null
+  repostId?: number
+  repost: Post | null
+  repostsCount: number
+  reposted: boolean
+  bookmarked: boolean
 }
 
 export interface PostPayload {

@@ -1,7 +1,7 @@
-// OWNER: DEV 1 — Search form for querying jobs by keyword.
+// OWNER: DEV 1 — Search form and filters (type, location, saved) for jobs.
 "use client"
 
-import { Search } from "lucide-react"
+import { Bookmark, Search } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useRouter } from "next/navigation"
 import { useEffect, useState, type FormEvent } from "react"
@@ -10,14 +10,29 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { getRecent, removeRecent, saveRecent } from "@/server/users.server.actions"
 
 interface JobFiltersProps {
   q: string
+  type: string
+  location: string
+  saved: boolean
+  types: string[]
+  locations: string[]
 }
 
-export default function JobFilters({ q }: JobFiltersProps) {
+// Як филтрро иваз мекунад, филтрҳои дигар дар URL мемонанд
+function getUrl(name: string, value: string) {
+  const params = new URLSearchParams(window.location.search)
+  if (value) params.set(name, value)
+  if (!value) params.delete(name)
+  return `/jobs?${params}`
+}
+
+export default function JobFilters({ q, type, location, saved, types, locations }: JobFiltersProps) {
   const t = useTranslations("Jobs")
+  const typeText = useTranslations("JobTypes")
   const router = useRouter()
   const [query, setQuery] = useState(q)
   const [recent, setRecent] = useState<string[]>([])
@@ -28,7 +43,7 @@ export default function JobFilters({ q }: JobFiltersProps) {
     if (!text) return
 
     const timer = setTimeout(async () => {
-      router.push(`/jobs?q=${encodeURIComponent(text)}`)
+      router.push(getUrl("q", text))
       setRecent(await saveRecent("jobs", text))
     }, 1000)
 
@@ -37,7 +52,7 @@ export default function JobFilters({ q }: JobFiltersProps) {
 
   const onType = (value: string) => {
     setQuery(value)
-    if (!value) router.replace("/jobs")
+    if (!value) router.replace(getUrl("q", ""))
   }
 
   const onSearchFocus = async () => {
@@ -50,7 +65,7 @@ export default function JobFilters({ q }: JobFiltersProps) {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    router.push(`/jobs?q=${encodeURIComponent(query.trim())}`)
+    router.push(getUrl("q", query.trim()))
   }
 
   return (
@@ -78,6 +93,40 @@ export default function JobFilters({ q }: JobFiltersProps) {
             {t("search")}
           </Button>
         </form>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Select value={type || "all"} onValueChange={(value) => router.push(getUrl("type", value === "all" ? "" : value))}>
+          <SelectTrigger aria-label={t("type")} className="h-10! rounded-full border-gray-300 px-4 text-sm!">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent position="popper" className="border border-gray-300 bg-white p-1 ring-0">
+            <SelectItem value="all" className="h-10 px-3 focus:bg-blue-50 focus:text-[#0a66c2]">{t("allTypes")}</SelectItem>
+            {types.map((el) => (
+              <SelectItem key={el} value={el} className="h-10 px-3 focus:bg-blue-50 focus:text-[#0a66c2]">{typeText(el)}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={location || "all"} onValueChange={(value) => router.push(getUrl("location", value === "all" ? "" : value))}>
+          <SelectTrigger aria-label={t("location")} className="h-10! rounded-full border-gray-300 px-4 text-sm!">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent position="popper" className="border border-gray-300 bg-white p-1 ring-0">
+            <SelectItem value="all" className="h-10 px-3 focus:bg-blue-50 focus:text-[#0a66c2]">{t("allLocations")}</SelectItem>
+            {locations.map((el) => (
+              <SelectItem key={el} value={el} className="h-10 px-3 focus:bg-blue-50 focus:text-[#0a66c2]">{el}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Button
+          type="button"
+          variant="outline"
+          aria-pressed={saved}
+          className="h-10 rounded-full border-gray-300 px-4 text-sm! aria-pressed:border-[#0a66c2] aria-pressed:bg-blue-50 aria-pressed:text-[#0a66c2] aria-pressed:[&_svg]:fill-current"
+          onClick={() => router.push(getUrl("saved", saved ? "" : "1"))}
+        >
+          <Bookmark />
+          {t("savedJobs")}
+        </Button>
       </div>
     </Card>
   )

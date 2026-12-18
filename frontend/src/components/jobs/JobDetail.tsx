@@ -3,6 +3,7 @@ import { Building2, MapPin, Users } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { Badge } from "@/components/ui/badge"
 import ApplyButton from "@/components/jobs/ApplyButton"
+import SaveButton from "@/components/jobs/SaveButton"
 import { Card } from "@/components/ui/card"
 import type { Job } from "@/types"
 
@@ -21,6 +22,7 @@ export default function JobDetail({ job }: JobDetailProps) {
           {job.logoUrl ? <img src={job.logoUrl} alt="" className="size-full object-cover" /> : <Building2 />}
         </div>
         <p className="min-w-0 text-base font-semibold wrap-anywhere text-black/90">{job.company}</p>
+        <SaveButton job={job} />
       </div>
       <h1 className="mt-4 text-2xl font-semibold wrap-anywhere text-black/90">{job.title}</h1>
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-black/60">

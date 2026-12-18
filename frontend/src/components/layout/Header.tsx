@@ -13,11 +13,13 @@ import {
   Laptop,
   LogOut,
   MessageCircleMore,
+  Moon,
   Newspaper,
   Puzzle,
   Rocket,
   Search,
   SquarePlay,
+  Sun,
   Users,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -54,9 +56,10 @@ const GUEST_LINKS = [
 
 interface ProfileMenuProps {
   user: User;
+  dark: boolean;
 }
 
-function ProfileMenu({ user }: ProfileMenuProps) {
+function ProfileMenu({ user, dark }: ProfileMenuProps) {
   const t = useTranslations('Nav');
   const router = useRouter();
   // Открыто ли выпадающее меню под аватаркой
@@ -67,6 +70,12 @@ function ProfileMenu({ user }: ProfileMenuProps) {
     setMenuOpen(false);
     await logout();
     router.push('/login');
+  };
+
+  // Тема меняется так же, как язык: cookie и обновление страницы
+  const onTheme = () => {
+    document.cookie = `theme=${dark ? 'light' : 'dark'}; path=/`;
+    router.refresh();
   };
 
   return (
@@ -113,6 +122,9 @@ function ProfileMenu({ user }: ProfileMenuProps) {
             <Link href="/network" onClick={() => setMenuOpen(false)}><Users /> {t('myNetwork')}</Link>
             <Link href="/jobs" onClick={() => setMenuOpen(false)}><BriefcaseBusiness /> {t('jobs')}</Link>
           </div>
+          <Button type="button" variant="ghost" className="h-10 w-full justify-start gap-3 text-sm!" onClick={onTheme}>
+            {dark ? <Sun /> : <Moon />} {dark ? t('lightMode') : t('darkMode')}
+          </Button>
           <Button type="button" variant="ghost" className="h-10 w-full justify-start gap-3 text-sm!" onClick={onLogout}>
             <LogOut /> {t('logout')}
           </Button>
@@ -123,7 +135,11 @@ function ProfileMenu({ user }: ProfileMenuProps) {
 }
 
 // Общая шапка сайта: для гостя показывает Login/Register, для вошедшего — поиск, навигацию и аватар-меню
-export default function Header() {
+interface HeaderProps {
+  dark: boolean;
+}
+
+export default function Header({ dark }: HeaderProps) {
   const t = useTranslations('Nav');
   const { user } = useAuth();
   // Текущий URL, чтобы подсвечивать активную вкладку классом active
@@ -222,7 +238,7 @@ export default function Header() {
             </nav>
 
             <SelectLanguage />
-            <ProfileMenu key={pathname} user={user} />
+            <ProfileMenu key={pathname} user={user} dark={dark} />
           </>
         ) : (
           <>

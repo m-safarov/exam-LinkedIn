@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl"
 import ProfileCard from "@/components/profile/ProfileCard"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { useAuth } from "@/hooks/useAuth"
 import { sendRequest } from "@/server/connections.server.actions"
 import type { User } from "@/types"
 
@@ -17,7 +18,7 @@ interface SearchResultsProps {
 export default function SearchResults({ users }: SearchResultsProps) {
   const t = useTranslations("Search")
   const common = useTranslations("Common")
-  const [pendingIds, setPendingIds] = useState<number[]>([])
+  const { user } = useAuth()
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
 
@@ -26,9 +27,6 @@ export default function SearchResults({ users }: SearchResultsProps) {
     const message = await sendRequest(id)
     setSaving(false)
     setError(message ?? "")
-    if (message) return
-
-    setPendingIds([...pendingIds, id])
   }
 
   return (
@@ -45,16 +43,18 @@ export default function SearchResults({ users }: SearchResultsProps) {
               [&_p]:whitespace-normal [&_p]:wrap-anywhere"
           >
             <ProfileCard user={el} />
-            <Button
-              type="button"
-              variant="outline"
-              disabled={saving || pendingIds.includes(el.id)}
-              className="ml-[60px] h-10 self-start rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50 sm:ml-0 sm:self-center"
-              onClick={() => handleConnect(el.id)}
-            >
-              <UserPlus />
-              {pendingIds.includes(el.id) ? common("pending") : common("connect")}
-            </Button>
+            {el.id !== user?.id && el.connection?.status !== "accepted" && (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={saving || el.connection !== undefined}
+                className="ml-[60px] h-10 self-start rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50 sm:ml-0 sm:self-center"
+                onClick={() => handleConnect(el.id)}
+              >
+                <UserPlus />
+                {el.connection ? common("pending") : common("connect")}
+              </Button>
+            )}
           </li>
         ))}
       </ul>

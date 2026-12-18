@@ -1,7 +1,7 @@
 // OWNER: DEV 1 — Job summary card linking to /jobs/[id].
 import Link from "next/link"
 import { useTranslations } from "next-intl"
-import { Building2, ChevronRight } from "lucide-react"
+import { Bookmark, Building2, ChevronRight } from "lucide-react"
 import type { Job } from "@/types"
 
 interface JobCardProps {
@@ -9,6 +9,7 @@ interface JobCardProps {
 }
 
 export default function JobCard({ job }: JobCardProps) {
+  const t = useTranslations("Jobs")
   const common = useTranslations("Common")
 
   return (
@@ -29,6 +30,7 @@ export default function JobCard({ job }: JobCardProps) {
           {new Date(job.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
         </time>
       </div>
+      {job.saved && <Bookmark aria-label={t("saved")} className="size-5 shrink-0 fill-current text-[#0a66c2]" />}
       <ChevronRight className="size-5 shrink-0 text-black/60 group-hover:text-[#0a66c2]" />
     </Link>
   )

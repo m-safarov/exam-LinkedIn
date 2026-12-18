@@ -2,7 +2,9 @@
 "use client"
 
 import { useTranslations } from "next-intl"
-import { useState, type FormEvent } from "react"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 import { GraduationCap, Plus, Trash2 } from "lucide-react"
 import Modal from "@/components/ui/Modal"
 import { Button } from "@/components/ui/button"
@@ -10,7 +12,7 @@ import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { addEducation, deleteEducation } from "@/server/users.server.actions"
-import type { Education } from "@/types"
+import type { Education, EducationInput } from "@/types"
 
 interface EducationSectionProps {
   education: Education[]
@@ -20,13 +22,16 @@ interface EducationSectionProps {
 export default function EducationSection({ education, isOwner }: EducationSectionProps) {
   const t = useTranslations("Profile")
   const common = useTranslations("Common")
+  const errorText = useTranslations("Errors")
   const [addOpen, setAddOpen] = useState(false)
   const [deleteId, setDeleteId] = useState<number | null>(null)
   const [deleteError, setDeleteError] = useState("")
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<EducationInput>()
 
   const closeAdd = () => {
+    reset()
     setError("")
     setAddOpen(false)
   }
@@ -36,13 +41,11 @@ export default function EducationSection({ education, isOwner }: EducationSectio
     setDeleteId(null)
   }
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setSaving(true)
-    const message = await addEducation(new FormData(e.currentTarget))
-    setSaving(false)
+  const onSubmit = async (data: EducationInput) => {
+    const message = await addEducation(data)
     if (message) return setError(message)
 
+    toast.success(common("saved"))
     closeAdd()
   }
 
@@ -52,6 +55,7 @@ export default function EducationSection({ education, isOwner }: EducationSectio
     setSaving(false)
     if (message) return setDeleteError(message)
 
+    toast.success(common("deleted"))
     closeDelete()
   }
 
@@ -104,34 +108,37 @@ export default function EducationSection({ education, isOwner }: EducationSectio
         ))}
       </ul>
       <Modal open={addOpen} onClose={closeAdd} title={t("addEducation")}>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4 [&_input]:h-10 [&_input]:border-gray-300! [&_input]:text-base! md:[&_input]:text-sm!
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 [&_input]:h-10 [&_input]:border-gray-300! [&_input]:text-base! md:[&_input]:text-sm!
           [&_input]:focus-visible:border-[#0a66c2]! [&_input]:focus-visible:ring-blue-100">
           <div className="flex min-w-0 flex-col gap-1">
             <Label htmlFor="school">{t("school")}</Label>
-            <Input id="school" name="school" required />
+            <Input id="school" aria-invalid={errors.school !== undefined} {...register("school", { required: errorText("School is required") })} />
+            {errors.school && <p role="alert" className="text-sm text-red-600">{errors.school.message}</p>}
           </div>
           <div className="flex min-w-0 flex-col gap-1">
             <Label htmlFor="degree">{t("degree")}</Label>
-            <Input id="degree" name="degree" />
+            <Input id="degree" {...register("degree")} />
           </div>
           <div className="flex min-w-0 flex-col gap-1">
             <Label htmlFor="field">{t("field")}</Label>
-            <Input id="field" name="field" />
+            <Input id="field" {...register("field")} />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-1">
               <Label htmlFor="startYear">{t("startYear")}</Label>
-              <Input id="startYear" type="number" name="startYear" min={1900} max={2100} required />
+              <Input id="startYear" type="number" aria-invalid={errors.startYear !== undefined} {...register("startYear", { valueAsNumber: true, required: errorText("Start year is required"), min: { value: 1900, message: errorText("Invalid year") }, max: { value: 2100, message: errorText("Invalid year") } })} />
+              {errors.startYear && <p role="alert" className="text-sm text-red-600">{errors.startYear.message}</p>}
             </div>
             <div className="flex min-w-0 flex-col gap-1">
               <Label htmlFor="endYear">{t("endYear")}</Label>
-              <Input id="endYear" type="number" name="endYear" min={1900} max={2100} required />
+              <Input id="endYear" type="number" aria-invalid={errors.endYear !== undefined} {...register("endYear", { valueAsNumber: true, required: errorText("End year is required"), min: { value: 1900, message: errorText("Invalid year") }, max: { value: 2100, message: errorText("Invalid year") } })} />
+              {errors.endYear && <p role="alert" className="text-sm text-red-600">{errors.endYear.message}</p>}
             </div>
           </div>
           {error && <p className="text-sm text-red-600">{error}</p>}
           <Button
             type="submit"
-            disabled={saving}
+            disabled={isSubmitting}
             className="sm:self-end h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
           >
             {common("save")}

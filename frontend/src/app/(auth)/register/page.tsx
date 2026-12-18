@@ -1,4 +1,4 @@
-// OWNER: SHARED — Страница регистрации (/register): форма отправляет FormData в Server Action register.
+// OWNER: SHARED — Страница регистрации (/register): форма (react-hook-form) вызывает Server Action register.
 import GuestSections from '@/components/layout/GuestSections';
 import { register } from '@/server/auth.server.actions';
 

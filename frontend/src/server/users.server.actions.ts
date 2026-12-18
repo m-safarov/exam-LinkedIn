@@ -5,7 +5,7 @@
 import { cookies } from "next/headers"
 import { refresh } from "next/cache"
 import { api } from "@/lib/api"
-import type { User } from "@/types"
+import type { EducationInput, ExperienceInput, UpdateProfilePayload, User } from "@/types"
 
 // GET /api/users/:id
 export async function getUserById(id: number) {
@@ -13,6 +13,26 @@ export async function getUserById(id: number) {
     return await api.get<User>(`/users/${id}`)
   } catch {
     return null
+  }
+}
+
+// POST /api/users/:id/follow
+export async function toggleFollow(id: number) {
+  try {
+    await api.post(`/users/${id}/follow`)
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
+}
+
+// POST /api/users/:id/endorsements
+export async function toggleEndorsement(id: number, skill: string) {
+  try {
+    await api.post(`/users/${id}/endorsements`, { skill })
+    refresh()
+  } catch (error) {
+    return (error as Error).message
   }
 }
 
@@ -64,17 +84,9 @@ export async function getSuggestions() {
 }
 
 // PUT /api/users/me
-export async function updateProfile(formData: FormData) {
+export async function updateProfile(data: UpdateProfilePayload) {
   try {
-    await api.put("/users/me", {
-      firstName: formData.get("firstName"),
-      lastName: formData.get("lastName"),
-      headline: formData.get("headline"),
-      location: formData.get("location"),
-      about: formData.get("about"),
-      avatarUrl: formData.get("avatarUrl"),
-      coverUrl: formData.get("coverUrl"),
-    })
+    await api.put("/users/me", data)
     refresh()
   } catch (error) {
     return (error as Error).message
@@ -82,16 +94,9 @@ export async function updateProfile(formData: FormData) {
 }
 
 // POST /api/users/me/experience
-export async function addExperience(formData: FormData) {
+export async function addExperience(data: ExperienceInput) {
   try {
-    await api.post("/users/me/experience", {
-      title: formData.get("title"),
-      company: formData.get("company"),
-      location: formData.get("location"),
-      startDate: formData.get("startDate"),
-      endDate: formData.get("endDate"),
-      description: formData.get("description"),
-    })
+    await api.post("/users/me/experience", data)
     refresh()
   } catch (error) {
     return (error as Error).message
@@ -99,16 +104,9 @@ export async function addExperience(formData: FormData) {
 }
 
 // PUT /api/users/me/experience/:expId
-export async function updateExperience(id: number, formData: FormData) {
+export async function updateExperience(id: number, data: ExperienceInput) {
   try {
-    await api.put(`/users/me/experience/${id}`, {
-      title: formData.get("title"),
-      company: formData.get("company"),
-      location: formData.get("location"),
-      startDate: formData.get("startDate"),
-      endDate: formData.get("endDate"),
-      description: formData.get("description"),
-    })
+    await api.put(`/users/me/experience/${id}`, data)
     refresh()
   } catch (error) {
     return (error as Error).message
@@ -126,15 +124,9 @@ export async function deleteExperience(id: number) {
 }
 
 // POST /api/users/me/education
-export async function addEducation(formData: FormData) {
+export async function addEducation(data: EducationInput) {
   try {
-    await api.post("/users/me/education", {
-      school: formData.get("school"),
-      degree: formData.get("degree"),
-      field: formData.get("field"),
-      startYear: Number(formData.get("startYear")),
-      endYear: Number(formData.get("endYear")),
-    })
+    await api.post("/users/me/education", data)
     refresh()
   } catch (error) {
     return (error as Error).message
@@ -152,9 +144,9 @@ export async function deleteEducation(id: number) {
 }
 
 // POST /api/users/me/skills
-export async function addSkill(formData: FormData) {
+export async function addSkill(skill: string) {
   try {
-    await api.post("/users/me/skills", { skill: formData.get("skill") })
+    await api.post("/users/me/skills", { skill })
     refresh()
   } catch (error) {
     return (error as Error).message

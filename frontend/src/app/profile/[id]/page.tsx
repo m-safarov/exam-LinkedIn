@@ -30,7 +30,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
         <ProfileActivity posts={posts} profile={profile} isOwner={isOwner} />
         {(isOwner || profile.experience.length > 0) && <ExperienceSection experience={profile.experience} isOwner={isOwner} />}
         {(isOwner || profile.education.length > 0) && <EducationSection education={profile.education} isOwner={isOwner} />}
-        {(isOwner || profile.skills.length > 0) && <SkillsSection skills={profile.skills} isOwner={isOwner} />}
+        {(isOwner || profile.skills.length > 0) && <SkillsSection profile={profile} isOwner={isOwner} />}
       </div>
       <ProfileSidebar profileId={profile.id} />
     </div>

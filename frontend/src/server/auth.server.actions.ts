@@ -3,7 +3,7 @@
 
 import { cookies } from 'next/headers';
 import { api, TOKEN_KEY } from '@/lib/api';
-import type { User } from '@/types';
+import type { AuthInput, User } from '@/types';
 
 // Формат ответа backend при успешном входе или регистрации
 interface AuthResponse {
@@ -23,11 +23,11 @@ async function saveToken(token: string) {
 }
 
 // POST /api/auth/login — возвращает текст ошибки, если вход не удался
-export async function login(formData: FormData) {
+export async function login(form: AuthInput) {
   try {
     const data = await api.post<AuthResponse>('/auth/login', {
-      email: formData.get('email'),
-      password: formData.get('password'),
+      email: form.email,
+      password: form.password,
     });
     await saveToken(data.token);
   } catch (error) {
@@ -36,14 +36,14 @@ export async function login(formData: FormData) {
 }
 
 // POST /api/auth/register — возвращает текст ошибки, если регистрация не удалась
-export async function register(formData: FormData) {
+export async function register(form: AuthInput) {
   try {
     const data = await api.post<AuthResponse>('/auth/register', {
-      firstName: formData.get('firstName'),
-      lastName: formData.get('lastName'),
-      headline: formData.get('headline'),
-      email: formData.get('email'),
-      password: formData.get('password'),
+      firstName: form.firstName,
+      lastName: form.lastName,
+      headline: form.headline,
+      email: form.email,
+      password: form.password,
     });
     await saveToken(data.token);
   } catch (error) {

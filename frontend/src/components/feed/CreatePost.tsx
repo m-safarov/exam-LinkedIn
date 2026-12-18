@@ -4,6 +4,7 @@
 import { Plus } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useState, type FormEvent, type KeyboardEvent } from "react"
+import { toast } from "sonner"
 import Modal from "@/components/ui/Modal"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -30,6 +31,7 @@ export default function CreatePost() {
     setSaving(false)
     if (message) return setError(message)
 
+    toast.success(t("posted"))
     closePost()
   }
 

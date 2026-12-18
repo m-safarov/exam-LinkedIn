@@ -9,7 +9,9 @@
     "connect": "Connect",
     "pending": "Pending",
     "suggestions": "People you may know",
-    "suggestionsError": "Could not load suggestions"
+    "suggestionsError": "Could not load suggestions",
+    "saved": "Saved",
+    "deleted": "Deleted"
   },
   "Nav": {
     "feed": "Feed",
@@ -30,15 +32,18 @@
     "joinNow": "Join now",
     "signIn": "Sign in",
     "searchPeople": "Search people",
-    "language": "Language"
+    "language": "Language",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
   },
   "Search": {
     "recent": "Recent",
     "remove": "Remove {name}",
     "people": "People",
-    "start": "Search people",
-    "empty": "No people found",
-    "loadError": "Could not load people"
+    "start": "Search people and posts",
+    "empty": "Nothing found",
+    "loadError": "Could not load results",
+    "posts": "Posts"
   },
   "Feed": {
     "myActivity": "My activity",
@@ -63,7 +68,17 @@
     "comment": "Comment",
     "commentsError": "Could not load comments",
     "addComment": "Add a comment",
-    "postComment": "Post comment"
+    "postComment": "Post comment",
+    "posted": "Post published",
+    "repost": "Repost",
+    "repostedPost": "Reposted this",
+    "repostAdded": "Reposted",
+    "repostRemoved": "Repost removed",
+    "bookmarkAdded": "Post saved",
+    "bookmarkRemoved": "Post removed from saved",
+    "savedPosts": "Saved posts",
+    "allPosts": "All posts",
+    "more": "Show more"
   },
   "Jobs": {
     "title": "Jobs",
@@ -80,7 +95,14 @@
     "sent": "Your application was sent",
     "coverLetter": "Cover letter",
     "cvUrl": "CV URL",
-    "send": "Send"
+    "send": "Send",
+    "save": "Save",
+    "saved": "Saved",
+    "savedJobs": "Saved jobs",
+    "type": "Job type",
+    "location": "Location",
+    "allTypes": "All types",
+    "allLocations": "All locations"
   },
   "JobTypes": {
     "Full-time": "Full-time",
@@ -176,7 +198,13 @@
     "skill": "Skill",
     "skillsEmpty": "Add the tools and skills you use in your work.",
     "deleteSkill": "Delete {name}",
-    "add": "Add"
+    "add": "Add",
+    "connections": "Connections: {count}",
+    "followers": "Followers: {count}",
+    "follow": "Follow",
+    "following": "Following",
+    "accept": "Accept",
+    "endorse": "Endorse {name}"
   },
   "Auth": {
     "signInTitle": "Sign in to LinkedIn",
@@ -388,6 +416,8 @@
     "Post text is required": "Post text is required",
     "Comment text is required": "Comment text is required",
     "Message text is required": "Message text is required",
-    "Backend is not available": "Backend is not available"
+    "Backend is not available": "Backend is not available",
+    "You cannot follow yourself": "You cannot follow yourself",
+    "You cannot endorse yourself": "You cannot endorse yourself"
   }
 }

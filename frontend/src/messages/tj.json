@@ -9,7 +9,9 @@
     "connect": "Пайваст шудан",
     "pending": "Дар интизор",
     "suggestions": "Шояд шиносед",
-    "suggestionsError": "Тавсияҳо бор нашуданд"
+    "suggestionsError": "Тавсияҳо бор нашуданд",
+    "saved": "Захира шуд",
+    "deleted": "Нест шуд"
   },
   "Nav": {
     "feed": "Лента",
@@ -30,15 +32,18 @@
     "joinNow": "Бақайдгирӣ",
     "signIn": "Даромадан",
     "searchPeople": "Ҷустуҷӯи одамон",
-    "language": "Забон"
+    "language": "Забон",
+    "darkMode": "Темаи торик",
+    "lightMode": "Темаи равшан"
   },
   "Search": {
     "recent": "Охирин",
     "remove": "Нест кардани {name}",
     "people": "Одамон",
-    "start": "Одамонро ҷустуҷӯ кунед",
-    "empty": "Ҳеҷ кас ёфт нашуд",
-    "loadError": "Одамон бор нашуданд"
+    "start": "Одамон ва постҳоро ҷустуҷӯ кунед",
+    "empty": "Ҳеҷ чиз ёфт нашуд",
+    "loadError": "Натиҷаҳо бор нашуданд",
+    "posts": "Постҳо"
   },
   "Feed": {
     "myActivity": "Фаъолияти ман",
@@ -63,7 +68,17 @@
     "comment": "Шарҳ",
     "commentsError": "Шарҳҳо бор нашуданд",
     "addComment": "Шарҳ нависед",
-    "postComment": "Фиристодан"
+    "postComment": "Фиристодан",
+    "posted": "Пост нашр шуд",
+    "repost": "Репост",
+    "repostedPost": "Репост кард",
+    "repostAdded": "Репост шуд",
+    "repostRemoved": "Репост бекор шуд",
+    "bookmarkAdded": "Пост захира шуд",
+    "bookmarkRemoved": "Пост аз захира баромад",
+    "savedPosts": "Постҳои захирашуда",
+    "allPosts": "Ҳамаи постҳо",
+    "more": "Бештар"
   },
   "Jobs": {
     "title": "Вакансияҳо",
@@ -80,7 +95,14 @@
     "sent": "Ариза фиристода шуд",
     "coverLetter": "Мактуби ҳамроҳӣ",
     "cvUrl": "Ссылкаи резюме",
-    "send": "Фиристодан"
+    "send": "Фиристодан",
+    "save": "Захира кардан",
+    "saved": "Захира шуд",
+    "savedJobs": "Захирашуда",
+    "type": "Навъи кор",
+    "location": "Ҷой",
+    "allTypes": "Ҳамаи навъҳо",
+    "allLocations": "Ҳамаи ҷойҳо"
   },
   "JobTypes": {
     "Full-time": "Рӯзи пурра",
@@ -176,7 +198,13 @@
     "skill": "Малака",
     "skillsEmpty": "Малакаҳоеро илова кунед, ки дар кор истифода мебаред.",
     "deleteSkill": "Нест кардани {name}",
-    "add": "Илова кардан"
+    "add": "Илова кардан",
+    "connections": "Контактҳо: {count}",
+    "followers": "Обуначиён: {count}",
+    "follow": "Обуна шудан",
+    "following": "Обуна шудед",
+    "accept": "Қабул кардан",
+    "endorse": "Тасдиқи {name}"
   },
   "Auth": {
     "signInTitle": "Даромадан ба LinkedIn",
@@ -388,6 +416,8 @@
     "Post text is required": "Матни постро нависед",
     "Comment text is required": "Шарҳро нависед",
     "Message text is required": "Паёмро нависед",
-    "Backend is not available": "Сервер дастрас нест"
+    "Backend is not available": "Сервер дастрас нест",
+    "You cannot follow yourself": "Ба худ обуна шудан мумкин нест",
+    "You cannot endorse yourself": "Малакаи худро тасдиқ кардан мумкин нест"
   }
 }

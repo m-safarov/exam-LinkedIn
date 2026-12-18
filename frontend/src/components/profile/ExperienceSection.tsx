@@ -3,6 +3,7 @@
 
 import { useTranslations } from "next-intl"
 import { useState } from "react"
+import { toast } from "sonner"
 import { Building2, Pencil, Plus, Trash2 } from "lucide-react"
 import AddExperienceModal from "@/components/profile/AddExperienceModal"
 import Modal from "@/components/ui/Modal"
@@ -36,6 +37,7 @@ export default function ExperienceSection({ experience, isOwner }: ExperienceSec
     setSaving(false)
     if (message) return setDeleteError(message)
 
+    toast.success(common("deleted"))
     closeDelete()
   }
 

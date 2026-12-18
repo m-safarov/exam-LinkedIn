@@ -9,7 +9,9 @@
     "connect": "Добавить",
     "pending": "Отправлено",
     "suggestions": "Возможно, вы знакомы",
-    "suggestionsError": "Не удалось загрузить рекомендации"
+    "suggestionsError": "Не удалось загрузить рекомендации",
+    "saved": "Сохранено",
+    "deleted": "Удалено"
   },
   "Nav": {
     "feed": "Лента",
@@ -30,15 +32,18 @@
     "joinNow": "Регистрация",
     "signIn": "Войти",
     "searchPeople": "Поиск людей",
-    "language": "Язык"
+    "language": "Язык",
+    "darkMode": "Тёмная тема",
+    "lightMode": "Светлая тема"
   },
   "Search": {
     "recent": "Недавние",
     "remove": "Удалить {name}",
     "people": "Люди",
-    "start": "Найдите людей",
-    "empty": "Никого не найдено",
-    "loadError": "Не удалось загрузить людей"
+    "start": "Найдите людей и публикации",
+    "empty": "Ничего не найдено",
+    "loadError": "Не удалось загрузить результаты",
+    "posts": "Публикации"
   },
   "Feed": {
     "myActivity": "Мои действия",
@@ -63,7 +68,17 @@
     "comment": "Комментарий",
     "commentsError": "Не удалось загрузить комментарии",
     "addComment": "Добавить комментарий",
-    "postComment": "Отправить"
+    "postComment": "Отправить",
+    "posted": "Опубликовано",
+    "repost": "Репост",
+    "repostedPost": "Сделан репост",
+    "repostAdded": "Репост сделан",
+    "repostRemoved": "Репост отменён",
+    "bookmarkAdded": "Публикация сохранена",
+    "bookmarkRemoved": "Удалено из сохранённых",
+    "savedPosts": "Сохранённые",
+    "allPosts": "Все публикации",
+    "more": "Показать ещё"
   },
   "Jobs": {
     "title": "Вакансии",
@@ -80,7 +95,14 @@
     "sent": "Ваш отклик отправлен",
     "coverLetter": "Сопроводительное письмо",
     "cvUrl": "Ссылка на резюме",
-    "send": "Отправить"
+    "send": "Отправить",
+    "save": "Сохранить",
+    "saved": "Сохранено",
+    "savedJobs": "Сохранённые",
+    "type": "Тип занятости",
+    "location": "Место",
+    "allTypes": "Все типы",
+    "allLocations": "Все места"
   },
   "JobTypes": {
     "Full-time": "Полная занятость",
@@ -176,7 +198,13 @@
     "skill": "Навык",
     "skillsEmpty": "Добавьте инструменты и навыки, которые используете в работе.",
     "deleteSkill": "Удалить {name}",
-    "add": "Добавить"
+    "add": "Добавить",
+    "connections": "Контакты: {count}",
+    "followers": "Подписчики: {count}",
+    "follow": "Подписаться",
+    "following": "Вы подписаны",
+    "accept": "Принять",
+    "endorse": "Подтвердить {name}"
   },
   "Auth": {
     "signInTitle": "Вход в LinkedIn",
@@ -388,6 +416,8 @@
     "Post text is required": "Напишите текст публикации",
     "Comment text is required": "Напишите комментарий",
     "Message text is required": "Напишите сообщение",
-    "Backend is not available": "Сервер недоступен"
+    "Backend is not available": "Сервер недоступен",
+    "You cannot follow yourself": "Нельзя подписаться на себя",
+    "You cannot endorse yourself": "Нельзя подтвердить свой навык"
   }
 }
