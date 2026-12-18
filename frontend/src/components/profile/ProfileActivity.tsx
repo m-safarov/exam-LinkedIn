@@ -45,7 +45,7 @@ export default function ProfileActivity({ posts, profile, isOwner }: ProfileActi
                 <div className="min-w-0">
                   <p className="line-clamp-2 text-sm leading-6 wrap-anywhere">{el.text}</p>
                   <p className="mt-1 text-xs text-black/60">
-                    {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+                    {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Dushanbe" })}
                     {el.likes.length > 0 && ` · ${t("likes", { count: el.likes.length })}`}
                     {el.commentsCount > 0 && ` · ${t("comments", { count: el.commentsCount })}`}
                   </p>
