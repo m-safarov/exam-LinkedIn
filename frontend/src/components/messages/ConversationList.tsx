@@ -69,7 +69,7 @@ export default function ConversationList({ conversations, selectedUserId }: Conv
                     <>
                       <p className="truncate text-sm text-black/60">{el.lastMessage.text}</p>
                       <time dateTime={el.lastMessage.createdAt} className="mt-1 block text-xs text-black/60">
-                        {new Date(el.lastMessage.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+                        {new Date(el.lastMessage.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Dushanbe" })}
                       </time>
                     </>
                   )}

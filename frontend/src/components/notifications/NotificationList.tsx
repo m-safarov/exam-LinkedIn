@@ -39,7 +39,7 @@ export default function NotificationList({ notifications }: NotificationListProp
                 </p>
                 <time dateTime={el.createdAt} className="mt-1 flex items-center gap-2 text-xs text-black/60">
                   <Icon className="size-[20px] shrink-0 text-[#0a66c2]" />
-                  {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+                  {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Dushanbe" })}
                 </time>
               </div>
               {!el.read && (
