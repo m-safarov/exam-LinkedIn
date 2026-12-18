@@ -1,4 +1,4 @@
-// OWNER: DEV 2 — Сервис постов, лайков и комментариев (posts.json, comments.json).
+// OWNER: DEV 2 — Сервис постов, лайков и комментариев (posts.json, comments.json, bookmarks.json).
 import createNotification from "../utils/createNotification.js"
 import { nextId, readData, writeData } from "../utils/db.js"
 import { writeNotifications } from "./notifications.service.js"
@@ -38,16 +38,41 @@ function getAuthor(users, authorId) {
   return { id, firstName, lastName, headline, avatarUrl }
 }
 
-export async function getPosts() {
+// Пост бо репостҳо, шарҳҳо ва захираҳояш нест мешавад
+async function removePosts(posts, id) {
+  const removedIds = posts.filter((p) => p.id === id || p.repostId === id).map((p) => p.id)
+  const comments = await readData("comments")
+  await writeData("comments", comments.filter((c) => !removedIds.includes(c.postId)))
+  try {
+    await writeData("posts", posts.filter((p) => !removedIds.includes(p.id)))
+  } catch (error) {
+    await writeData("comments", comments)
+    throw error
+  }
+  const bookmarks = await readData("bookmarks")
+  await writeData("bookmarks", bookmarks.filter((b) => !removedIds.includes(b.postId)))
+}
+
+export async function getPosts(userId) {
   const posts = await readData("posts")
   const users = await readData("users")
   const comments = await readData("comments")
+  const bookmarks = await readData("bookmarks")
   posts.sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt) || second.id - first.id)
-  return posts.map((el) => ({
-    ...el,
-    author: getAuthor(users, el.authorId),
-    commentsCount: comments.filter((c) => c.postId === el.id).length,
-  }))
+  return posts.map((el) => {
+    // Дар репост пости аслӣ нишон дода мешавад
+    const original = posts.find((p) => p.id === el.repostId)
+    const reposts = posts.filter((p) => p.repostId === (el.repostId ?? el.id))
+    return {
+      ...el,
+      author: getAuthor(users, el.authorId),
+      commentsCount: comments.filter((c) => c.postId === el.id).length,
+      repost: original ? { ...original, author: getAuthor(users, original.authorId) } : null,
+      repostsCount: reposts.length,
+      reposted: reposts.find((p) => p.authorId === userId) !== undefined,
+      bookmarked: bookmarks.find((b) => b.postId === el.id && b.userId === userId) !== undefined,
+    }
+  })
 }
 
 export async function createPost(userId, data) {
@@ -86,14 +111,7 @@ export async function deletePost(userId, id) {
   return writeFeed(async () => {
     const posts = await readData("posts")
     getOwnPost(posts, userId, id)
-    const comments = await readData("comments")
-    await writeData("comments", comments.filter((c) => c.postId !== id))
-    try {
-      await writeData("posts", posts.filter((p) => p.id !== id))
-    } catch (error) {
-      await writeData("comments", comments)
-      throw error
-    }
+    await removePosts(posts, id)
     return { message: "Post deleted" }
   })
 }
@@ -119,6 +137,49 @@ export async function toggleLike(userId, id) {
       throw error
     }
     return { likesCount: post.likes.length, likedByMe }
+  })
+}
+
+export async function toggleRepost(userId, id) {
+  return writeFeed(async () => {
+    const posts = await readData("posts")
+    const post = getPost(posts, id)
+    const originalId = post.repostId ?? post.id
+    const repost = posts.find((p) => p.authorId === userId && p.repostId === originalId)
+    if (repost) {
+      await removePosts(posts, repost.id)
+      return { reposted: false }
+    }
+
+    const createdAt = new Date().toISOString()
+    posts.push({
+      id: nextId(posts),
+      authorId: userId,
+      text: "",
+      imageUrl: "",
+      likes: [],
+      repostId: originalId,
+      createdAt,
+      updatedAt: createdAt,
+    })
+    await writeData("posts", posts)
+    return { reposted: true }
+  })
+}
+
+export async function toggleBookmark(userId, id) {
+  return writeFeed(async () => {
+    getPost(await readData("posts"), id)
+    const bookmarks = await readData("bookmarks")
+    const bookmark = bookmarks.find((b) => b.postId === id && b.userId === userId)
+    if (bookmark) {
+      await writeData("bookmarks", bookmarks.filter((b) => b.id !== bookmark.id))
+      return { bookmarked: false }
+    }
+
+    bookmarks.push({ id: nextId(bookmarks), postId: id, userId, createdAt: new Date().toISOString() })
+    await writeData("bookmarks", bookmarks)
+    return { bookmarked: true }
   })
 }
 

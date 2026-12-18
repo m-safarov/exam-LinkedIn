@@ -3,7 +3,7 @@ import * as usersService from "../services/users.service.js"
 
 // GET /api/users/search?q=
 export async function searchUsers(req, res) {
-  res.json(await usersService.searchUsers(req.query.q ?? ""))
+  res.json(await usersService.searchUsers(req.user.id, req.query.q ?? ""))
 }
 
 // GET /api/users/suggestions
@@ -13,7 +13,17 @@ export async function getSuggestions(req, res) {
 
 // GET /api/users/:id
 export async function getUserById(req, res) {
-  res.json(await usersService.getUserById(Number(req.params.id)))
+  res.json(await usersService.getUserById(req.user.id, Number(req.params.id)))
+}
+
+// POST /api/users/:id/follow
+export async function toggleFollow(req, res) {
+  res.json(await usersService.toggleFollow(req.user.id, Number(req.params.id)))
+}
+
+// POST /api/users/:id/endorsements
+export async function toggleEndorsement(req, res) {
+  res.json(await usersService.toggleEndorsement(req.user.id, Number(req.params.id), req.body.skill))
 }
 
 // PUT /api/users/me
