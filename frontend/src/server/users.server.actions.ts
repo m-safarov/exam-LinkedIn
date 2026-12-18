@@ -2,6 +2,7 @@
 // Функсияҳои тағйирдиҳанда дар вақти хато матни онро бармегардонанд
 "use server"
 
+import { cookies } from "next/headers"
 import { refresh } from "next/cache"
 import { api } from "@/lib/api"
 import type { User } from "@/types"
@@ -22,6 +23,25 @@ export async function searchUsers(q: string) {
   } catch {
     return null
   }
+}
+
+// Ҷустуҷӯҳои охирин аз cookie
+export async function getRecent(): Promise<string[]> {
+  const store = await cookies()
+  const recent = store.get("recent")
+  if (!recent) return []
+
+  return JSON.parse(recent.value)
+}
+
+// Ҷустуҷӯи нав аввал меистад, танҳо 5-тои охирин мемонад
+export async function saveRecent(q: string) {
+  const recent = await getRecent()
+  const newRecent = [q, ...recent.filter((el) => el !== q)].slice(0, 5)
+
+  const store = await cookies()
+  store.set("recent", JSON.stringify(newRecent), { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 7 })
+  return newRecent
 }
 
 // GET /api/users/suggestions

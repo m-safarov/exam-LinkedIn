@@ -51,10 +51,11 @@ export async function register(formData: FormData) {
   }
 }
 
-// Выход: удаляет cookie с токеном
+// Выход: удаляет cookie с токеном и последние запросы поиска
 export async function logout() {
   const store = await cookies();
   store.delete(TOKEN_KEY);
+  store.delete('recent');
 }
 
 // GET /api/auth/me — текущий пользователь или null для гостя
