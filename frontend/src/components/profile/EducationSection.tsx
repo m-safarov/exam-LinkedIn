@@ -1,5 +1,149 @@
 // OWNER: DEV 1 — Profile education list section with add and delete actions.
+"use client"
 
-export default function EducationSection() {
-  return null;
+import { useState, type FormEvent } from "react"
+import { GraduationCap, Plus, Trash2 } from "lucide-react"
+import Modal from "@/components/ui/Modal"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { addEducation, deleteEducation } from "@/server/users.server.actions"
+import type { Education } from "@/types"
+
+interface EducationSectionProps {
+  education: Education[]
+  isOwner: boolean
+}
+
+export default function EducationSection({ education, isOwner }: EducationSectionProps) {
+  const [addOpen, setAddOpen] = useState(false)
+  const [deleteId, setDeleteId] = useState<number | null>(null)
+  const [deleteError, setDeleteError] = useState("")
+  const [error, setError] = useState("")
+  const [saving, setSaving] = useState(false)
+
+  const closeAdd = () => {
+    setError("")
+    setAddOpen(false)
+  }
+
+  const closeDelete = () => {
+    setDeleteError("")
+    setDeleteId(null)
+  }
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setSaving(true)
+    const message = await addEducation(new FormData(e.currentTarget))
+    setSaving(false)
+    if (message) return setError(message)
+
+    closeAdd()
+  }
+
+  const handleDelete = async () => {
+    const message = await deleteEducation(deleteId as number)
+    if (message) return setDeleteError(message)
+
+    closeDelete()
+  }
+
+  return (
+    <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-semibold text-black/90">Education</h2>
+        {isOwner && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-lg"
+            aria-label="Add education"
+            className="rounded-full text-black/60"
+            onClick={() => setAddOpen(true)}
+          >
+            <Plus className="size-[24px]" />
+          </Button>
+        )}
+      </div>
+      <ul className="divide-y divide-gray-200">
+        {education.map((el) => (
+          <li key={el.id} className="flex gap-3 py-4 last:pb-0">
+            <div className="flex size-[48px] shrink-0 items-center justify-center bg-gray-100 text-gray-500">
+              <GraduationCap />
+            </div>
+            <div className="min-w-0 flex-1 text-sm text-black/90">
+              <h3 className="text-base font-semibold wrap-break-word">{el.school}</h3>
+              <p className="wrap-break-word">{[el.degree, el.field].filter(Boolean).join(", ")}</p>
+              <p className="text-black/60">
+                {el.startYear} - {el.endYear}
+              </p>
+            </div>
+            {isOwner && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-lg"
+                aria-label="Delete education"
+                className="rounded-full text-black/60"
+                onClick={() => setDeleteId(el.id)}
+              >
+                <Trash2 className="size-[20px]" />
+              </Button>
+            )}
+          </li>
+        ))}
+      </ul>
+      <Modal open={addOpen} onClose={closeAdd} title="Add education">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="school">School</Label>
+            <Input id="school" name="school" required />
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="degree">Degree</Label>
+            <Input id="degree" name="degree" />
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="field">Field of study</Label>
+            <Input id="field" name="field" />
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="startYear">Start year</Label>
+              <Input id="startYear" type="number" name="startYear" min={1900} max={2100} required />
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="endYear">End year</Label>
+              <Input id="endYear" type="number" name="endYear" min={1900} max={2100} required />
+            </div>
+          </div>
+          {error && <p className="text-sm text-red-600">{error}</p>}
+          <Button
+            type="submit"
+            disabled={saving}
+            className="self-end rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
+          >
+            Save
+          </Button>
+        </form>
+      </Modal>
+      <Modal open={deleteId !== null} onClose={closeDelete} title="Delete education?">
+        {deleteError && <p className="mb-4 text-sm text-red-600">{deleteError}</p>}
+        <div className="flex justify-end gap-2">
+          <Button type="button" variant="outline" className="rounded-full px-4" onClick={closeDelete}>
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            className="rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
+            onClick={handleDelete}
+          >
+            Delete
+          </Button>
+        </div>
+      </Modal>
+    </Card>
+  )
 }

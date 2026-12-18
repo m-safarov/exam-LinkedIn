@@ -1,8 +1,11 @@
 // DEV 1 — Network. Пайваст дар app.js: /api/connections
-import express from 'express';
-import authMiddleware from '../middleware/authMiddleware.js';
+import express from "express"
+import authMiddleware from "../middleware/authMiddleware.js"
+import * as connectionsController from "../controllers/connectionsController.js"
 
-const router = express.Router();
-router.use(authMiddleware);
+const router = express.Router()
+router.use(authMiddleware)
 
-export default router;
+router.post("/:userId", connectionsController.sendRequest)
+
+export default router
