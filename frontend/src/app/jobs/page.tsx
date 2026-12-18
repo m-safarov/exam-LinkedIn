@@ -1,6 +1,7 @@
 // OWNER: DEV 1 — Jobs board listing page (/jobs?q=&type=&location=&saved=).
 import { redirect } from "next/navigation"
 import { getTranslations } from "next-intl/server"
+import BackLink from "@/components/layout/BackLink"
 import { Card } from "@/components/ui/card"
 import JobFilters from "@/components/jobs/JobFilters"
 import JobList from "@/components/jobs/JobList"
@@ -8,12 +9,12 @@ import { getMe } from "@/server/auth.server.actions"
 import { getJobs } from "@/server/jobs.server.actions"
 
 interface JobsPageProps {
-  searchParams: Promise<{ q?: string; type?: string; location?: string; saved?: string }>
+  searchParams: Promise<{ q?: string; type?: string; location?: string; saved?: string; from?: string }>
 }
 
 export default async function JobsPage({ searchParams }: JobsPageProps) {
   const t = await getTranslations("Jobs")
-  const { q, type, location, saved } = await searchParams
+  const { q, type, location, saved, from } = await searchParams
   const user = await getMe()
   if (!user) redirect("/login")
 
@@ -25,6 +26,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
 
   return (
     <div className="mx-auto flex max-w-[880px] min-w-0 flex-col gap-4">
+      {from && <BackLink />}
       <JobFilters
         q={q ?? ""}
         type={type ?? ""}

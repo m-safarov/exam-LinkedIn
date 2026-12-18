@@ -11,7 +11,8 @@
     "suggestions": "People you may know",
     "suggestionsError": "Could not load suggestions",
     "saved": "Saved",
-    "deleted": "Deleted"
+    "deleted": "Deleted",
+    "back": "Back"
   },
   "Nav": {
     "feed": "Feed",
@@ -76,7 +77,6 @@
     "bookmarkAdded": "Post saved",
     "bookmarkRemoved": "Post removed from saved",
     "savedPosts": "Saved posts",
-    "allPosts": "All posts",
     "more": "Show more",
     "myReposts": "My reposts"
   },
@@ -105,11 +105,9 @@
     "allLocations": "All locations"
   },
   "JobTypes": {
-    "Full-time": "Full-time",
-    "Part-time": "Part-time",
     "Remote": "Remote",
-    "Internship": "Internship",
-    "Contract": "Contract"
+    "Office": "Office",
+    "Hybrid": "Hybrid"
   },
   "Network": {
     "requests": "Requests",

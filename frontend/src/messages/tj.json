@@ -11,7 +11,8 @@
     "suggestions": "Шояд шиносед",
     "suggestionsError": "Тавсияҳо бор нашуданд",
     "saved": "Захира шуд",
-    "deleted": "Нест шуд"
+    "deleted": "Нест шуд",
+    "back": "Ба қафо"
   },
   "Nav": {
     "feed": "Лента",
@@ -76,7 +77,6 @@
     "bookmarkAdded": "Пост захира шуд",
     "bookmarkRemoved": "Пост аз захира баромад",
     "savedPosts": "Постҳои захирашуда",
-    "allPosts": "Ҳамаи постҳо",
     "more": "Бештар",
     "myReposts": "Репостҳои ман"
   },
@@ -105,11 +105,9 @@
     "allLocations": "Ҳамаи ҷойҳо"
   },
   "JobTypes": {
-    "Full-time": "Рӯзи пурра",
-    "Part-time": "Нимрӯза",
     "Remote": "Аз дур",
-    "Internship": "Таҷрибаомӯзӣ",
-    "Contract": "Шартномавӣ"
+    "Office": "Офис",
+    "Hybrid": "Омехта"
   },
   "Network": {
     "requests": "Дархостҳо",
