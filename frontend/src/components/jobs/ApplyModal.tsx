@@ -1,5 +1,53 @@
 // OWNER: DEV 1 — Modal dialog for submitting a job application (coverLetter and cvUrl).
+"use client"
 
-export default function ApplyModal() {
-  return null;
+import { useState, type FormEvent } from "react"
+import Modal from "@/components/ui/Modal"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { applyToJob } from "@/server/jobs.server.actions"
+
+interface ApplyModalProps {
+  jobId: number
+  onClose: () => void
+}
+
+export default function ApplyModal({ jobId, onClose }: ApplyModalProps) {
+  const [error, setError] = useState("")
+  const [saving, setSaving] = useState(false)
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setSaving(true)
+    const message = await applyToJob(jobId, new FormData(e.currentTarget))
+    setSaving(false)
+    if (message) return setError(message)
+
+    onClose()
+  }
+
+  return (
+    <Modal open onClose={onClose} title="Apply">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="coverLetter">Cover letter</Label>
+          <Textarea id="coverLetter" name="coverLetter" required />
+        </div>
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="cvUrl">CV URL</Label>
+          <Input id="cvUrl" name="cvUrl" />
+        </div>
+        {error && <p className="text-sm text-red-600">{error}</p>}
+        <Button
+          type="submit"
+          disabled={saving}
+          className="self-end rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
+        >
+          Send
+        </Button>
+      </form>
+    </Modal>
+  )
 }
