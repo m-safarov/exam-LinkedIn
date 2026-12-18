@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, SendHorizontal } from "lucide-react"
-import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react"
+import { useEffect, useState, type KeyboardEvent } from "react"
+import { useForm } from "react-hook-form"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -71,55 +72,53 @@ export default function MessageList({ messages, peer, userId }: MessageListProps
   )
 }
 
+interface MessageForm {
+  text: string
+}
+
 interface MessageInputProps {
   userId: number
 }
 
 function MessageInput({ userId }: MessageInputProps) {
   const t = useTranslations("Messages")
+  const errorText = useTranslations("Errors")
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<MessageForm>()
   const [error, setError] = useState("")
-  const [saving, setSaving] = useState(false)
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (saving) return
-
-    const form = e.currentTarget
-    const formData = new FormData(form)
+  const onSubmit = async (data: MessageForm) => {
     setError("")
-    setSaving(true)
-    const message = await sendMessage(userId, formData)
-    setSaving(false)
+    const message = await sendMessage(userId, data.text)
     if (message) return setError(message)
 
-    form.reset()
+    reset()
   }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return
 
     e.preventDefault()
-    if (!saving) e.currentTarget.form?.requestSubmit()
+    if (!isSubmitting) e.currentTarget.form?.requestSubmit()
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 sm:gap-3">
+    <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 sm:gap-3">
       <div className="flex min-w-0 flex-col gap-1">
         <Label htmlFor="message-text">{t("message")}</Label>
         <Textarea
           className="min-h-10 max-h-[min(144px,18dvh)] resize-none border-gray-300! text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100"
           id="message-text"
-          name="text"
-          required
-          minLength={1}
-          disabled={saving}
+          readOnly={isSubmitting}
+          aria-invalid={errors.text !== undefined}
+          {...register("text", { required: errorText("Message text is required") })}
           onKeyDown={handleKeyDown}
         />
       </div>
-      <Button type="submit" disabled={saving} className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]">
+      <Button type="submit" disabled={isSubmitting} className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]">
         <SendHorizontal />
         {t("send")}
       </Button>
+      {errors.text && <p role="alert" className="col-span-full text-sm text-red-600">{errors.text.message}</p>}
       {error && <p role="alert" className="col-span-full text-sm text-red-600">{error}</p>}
     </form>
   )
