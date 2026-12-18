@@ -3,11 +3,12 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Bell,
   BriefcaseBusiness,
   ChevronDown,
+  Clock,
   House,
   Laptop,
   MessageCircleMore,
@@ -22,6 +23,7 @@ import NotificationBadge from '@/components/notifications/NotificationBadge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { logout } from '@/server/auth.server.actions';
+import { getRecent, saveRecent } from '@/server/users.server.actions';
 
 // Список пунктов меню для авторизованного пользователя
 const NAV_LINKS = [
@@ -50,14 +52,33 @@ export default function Header() {
   const router = useRouter();
   // Текст в поле поиска
   const [query, setQuery] = useState('');
+  // Последние поисковые запросы
+  const [recent, setRecent] = useState<string[]>([]);
   // Открыто ли выпадающее меню под аватаркой
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Обработка Enter в строке поиска: переходим на /search?q=... (саму страницу поиска делает Dev 1)
-  const onSearch = (e: FormEvent) => {
-    e.preventDefault();
+  // Через 1 секунду после ввода ищем и запоминаем запрос; новая буква сбрасывает таймер
+  useEffect(() => {
     const q = query.trim();
-    if (q) router.push(`/search?q=${encodeURIComponent(q)}`);
+    if (!q) return;
+
+    const timer = setTimeout(async () => {
+      router.push(`/search?q=${encodeURIComponent(q)}`);
+      setRecent(await saveRecent(q));
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [query, router]);
+
+  // Ввод текста; если поле очистили на /search — убираем старые результаты
+  const onType = (value: string) => {
+    setQuery(value);
+    if (!value && pathname === '/search') router.replace('/search');
+  };
+
+  // Поле в фокусе: загружаем последние запросы
+  const onSearchFocus = async () => {
+    setRecent(await getRecent());
   };
 
   // Выход из аккаунта: закрываем меню, удаляем cookie с токеном и перекидываем на /login
@@ -83,15 +104,27 @@ export default function Header() {
 
         {user ? (
           <>
-            <form onSubmit={onSearch} className="relative order-last basis-full pb-2 md:order-none md:w-[200px] md:basis-auto md:pb-0 lg:w-[280px]">
+            <form onSubmit={(e) => e.preventDefault()} className="group relative order-last basis-full pb-2 md:order-none md:w-[200px] md:basis-auto md:pb-0 lg:w-[280px]">
               <Search className="absolute top-[10px] left-[12px] size-[16px] text-black/60" />
               <Input
                 type="search"
                 className="h-[36px] rounded-sm! border-0! bg-[#edf3f8] pl-[36px]! text-sm!"
                 placeholder="Search people"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => onType(e.target.value)}
+                onFocus={onSearchFocus}
               />
+              {!query && recent.length > 0 && (
+                <div className="absolute inset-x-0 top-[40px] hidden flex-col rounded-lg border border-gray-300 bg-white p-2 shadow-lg group-focus-within:flex">
+                  <p className="px-2 py-1 text-sm font-semibold">Recent</p>
+                  {recent.map((el) => (
+                    <Button key={el} type="button" variant="ghost" className="justify-start" onClick={() => onType(el)}>
+                      <Clock />
+                      <span className="truncate">{el}</span>
+                    </Button>
+                  ))}
+                </div>
+              )}
             </form>
 
             <nav className="ml-auto flex">

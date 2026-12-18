@@ -1,4 +1,17 @@
 // OWNER: DEV 1 — Контроллер вакансий и откликов (только req/res, вызовы jobs.service.js).
-// TODO (Dev 1): реализовать обработчики для routes/jobs.js
+import * as jobsService from "../services/jobs.service.js"
 
-export {};
+// GET /api/jobs?q=&type=
+export async function getJobs(req, res) {
+  res.json(await jobsService.getJobs(req.query.q ?? "", req.query.type))
+}
+
+// GET /api/jobs/:id
+export async function getJobById(req, res) {
+  res.json(await jobsService.getJobById(req.user.id, Number(req.params.id)))
+}
+
+// POST /api/jobs/:id/apply
+export async function applyToJob(req, res) {
+  res.status(201).json(await jobsService.applyToJob(req.user.id, Number(req.params.id), req.body))
+}
