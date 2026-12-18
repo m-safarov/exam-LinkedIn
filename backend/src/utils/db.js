@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { BlobPreconditionFailedError, get, put } from '@vercel/blob';
+import jobs from '../../data/jobs.json' with { type: 'json' };
 
 const DATA_DIR = path.join(import.meta.dirname, '..', '..', 'data');
 const versions = new AsyncLocalStorage();
@@ -27,9 +28,11 @@ function filePath(name) {
 export async function readData(name) {
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const result = await get(blobPath(name), { access: 'private', useCache: false });
-    versions.getStore()?.set(name, result?.blob.etag);
+    // Ҷавоби фишурдашуда метавонад ETag-ро бо пешванди W/ диҳад.
+    versions.getStore()?.set(name, result?.blob.etag.replace(/^W\//, ''));
     if (result) return new Response(result.stream).json();
-    // То сабти аввал маълумоти ибтидоиро аз JSON мехонем.
+    // ID-и корбарони намунавӣ бо ID-и корбарони воқеӣ омехта нашавад.
+    if (process.env.VERCEL_ENV === 'production') return name === 'jobs' ? jobs : [];
   }
   const file = filePath(name);
   if (!existsSync(file)) return [];
