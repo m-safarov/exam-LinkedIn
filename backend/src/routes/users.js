@@ -8,7 +8,8 @@ import * as usersController from "../controllers/usersController.js"
 const router = express.Router()
 router.use(authMiddleware)
 
-// /suggestions ва /me бояд пеш аз /:id бошанд
+// /search, /suggestions ва /me бояд пеш аз /:id бошанд
+router.get("/search", usersController.searchUsers)
 router.get("/suggestions", usersController.getSuggestions)
 
 router.put("/me", validate(updateProfileSchema), usersController.updateProfile)

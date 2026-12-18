@@ -15,6 +15,15 @@ export async function getUserById(id: number) {
   }
 }
 
+// GET /api/users/search?q=
+export async function searchUsers(q: string) {
+  try {
+    return await api.get<User[]>(`/users/search?q=${encodeURIComponent(q)}`)
+  } catch {
+    return null
+  }
+}
+
 // GET /api/users/suggestions
 export async function getSuggestions() {
   try {

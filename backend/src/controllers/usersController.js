@@ -1,6 +1,11 @@
 // OWNER: DEV 1 — Контроллер пользователей и профиля (только req/res, вызовы users.service.js).
 import * as usersService from "../services/users.service.js"
 
+// GET /api/users/search?q=
+export async function searchUsers(req, res) {
+  res.json(await usersService.searchUsers(req.query.q ?? ""))
+}
+
 // GET /api/users/suggestions
 export async function getSuggestions(req, res) {
   res.json(await usersService.getSuggestions(req.user.id))

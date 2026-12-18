@@ -2,6 +2,17 @@
 import { readData, writeData, nextId } from "../utils/db.js"
 import { toPublicUser } from "./auth.service.js"
 
+// GET /api/users/search?q=
+export async function searchUsers(q) {
+  const text = q.trim().toLowerCase()
+  if (!text) return []
+
+  const users = await readData("users")
+  return users
+    .filter((u) => `${u.firstName} ${u.lastName} ${u.headline}`.toLowerCase().includes(text))
+    .map(toPublicUser)
+}
+
 // GET /api/users/suggestions
 export async function getSuggestions(userId) {
   const data = await readData("connections")
