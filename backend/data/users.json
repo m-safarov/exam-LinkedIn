@@ -111,21 +111,5 @@
       "Node.js"
     ],
     "createdAt": "2026-12-01T09:00:00.000Z"
-  },
-  {
-    "id": 6,
-    "firstName": "Safarov",
-    "lastName": "Mansur",
-    "email": "msafa0rov@gmail.com",
-    "passwordHash": "$2b$10$svjozFu2VWiUzWOE1YI9eOjpHh2uzEOGgZwsBCABDVXDaTxkuOJq6",
-    "headline": "Frontend Developer (React)",
-    "location": "",
-    "about": "",
-    "avatarUrl": "/people/mansur.webp",
-    "coverUrl": "/photos/workspace.webp",
-    "experience": [],
-    "education": [],
-    "skills": [],
-    "createdAt": "2026-12-18T10:46:31.085Z"
   }
 ]
