@@ -21,7 +21,11 @@ export default function JobCard({ job }: JobCardProps) {
           shadow-[inset_0_-2px_4px_#0267c01c,0_0_0_1px_#c9daee,0_3px_0_#bfd4e8,0_8px_12px_-5px_#0b427439]
           motion-safe:transition-transform motion-safe:duration-200
           motion-safe:group-hover:transform-[perspective(450px)_rotateY(-8deg)_rotateX(6deg)]">
-          <Building2 />
+          {job.logoUrl ? (
+            <img src={job.logoUrl} alt="" className="size-full rounded-[15px] object-cover" />
+          ) : (
+            <Building2 />
+          )}
         </div>
         <div className="min-w-0 flex-1 text-sm wrap-anywhere text-slate-600 lg:col-span-2 lg:row-start-2">
           <h3 className="text-[17px] leading-6 font-semibold tracking-tight text-[#10243e] transition-colors group-hover:text-[#0a66c2]

@@ -11,7 +11,8 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-05T09:00:00.000Z"
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "logoUrl": "/companies/somon-tech.webp"
   },
   {
     "id": 2,
@@ -25,7 +26,8 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-06T09:00:00.000Z"
+    "createdAt": "2026-12-06T09:00:00.000Z",
+    "logoUrl": "/companies/pamir-soft.webp"
   },
   {
     "id": 3,
@@ -39,7 +41,8 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-07T09:00:00.000Z"
+    "createdAt": "2026-12-07T09:00:00.000Z",
+    "logoUrl": "/companies/khujand-it.webp"
   },
   {
     "id": 4,
@@ -53,7 +56,8 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-08T09:00:00.000Z"
+    "createdAt": "2026-12-08T09:00:00.000Z",
+    "logoUrl": "/companies/design-lab.webp"
   },
   {
     "id": 5,
@@ -67,7 +71,8 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-09T09:00:00.000Z"
+    "createdAt": "2026-12-09T09:00:00.000Z",
+    "logoUrl": "/companies/quality-hub.webp"
   },
   {
     "id": 6,
@@ -81,7 +86,8 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-10T09:00:00.000Z"
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "logoUrl": "/companies/orion-systems.webp"
   },
   {
     "id": 7,
@@ -95,7 +101,8 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-11T09:00:00.000Z"
+    "createdAt": "2026-12-11T09:00:00.000Z",
+    "logoUrl": "/companies/start-academy.webp"
   },
   {
     "id": 8,
@@ -109,6 +116,7 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-12T09:00:00.000Z"
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "logoUrl": "/companies/cloud-nine.webp"
   }
 ]

@@ -18,7 +18,13 @@ export default function JobDetail({ job }: JobDetailProps) {
       before:[mask-image:radial-gradient(ellipse_45%_95%_at_100%_0%,#000c,transparent)]">
       <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-white bg-linear-to-br from-white via-sky-50 to-blue-200
         text-[#0960aa]
-        shadow-[inset_0_-2px_4px_#0267c01c,0_0_0_1px_#c9daee,0_3px_0_#bfd4e8,0_8px_12px_-5px_#0b427439]"><Building2 /></div>
+        shadow-[inset_0_-2px_4px_#0267c01c,0_0_0_1px_#c9daee,0_3px_0_#bfd4e8,0_8px_12px_-5px_#0b427439]">
+        {job.logoUrl ? (
+          <img src={job.logoUrl} alt="" className="size-full rounded-[15px] object-cover" />
+        ) : (
+          <Building2 />
+        )}
+      </div>
       <h1 className="mt-6 text-2xl font-bold tracking-tight wrap-anywhere md:text-3xl">{job.title}</h1>
       <p className="mt-1 text-lg font-medium wrap-anywhere text-slate-700">{job.company}</p>
       <p className="mt-4 flex flex-wrap items-center gap-2 text-sm wrap-anywhere text-slate-600">

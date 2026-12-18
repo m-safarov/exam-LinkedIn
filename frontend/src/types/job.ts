@@ -6,6 +6,7 @@ export interface Job {
   id: number;
   title: string;
   company: string;
+  logoUrl?: string;
   location: string;
   type: JobType;
   description: string;
