@@ -1,9 +1,22 @@
-// OWNER: DEV 1 — Single job detail and apply page (/jobs/[id]) stub.
+// OWNER: DEV 1 — Single job detail and apply page (/jobs/[id]).
+import { redirect } from "next/navigation"
+import JobDescription from "@/components/jobs/JobDescription"
+import JobDetail from "@/components/jobs/JobDetail"
+import { getMe } from "@/server/auth.server.actions"
+import { getJobById } from "@/server/jobs.server.actions"
 
-export default function JobDetailPage() {
+export default async function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const user = await getMe()
+  if (!user) redirect("/login")
+
+  const job = await getJobById(Number(id))
+  if (!job) return <p className="p-4 text-sm text-red-600">Job not found</p>
+
   return (
-    <section className="page">
-      <h1>Job</h1>
-    </section>
-  );
+    <div className="flex min-w-0 flex-col gap-4">
+      <JobDetail job={job} />
+      <JobDescription job={job} />
+    </div>
+  )
 }
