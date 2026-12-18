@@ -1,16 +1,40 @@
 // OWNER: DEV 2 — Direct messaging and conversations page (/messages) stub.
-// Branch: feature/messaging
-// TODO (Dev 2):
-//  - 'use client'; ?user=ID аз useSearchParams() → ҳамон суҳбатро кушоед (тугмаи «Message»-и Dev 1)
-//  - messagesService.getConversations() → ConversationList
-//  - MessageList: polling ҳар 3–5 с (setInterval + clearInterval)
-// Компонентҳо: @/components/messages/MessagesHeader, ConversationList, ChatHeader, MessageList, MessageInput
+import { redirect } from "next/navigation"
+import ConversationList from "@/components/messages/ConversationList"
+import MessageList from "@/components/messages/MessageList"
+import { Card } from "@/components/ui/card"
+import { getMe } from "@/server/auth.server.actions"
+import { getConversations, getMessages } from "@/server/messages.server.actions"
 
-export default function MessagesPage() {
+interface MessagesPageProps {
+  searchParams: Promise<{ user?: string }>
+}
+
+export default async function MessagesPage({ searchParams }: MessagesPageProps) {
+  const user = await getMe()
+  if (!user) redirect("/login")
+
+  const { user: userId } = await searchParams
+  const chatUserId = userId ? Number(userId) : undefined
+  const messages = chatUserId === undefined ? null : await getMessages(chatUserId)
+  const conversations = await getConversations()
+  const peer = conversations?.find((el) => el.user.id === chatUserId)?.user
+
   return (
-    <section className="page">
-      <h1>Messaging</h1>
-      <p className="todo">TODO (DEV 2): Messaging</p>
+    <section className="grid min-w-0 gap-4 md:grid-cols-[300px_minmax(0,1fr)] md:items-start">
+      <div className={chatUserId === undefined ? "min-w-0" : "hidden min-w-0 md:block"}>
+        <ConversationList conversations={conversations} selectedUserId={chatUserId} />
+      </div>
+      {chatUserId !== undefined && (
+        <MessageList messages={messages} peer={peer} userId={chatUserId} />
+      )}
+      {chatUserId === undefined && conversations && conversations.length > 0 && (
+        <div className="hidden md:block">
+          <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
+            <p className="p-4 text-sm text-gray-500">Select a conversation</p>
+          </Card>
+        </div>
+      )}
     </section>
-  );
+  )
 }
