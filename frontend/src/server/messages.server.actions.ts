@@ -21,9 +21,9 @@ export async function getMessages(userId: number) {
   }
 }
 
-export async function sendMessage(userId: number, formData: FormData) {
+export async function sendMessage(userId: number, text: string) {
   try {
-    await api.post(`/conversations/${userId}/messages`, { text: formData.get("text") })
+    await api.post(`/conversations/${userId}/messages`, { text })
     refresh()
   } catch (error) {
     return (error as Error).message

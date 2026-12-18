@@ -181,7 +181,7 @@ exam-LinkedIn/
 page.tsx → server/*.server.actions.ts → lib/api.ts → Express route → controller → service → data/*.json
 ```
 - Саҳифаҳо Server Component ҳастанд, маълумотро бо `await` мегиранд.
-- Формаҳо: `react-hook-form` (Profile, Jobs, Login, Register), баъд Server Action ва `refresh()`.
+- Ҳамаи формаҳо: `react-hook-form`, баъд Server Action ва `refresh()`.
 - Token дар httpOnly cookie аст, JavaScript-и браузер онро намебинад.
 
 ## API
