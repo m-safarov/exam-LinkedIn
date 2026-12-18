@@ -1,9 +1,12 @@
 // OWNER: DEV 2 — Main posts feed page (/feed) stub.
-import { Newspaper } from "lucide-react"
+import { BriefcaseBusiness, Newspaper, Users } from "lucide-react"
+import Link from "next/link"
 import { redirect } from "next/navigation"
 import CreatePost from "@/components/feed/CreatePost"
 import PostCard from "@/components/feed/PostCard"
 import ProfileCard from "@/components/profile/ProfileCard"
+import ProfileSidebar from "@/components/profile/ProfileSidebar"
+import { Card } from "@/components/ui/card"
 import { getMe } from "@/server/auth.server.actions"
 import { getPosts } from "@/server/posts.server.actions"
 
@@ -12,37 +15,45 @@ export default async function FeedPage() {
   if (!user) redirect("/login")
 
   const posts = await getPosts()
+  const ownPosts = posts?.filter((el) => el.authorId === user.id)
+  let likes = 0
+  let comments = 0
+  for (const post of ownPosts ?? []) {
+    likes += post.likes.length
+    comments += post.commentsCount
+  }
 
   return (
-    <section className="mx-auto flex w-full max-w-[1008px] flex-col items-center gap-4 lg:flex-row lg:gap-6 lg:items-start lg:justify-center">
-      <aside className="w-full min-w-0 max-w-[688px] empty:hidden lg:w-[272px] lg:shrink-0
-        [&>a]:block [&>a]:rounded-2xl [&>a]:focus-visible:ring-2 [&>a]:focus-visible:ring-blue-600
-        [&>a>div]:rounded-2xl [&>a>div]:border-[#dce2e8] [&>a>div]:bg-white
-        [&>a>div]:shadow-[0_1px_2px_#182f4810,0_4px_12px_-8px_#182f4824]
-        lg:[&>a>div]:flex-col
-        lg:[&>a>div]:bg-[image:radial-gradient(ellipse_90%_200%_at_5%_-70%,#b2d8fa_51%,#e4f6ff_54%,transparent_55%),linear-gradient(128deg,#3671ab,#84b7db_54%,#c0e2fb)]
-        lg:[&>a>div]:bg-[size:100%_76px] lg:[&>a>div]:bg-no-repeat lg:[&>a>div]:pt-9 lg:[&>a>div]:pb-6 lg:[&>a>div]:text-center
-        [&_h3]:text-base [&_h3]:whitespace-normal [&_h3]:wrap-anywhere [&_h3]:text-[#10243e] hover:[&_h3]:text-[#0a66c2]
-        [&_p]:mt-1 [&_p]:text-[#526174] [&_p]:line-clamp-2 [&_p]:whitespace-normal [&_p]:wrap-anywhere
-        lg:[&_[data-slot=avatar]]:size-20 lg:[&_[data-slot=avatar]]:border-4 lg:[&_[data-slot=avatar]]:border-white
-        lg:[&_[data-slot=avatar-fallback]]:text-2xl
-        [&_[data-slot=avatar]]:shadow-[0_2px_4px_#0a304020]
-        [&_[data-slot=avatar-fallback]]:bg-[image:linear-gradient(145deg,#4385b1,#153b65)]
-        motion-safe:[&_[data-slot=avatar]]:transition-transform motion-safe:hover:[&_[data-slot=avatar]]:scale-[1.035]
-        motion-safe:transition-transform motion-safe:duration-200 motion-safe:lg:hover:-translate-y-[2px]
-        motion-safe:lg:hover:transform-[perspective(1000px)_rotateX(1.5deg)_rotateY(-1deg)]">
-        <ProfileCard user={user} />
+    <section className="mx-auto grid max-w-[680px] gap-4 lg:max-w-none lg:grid-cols-[220px_minmax(0,1fr)_280px] lg:items-start">
+      <aside className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-[77px]">
+        <Card className="gap-0 rounded-lg border border-gray-300 p-0 ring-0">
+          <img src={user.coverUrl || "/photos/studio-valley.webp"} alt="" className="hidden h-[76px] w-full object-cover lg:block" />
+          <div className="[&>a>div]:border-0 [&>a>div]:hover:bg-transparent lg:[&>a>div]:flex-col lg:[&>a>div]:items-start lg:[&>a>div]:pt-0 lg:[&>a>div]:overflow-visible lg:[&_[data-slot=avatar]]:-mt-9 lg:[&_[data-slot=avatar]]:size-[72px] lg:[&_[data-slot=avatar]]:border-4 lg:[&_[data-slot=avatar]]:border-white">
+            <ProfileCard user={user} details />
+          </div>
+          {ownPosts && (
+            <Link href={`/profile/${user.id}#activity`} className="grid grid-cols-3 gap-2 border-t-[1px] border-gray-200 p-3 text-center text-xs hover:text-[#0a66c2]! lg:grid-cols-1 lg:p-4 lg:text-left lg:text-sm
+              [&>p]:flex [&>p]:flex-col-reverse [&>p]:justify-between lg:[&>p]:flex-row [&_strong]:text-sm [&_strong]:text-[#0a66c2]">
+              <h2 className="mb-1 hidden text-base font-semibold text-black/90 lg:block">My activity</h2>
+              <p>Posts <strong>{ownPosts.length}</strong></p>
+              <p><span>Likes<span className="hidden lg:inline"> received</span></span> <strong>{likes}</strong></p>
+              <p><span>Comments<span className="hidden lg:inline"> received</span></span> <strong>{comments}</strong></p>
+            </Link>
+          )}
+          <div className={`${ownPosts ? "hidden border-t-[1px]" : "grid"} gap-1 border-gray-200 px-4 py-3 font-semibold lg:grid [&>a]:flex [&>a]:items-center [&>a]:gap-2 [&>a]:py-1 [&>a:hover]:underline [&_svg]:size-4`}>
+            <Link href="/network"><Users /> My network</Link>
+            <Link href="/jobs"><BriefcaseBusiness /> Find jobs</Link>
+          </div>
+        </Card>
       </aside>
-      <div className="flex w-full min-w-0 max-w-[688px] flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4 lg:flex-1">
         <CreatePost />
-        {!posts && <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 wrap-anywhere text-[#99251d]">Could not load posts</p>}
+        {!posts && <p className="text-sm text-red-600">Could not load posts</p>}
         {posts && posts.length === 0 && (
-          <p className="rounded-2xl border border-[#dce2e8] bg-white shadow-[0_1px_2px_#182f4810,0_4px_12px_-8px_#182f4824]
-            flex flex-col items-center justify-center gap-4 px-4 py-10 text-center text-[15px] font-medium text-[#526174]">
-            <Newspaper className="size-12 p-2.5 shrink-0 rounded-2xl border border-white bg-linear-to-br from-white via-sky-50 to-blue-200 text-[#0960aa]
-              shadow-[inset_0_-2px_4px_#0267c01c,0_0_0_1px_#c9daee,0_3px_0_#bfd4e8,0_8px_12px_-5px_#0b427439]" />
-            Пост нест
-          </p>
+          <Card className="items-center text-center gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
+            <Newspaper className="size-9 text-black/60" />
+            <p className="p-4 text-sm text-gray-500">Пост нест</p>
+          </Card>
         )}
         {posts && posts.length > 0 && (
           <div className="flex min-w-0 flex-col gap-4">
@@ -50,6 +61,9 @@ export default async function FeedPage() {
           </div>
         )}
       </div>
+      <aside className="min-w-0 empty:hidden">
+        <ProfileSidebar />
+      </aside>
     </section>
   )
 }

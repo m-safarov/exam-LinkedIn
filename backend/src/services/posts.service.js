@@ -41,8 +41,13 @@ function getAuthor(users, authorId) {
 export async function getPosts() {
   const posts = await readData("posts")
   const users = await readData("users")
+  const comments = await readData("comments")
   posts.sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt) || second.id - first.id)
-  return posts.map((el) => ({ ...el, author: getAuthor(users, el.authorId) }))
+  return posts.map((el) => ({
+    ...el,
+    author: getAuthor(users, el.authorId),
+    commentsCount: comments.filter((c) => c.postId === el.id).length,
+  }))
 }
 
 export async function createPost(userId, data) {

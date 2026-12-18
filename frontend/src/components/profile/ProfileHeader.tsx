@@ -1,7 +1,8 @@
 // OWNER: DEV 1 — Profile header displaying user name, headline, location, and about summary.
 "use client"
 
-import { MapPin } from "lucide-react"
+import { Building2, CalendarDays, GraduationCap, MapPin } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { useState } from "react"
 import EditProfileModal from "@/components/profile/EditProfileModal"
 import ProfileActions from "@/components/profile/ProfileActions"
@@ -17,36 +18,53 @@ interface ProfileHeaderProps {
 
 export default function ProfileHeader({ profile, isOwner }: ProfileHeaderProps) {
   const [editOpen, setEditOpen] = useState(false)
+  const job = profile.experience.find((el) => !el.endDate)
+  const education = profile.education[0]
 
   return (
     <>
-      <Card className="relative gap-0 rounded-[20px] border border-[#dce2e8] bg-white py-0 shadow-[0_2px_3px_#14385b08,0_10px_24px_-16px_#13355645] ring-0">
+      <Card className="gap-0 rounded-lg border border-gray-300 p-0 ring-0">
         <ProfileCover coverUrl={profile.coverUrl} isOwner={isOwner} onEdit={() => setEditOpen(true)} />
-        <div className="px-5 pb-6 md:px-8 md:pb-8">
-          <div className="relative -mt-16 w-fit rounded-full border-4 border-white bg-white
-            shadow-[0_0_0_1px_#10243e12,0_3px_5px_#10243e20,0_12px_24px_-10px_#10243e50] md:-mt-24
-            motion-safe:transition-transform motion-safe:duration-[240ms] motion-safe:ease-out motion-safe:hover:scale-[1.035]
-            [&_[data-slot=avatar-fallback]]:bg-[image:radial-gradient(ellipse_at_24%_6%,#499bd4,#0e5aa5_47%,#092b59)]">
+        <div className="grid grid-cols-[1fr_auto] items-start gap-x-2 gap-y-3 p-4 md:p-6">
+          <div className="relative -mt-[72px] w-fit rounded-full border-4 border-white bg-white md:-mt-[104px]">
             <ProfileAvatar user={profile} size="lg" />
           </div>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight wrap-anywhere text-[#10243e] md:text-3xl">
-            {profile.firstName} {profile.lastName}
-          </h1>
-          <p className="mt-1 text-base wrap-anywhere text-slate-700 md:text-lg">{profile.headline}</p>
-          <p className="mt-3 flex items-center gap-1.5 text-sm wrap-anywhere text-slate-600 [&:has(span:empty)]:hidden">
-            <MapPin className="size-4 shrink-0 text-[#526174]" />
-            <span className="empty:hidden">{profile.location}</span>
-          </p>
+          <div className="col-span-full flex min-w-0 flex-col gap-3 wrap-anywhere md:flex-row md:justify-between md:gap-6">
+            <div className="min-w-0">
+              <h1 className="text-2xl leading-tight font-semibold text-black/90 md:text-3xl">
+                {profile.firstName} {profile.lastName}
+              </h1>
+              <p className="mt-1 text-base text-black/90 empty:hidden md:text-lg">{profile.headline}</p>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-black/60">
+                <p className="flex items-center gap-1.5 [&:has(span:empty)]:hidden">
+                  <MapPin className="size-4 shrink-0" />
+                  <span>{profile.location}</span>
+                </p>
+                <p className="flex items-center gap-1.5">
+                  <CalendarDays className="size-4 shrink-0" />
+                  Joined {new Date(profile.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-col gap-2 text-sm font-medium text-black/90 empty:hidden md:w-[32%] md:shrink-0">
+              {job && <p className="flex items-center gap-2"><Building2 className="shrink-0 text-black/60" />{job.company}</p>}
+              {education && <p className="flex items-center gap-2"><GraduationCap className="shrink-0 text-black/60" />{education.school}</p>}
+            </div>
+          </div>
           <ProfileActions key={profile.id} profileId={profile.id} isOwner={isOwner} onEdit={() => setEditOpen(true)} />
         </div>
       </Card>
-      {profile.about && (
-        <Card className="gap-0 rounded-2xl border border-[#dce2e8] bg-white p-5 text-slate-900 shadow-[0_1px_2px_#182f4810,0_4px_12px_-8px_#182f4824] ring-0
-          md:p-6">
-          <h2 className="text-lg font-semibold tracking-tight text-[#10243e] md:text-xl">About</h2>
-          <p className="mt-3 text-[15px] leading-7 whitespace-pre-line wrap-break-word text-slate-800">
-            {profile.about}
+      {(profile.about || isOwner) && (
+        <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
+          <h2 className="text-xl font-semibold text-black/90">About</h2>
+          <p className="mt-2 text-sm leading-6 whitespace-pre-line wrap-anywhere text-black/90">
+            {profile.about || "Introduce yourself, share what you work on and describe what you want to do next."}
           </p>
+          {!profile.about && (
+            <Button type="button" variant="outline" className="mt-4 h-10 w-fit rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50" onClick={() => setEditOpen(true)}>
+              Add a summary
+            </Button>
+          )}
         </Card>
       )}
       {editOpen && <EditProfileModal profile={profile} onClose={() => setEditOpen(false)} />}

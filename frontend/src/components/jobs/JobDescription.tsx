@@ -9,15 +9,14 @@ interface JobDescriptionProps {
 
 export default function JobDescription({ job }: JobDescriptionProps) {
   return (
-    <Card className="gap-0 rounded-2xl border border-[#dce2e8] bg-white p-5 text-slate-900 shadow-[0_1px_2px_#182f4810,0_4px_12px_-8px_#182f4824] ring-0
-      sm:p-8">
-      <h2 className="text-lg font-semibold tracking-tight text-[#10243e] md:text-xl">About the job</h2>
-      <p className="mt-3 max-w-[70ch] text-base leading-7 whitespace-pre-line wrap-anywhere text-slate-700">{job.description}</p>
-      <h3 className="mt-6 border-t-[1px] border-slate-200 pt-5 text-lg font-semibold text-[#10243e]">Requirements</h3>
-      <ul className="mt-3 flex flex-col gap-3 text-base text-slate-700">
+    <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
+      <h2 className="text-xl font-semibold text-black/90">About the job</h2>
+      <p className="mt-3 max-w-[72ch] text-sm leading-6 whitespace-pre-line wrap-anywhere text-black/90">{job.description}</p>
+      <h3 className="mt-6 text-base font-semibold wrap-break-word">Requirements</h3>
+      <ul className="mt-3 flex flex-col gap-2">
         {job.requirements.map((el) => (
-          <li key={el} className="flex gap-3 wrap-anywhere">
-            <CircleCheck className="mt-0.5 size-5 shrink-0 text-teal-700" />
+          <li key={el} className="flex gap-2 text-sm leading-6 wrap-anywhere text-black/90">
+            <CircleCheck className="mt-1 size-4 shrink-0 text-[#0a66c2]" />
             {el}
           </li>
         ))}

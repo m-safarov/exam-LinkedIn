@@ -67,7 +67,7 @@ export async function addExperience(userId, data) {
 export async function updateExperience(userId, expId, data) {
   const users = await readData("users")
   const user = users.find((u) => u.id === userId)
-  const item = user.experience.find((e) => e.id === expId)
+  const item = user.experience.find((el) => el.id === expId)
   if (!item) {
     const err = new Error("Experience not found")
     err.status = 404
@@ -88,13 +88,13 @@ export async function updateExperience(userId, expId, data) {
 export async function deleteExperience(userId, expId) {
   const users = await readData("users")
   const user = users.find((u) => u.id === userId)
-  if (!user.experience.find((e) => e.id === expId)) {
+  if (!user.experience.find((el) => el.id === expId)) {
     const err = new Error("Experience not found")
     err.status = 404
     throw err
   }
 
-  user.experience = user.experience.filter((e) => e.id !== expId)
+  user.experience = user.experience.filter((el) => el.id !== expId)
   await writeData("users", users)
   return user.experience
 }
@@ -113,13 +113,13 @@ export async function addEducation(userId, data) {
 export async function deleteEducation(userId, eduId) {
   const users = await readData("users")
   const user = users.find((u) => u.id === userId)
-  if (!user.education.find((e) => e.id === eduId)) {
+  if (!user.education.find((el) => el.id === eduId)) {
     const err = new Error("Education not found")
     err.status = 404
     throw err
   }
 
-  user.education = user.education.filter((e) => e.id !== eduId)
+  user.education = user.education.filter((el) => el.id !== eduId)
   await writeData("users", users)
   return user.education
 }
@@ -128,7 +128,7 @@ export async function deleteEducation(userId, eduId) {
 export async function addSkill(userId, skill) {
   const users = await readData("users")
   const user = users.find((u) => u.id === userId)
-  if (user.skills.find((s) => s.toLowerCase() === skill.toLowerCase())) {
+  if (user.skills.find((el) => el.toLowerCase() === skill.toLowerCase())) {
     const err = new Error("Skill already exists")
     err.status = 400
     throw err
@@ -149,7 +149,7 @@ export async function deleteSkill(userId, skill) {
     throw err
   }
 
-  user.skills = user.skills.filter((s) => s !== skill)
+  user.skills = user.skills.filter((el) => el !== skill)
   await writeData("users", users)
   return user.skills
 }

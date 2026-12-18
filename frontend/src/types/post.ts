@@ -8,6 +8,7 @@ export interface Post {
   text: string
   imageUrl: string
   likes: number[]
+  commentsCount: number
   createdAt: string
   updatedAt: string
   author?: UserSummary | null

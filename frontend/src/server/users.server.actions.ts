@@ -142,9 +142,9 @@ export async function deleteEducation(id: number) {
 }
 
 // POST /api/users/me/skills
-export async function addSkill(skill: string) {
+export async function addSkill(formData: FormData) {
   try {
-    await api.post("/users/me/skills", { skill })
+    await api.post("/users/me/skills", { skill: formData.get("skill") })
     refresh()
   } catch (error) {
     return (error as Error).message
