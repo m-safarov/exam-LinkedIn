@@ -1,24 +1,24 @@
 // OWNER: DEV 2 — Post model matching backend/data/posts.json.
 
-import type { UserSummary } from '@/types/user';
+import type { UserSummary } from "@/types/user"
 
 export interface Post {
-  id: number;
-  authorId: number;
-  text: string;
-  imageUrl: string;
-  likes: number[];
-  createdAt: string;
-  updatedAt: string;
-  author?: UserSummary;
+  id: number
+  authorId: number
+  text: string
+  imageUrl: string
+  likes: number[]
+  createdAt: string
+  updatedAt: string
+  author?: UserSummary | null
 }
 
 export interface PostPayload {
-  text: string;
-  imageUrl?: string;
+  text: string
+  imageUrl?: string
 }
 
 export interface ToggleLikeResponse {
-  likesCount: number;
-  likedByMe: boolean;
+  likesCount: number
+  likedByMe: boolean
 }
