@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "authorId": 1,
+    "text": "Салом! Ин пости аввалини ман аст.",
+    "imageUrl": "",
+    "likes": [
+      2,
+      3
+    ],
+    "createdAt": "2026-12-02T09:00:00.000Z",
+    "updatedAt": "2026-12-02T09:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "authorId": 2,
+    "text": "Имрӯз useEffect-ро фаҳмидам.",
+    "imageUrl": "",
+    "likes": [],
+    "createdAt": "2026-12-03T09:00:00.000Z",
+    "updatedAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "authorId": 3,
+    "text": "Кӣ Express 5-ро санҷидааст?",
+    "imageUrl": "",
+    "likes": [],
+    "createdAt": "2026-12-04T09:00:00.000Z",
+    "updatedAt": "2026-12-04T09:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "authorId": 4,
+    "text": "Дизайни нав барои портфолио.",
+    "imageUrl": "",
+    "likes": [
+      2,
+      3
+    ],
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "updatedAt": "2026-12-05T09:00:00.000Z"
+  },
+  {
+    "id": 5,
+    "authorId": 5,
+    "text": "Тест навиштан вақтро сарфа мекунад.",
+    "imageUrl": "",
+    "likes": [],
+    "createdAt": "2026-12-06T09:00:00.000Z",
+    "updatedAt": "2026-12-06T09:00:00.000Z"
+  },
+  {
+    "id": 6,
+    "authorId": 1,
+    "text": "Next.js App Router хеле қулай аст.",
+    "imageUrl": "",
+    "likes": [],
+    "createdAt": "2026-12-07T09:00:00.000Z",
+    "updatedAt": "2026-12-07T09:00:00.000Z"
+  },
+  {
+    "id": 7,
+    "authorId": 2,
+    "text": "Лоиҳаи нав оғоз шуд!",
+    "imageUrl": "",
+    "likes": [
+      2,
+      3
+    ],
+    "createdAt": "2026-12-08T09:00:00.000Z",
+    "updatedAt": "2026-12-08T09:00:00.000Z"
+  },
+  {
+    "id": 8,
+    "authorId": 3,
+    "text": "Маслиҳат: commit-ҳоро хурд кунед.",
+    "imageUrl": "",
+    "likes": [],
+    "createdAt": "2026-12-09T09:00:00.000Z",
+    "updatedAt": "2026-12-09T09:00:00.000Z"
+  },
+  {
+    "id": 9,
+    "authorId": 4,
+    "text": "Ҷустуҷӯи кор: Junior Frontend.",
+    "imageUrl": "",
+    "likes": [],
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "updatedAt": "2026-12-10T09:00:00.000Z"
+  },
+  {
+    "id": 10,
+    "authorId": 5,
+    "text": "Ҳафтаи хуб ба ҳама!",
+    "imageUrl": "",
+    "likes": [
+      2,
+      3
+    ],
+    "createdAt": "2026-12-11T09:00:00.000Z",
+    "updatedAt": "2026-12-11T09:00:00.000Z"
+  }
+]

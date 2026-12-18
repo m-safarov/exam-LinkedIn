@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 450">
+<circle cx="225" cy="225" r="225" fill="#38393b"/>
+<g transform="translate(0 0) scale(1 1)">
+<g transform="rotate(14 225 240)">
+<rect x="130" y="70" width="190" height="370" fill="#111" rx="28"/>
+<rect x="140" y="82" width="170" height="346" fill="#fff" rx="20"/>
+<circle cx="225" cy="190" r="58" fill="#78936f"/>
+<circle cx="225" cy="190" r="46" fill="#dbe6e8"/>
+<circle cx="225" cy="180" r="20" fill="#f2c3a0"/>
+<path d="M185 226c4-34 76-34 80 0a52 52 0 0 1-80 0z" fill="#144a53"/>
+<path d="M204 178c-4-30 46-32 42 0c-12-8-28-8-42 0z" fill="#3b2418"/>
+<rect x="175" y="264" width="100" height="12" fill="#122b3a" rx="6"/>
+<rect x="195" y="286" width="60" height="8" fill="#a8b4bf" rx="4"/>
+<rect x="160" y="314" width="130" height="7" fill="#dbe0e5" rx="3"/>
+<rect x="160" y="330" width="130" height="7" fill="#dbe0e5" rx="3"/>
+<rect x="160" y="346" width="90" height="7" fill="#dbe0e5" rx="3"/>
+</g>
+</g>
+<path d="M330 449c-30-50-20-90-60-96c-20-4-20 18 0 26c10 30 10 60 24 72z" fill="#f2c3a0"/>
+</svg>

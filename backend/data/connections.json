@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "senderId": 1,
+    "receiverId": 2,
+    "status": "accepted",
+    "createdAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "senderId": 3,
+    "receiverId": 1,
+    "status": "accepted",
+    "createdAt": "2026-12-04T09:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "senderId": 4,
+    "receiverId": 1,
+    "status": "pending",
+    "createdAt": "2026-12-06T09:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "senderId": 2,
+    "receiverId": 5,
+    "status": "pending",
+    "createdAt": "2026-12-07T09:00:00.000Z"
+  }
+]

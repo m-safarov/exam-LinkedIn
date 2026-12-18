@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "title": "Junior Frontend Developer",
+    "company": "Somon Tech",
+    "location": "Dushanbe",
+    "type": "Full-time",
+    "description": "Somon Tech ба Junior Frontend Developer ҷустуҷӯ мекунад.",
+    "requirements": [
+      "Git",
+      "Кор дар даста",
+      "Англисӣ (хондан)"
+    ],
+    "createdAt": "2026-12-05T09:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "React Developer",
+    "company": "Pamir Soft",
+    "location": "Remote",
+    "type": "Remote",
+    "description": "Pamir Soft ба React Developer ҷустуҷӯ мекунад.",
+    "requirements": [
+      "Git",
+      "Кор дар даста",
+      "Англисӣ (хондан)"
+    ],
+    "createdAt": "2026-12-06T09:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Node.js Developer",
+    "company": "Khujand IT",
+    "location": "Khujand",
+    "type": "Full-time",
+    "description": "Khujand IT ба Node.js Developer ҷустуҷӯ мекунад.",
+    "requirements": [
+      "Git",
+      "Кор дар даста",
+      "Англисӣ (хондан)"
+    ],
+    "createdAt": "2026-12-07T09:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "UI/UX Designer",
+    "company": "Design Lab",
+    "location": "Dushanbe",
+    "type": "Part-time",
+    "description": "Design Lab ба UI/UX Designer ҷустуҷӯ мекунад.",
+    "requirements": [
+      "Git",
+      "Кор дар даста",
+      "Англисӣ (хондан)"
+    ],
+    "createdAt": "2026-12-08T09:00:00.000Z"
+  },
+  {
+    "id": 5,
+    "title": "QA Engineer",
+    "company": "Quality Hub",
+    "location": "Remote",
+    "type": "Contract",
+    "description": "Quality Hub ба QA Engineer ҷустуҷӯ мекунад.",
+    "requirements": [
+      "Git",
+      "Кор дар даста",
+      "Англисӣ (хондан)"
+    ],
+    "createdAt": "2026-12-09T09:00:00.000Z"
+  },
+  {
+    "id": 6,
+    "title": "Full Stack Developer",
+    "company": "Orion Systems",
+    "location": "Dushanbe",
+    "type": "Full-time",
+    "description": "Orion Systems ба Full Stack Developer ҷустуҷӯ мекунад.",
+    "requirements": [
+      "Git",
+      "Кор дар даста",
+      "Англисӣ (хондан)"
+    ],
+    "createdAt": "2026-12-10T09:00:00.000Z"
+  },
+  {
+    "id": 7,
+    "title": "Frontend Intern",
+    "company": "Start Academy",
+    "location": "Dushanbe",
+    "type": "Internship",
+    "description": "Start Academy ба Frontend Intern ҷустуҷӯ мекунад.",
+    "requirements": [
+      "Git",
+      "Кор дар даста",
+      "Англисӣ (хондан)"
+    ],
+    "createdAt": "2026-12-11T09:00:00.000Z"
+  },
+  {
+    "id": 8,
+    "title": "TypeScript Developer",
+    "company": "Cloud Nine",
+    "location": "Remote",
+    "type": "Remote",
+    "description": "Cloud Nine ба TypeScript Developer ҷустуҷӯ мекунад.",
+    "requirements": [
+      "Git",
+      "Кор дар даста",
+      "Англисӣ (хондан)"
+    ],
+    "createdAt": "2026-12-12T09:00:00.000Z"
+  }
+]

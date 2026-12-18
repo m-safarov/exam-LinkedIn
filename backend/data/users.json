@@ -1,0 +1,115 @@
+[
+  {
+    "id": 1,
+    "firstName": "Admin",
+    "lastName": "User",
+    "email": "admin@test.com",
+    "passwordHash": "$2b$10$HBEZYC9oqT62a3XcNece2Ojhb0vs5sqxNoitycCwDP/7qpJtHoTt6",
+    "headline": "Frontend Developer (React)",
+    "location": "Dushanbe",
+    "about": "React, Next.js ва TypeScript меомӯзам.",
+    "avatarUrl": "",
+    "coverUrl": "",
+    "experience": [
+      {
+        "id": 1,
+        "title": "Junior Frontend Developer",
+        "company": "Tech Startup",
+        "location": "Dushanbe",
+        "startDate": "2026-01",
+        "endDate": "",
+        "description": "React UI"
+      }
+    ],
+    "education": [
+      {
+        "id": 1,
+        "school": "TNU",
+        "degree": "Bachelor",
+        "field": "Computer Science",
+        "startYear": 2022,
+        "endYear": 2026
+      }
+    ],
+    "skills": [
+      "React",
+      "TypeScript",
+      "CSS"
+    ],
+    "createdAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "firstName": "Madina",
+    "lastName": "Rahimova",
+    "email": "madina@test.com",
+    "passwordHash": "$2b$10$HBEZYC9oqT62a3XcNece2Ojhb0vs5sqxNoitycCwDP/7qpJtHoTt6",
+    "headline": "Backend Developer (Node.js)",
+    "location": "Khujand",
+    "about": "API ва база месозам.",
+    "avatarUrl": "",
+    "coverUrl": "",
+    "experience": [],
+    "education": [],
+    "skills": [
+      "Node.js",
+      "Express"
+    ],
+    "createdAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "firstName": "Firuz",
+    "lastName": "Nazarov",
+    "email": "firuz@test.com",
+    "passwordHash": "$2b$10$HBEZYC9oqT62a3XcNece2Ojhb0vs5sqxNoitycCwDP/7qpJtHoTt6",
+    "headline": "UI/UX Designer",
+    "location": "Dushanbe",
+    "about": "Интерфейсҳои содда ва зебо.",
+    "avatarUrl": "",
+    "coverUrl": "",
+    "experience": [],
+    "education": [],
+    "skills": [
+      "Figma"
+    ],
+    "createdAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "firstName": "Nigina",
+    "lastName": "Saidova",
+    "email": "nigina@test.com",
+    "passwordHash": "$2b$10$HBEZYC9oqT62a3XcNece2Ojhb0vs5sqxNoitycCwDP/7qpJtHoTt6",
+    "headline": "QA Engineer",
+    "location": "Bokhtar",
+    "about": "Тест ва сифати маҳсулот.",
+    "avatarUrl": "",
+    "coverUrl": "",
+    "experience": [],
+    "education": [],
+    "skills": [
+      "Testing"
+    ],
+    "createdAt": "2026-12-01T09:00:00.000Z"
+  },
+  {
+    "id": 5,
+    "firstName": "Dilshod",
+    "lastName": "Umarov",
+    "email": "dilshod@test.com",
+    "passwordHash": "$2b$10$HBEZYC9oqT62a3XcNece2Ojhb0vs5sqxNoitycCwDP/7qpJtHoTt6",
+    "headline": "Full Stack Developer",
+    "location": "Kulob",
+    "about": "MERN ва Next.js.",
+    "avatarUrl": "",
+    "coverUrl": "",
+    "experience": [],
+    "education": [],
+    "skills": [
+      "React",
+      "Node.js"
+    ],
+    "createdAt": "2026-12-01T09:00:00.000Z"
+  }
+]
