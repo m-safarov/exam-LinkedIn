@@ -6,6 +6,7 @@ import MessageList from "@/components/messages/MessageList"
 import { Card } from "@/components/ui/card"
 import { getMe } from "@/server/auth.server.actions"
 import { getConversations, getMessages } from "@/server/messages.server.actions"
+import { getUserById } from "@/server/users.server.actions"
 
 interface MessagesPageProps {
   searchParams: Promise<{ user?: string }>
@@ -20,7 +21,7 @@ export default async function MessagesPage({ searchParams }: MessagesPageProps) 
   const chatUserId = userId ? Number(userId) : undefined
   const messages = chatUserId === undefined ? null : await getMessages(chatUserId)
   const conversations = await getConversations()
-  const peer = conversations?.find((el) => el.user.id === chatUserId)?.user
+  const profile = chatUserId === undefined ? null : await getUserById(chatUserId)
 
   return (
     <section className="grid min-w-0 gap-4 md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-[332px_minmax(0,1fr)]
@@ -30,7 +31,7 @@ export default async function MessagesPage({ searchParams }: MessagesPageProps) 
         <ConversationList conversations={conversations} selectedUserId={chatUserId} />
       </div>
       {chatUserId !== undefined && (
-        <MessageList messages={messages} peer={peer} userId={chatUserId} />
+        <MessageList messages={messages} peer={profile ?? undefined} userId={chatUserId} />
       )}
       {chatUserId === undefined && conversations && conversations.length > 0 && (
         <Card className="hidden items-center justify-center gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:flex md:p-6">

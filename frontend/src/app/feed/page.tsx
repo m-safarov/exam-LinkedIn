@@ -5,6 +5,7 @@ import { redirect } from "next/navigation"
 import { getTranslations } from "next-intl/server"
 import CreatePost from "@/components/feed/CreatePost"
 import PostCard from "@/components/feed/PostCard"
+import BackLink from "@/components/layout/BackLink"
 import ProfileCard from "@/components/profile/ProfileCard"
 import ProfileSidebar from "@/components/profile/ProfileSidebar"
 import { Button } from "@/components/ui/button"
@@ -62,19 +63,19 @@ export default async function FeedPage({ searchParams }: FeedPageProps) {
               <p><span className="lg:hidden">{t("comments")}</span><span className="hidden lg:inline">{t("commentsReceived")}</span> <strong>{comments}</strong></p>
             </Link>
           )}
-          <div className={`${ownPosts ? "hidden border-t-[1px]" : "grid"} gap-1 border-gray-200 px-4 py-3 font-semibold lg:grid [&>a]:flex [&>a]:items-center [&>a]:gap-2 [&>a]:py-1 [&>a:hover]:underline [&_svg]:size-4`}>
-            <Link href="/network"><Users /> {t("myNetwork")}</Link>
-            <Link href="/jobs"><BriefcaseBusiness /> {t("findJobs")}</Link>
+          <div className={`${ownPosts ? "hidden border-t-[1px]" : "grid"} gap-1 border-gray-200 p-2 font-semibold lg:grid [&>a]:flex [&>a]:items-center [&>a]:gap-2 [&>a]:rounded-lg [&>a]:p-2 [&>a:hover]:bg-blue-50 [&_svg]:size-4`}>
+            <Link href="/network?from=feed"><Users /> {t("myNetwork")}</Link>
+            <Link href="/jobs?from=feed"><BriefcaseBusiness /> {t("findJobs")}</Link>
           </div>
-          <div className="grid gap-1 border-t-[1px] border-gray-200 px-4 py-3 font-semibold [&>a]:flex [&>a]:items-center [&>a]:gap-2 [&>a]:py-1 [&>a:hover]:underline [&>a[aria-current]]:text-[#0a66c2]! [&_svg]:size-4">
-            {filter && <Link href="/feed"><Newspaper /> {t("allPosts")}</Link>}
-            <Link href="/feed?saved=1" aria-current={saved ? "page" : undefined}><Bookmark /> {t("savedPosts")}</Link>
-            <Link href="/feed?reposts=1" aria-current={reposts ? "page" : undefined}><Repeat2 /> {t("myReposts")}</Link>
+          <div className="grid gap-1 border-t-[1px] border-gray-200 p-2 font-semibold [&>a]:flex [&>a]:items-center [&>a]:gap-2 [&>a]:rounded-lg [&>a]:p-2 [&>a:hover]:bg-blue-50 [&>a[aria-current]]:text-[#0a66c2]! [&_svg]:size-4">
+            <Link href="/feed?saved=1" aria-current={saved ? "page" : undefined} className="aria-[current=page]:bg-blue-50"><Bookmark /> {t("savedPosts")}</Link>
+            <Link href="/feed?reposts=1" aria-current={reposts ? "page" : undefined} className="aria-[current=page]:bg-blue-50"><Repeat2 /> {t("myReposts")}</Link>
           </div>
         </Card>
       </aside>
       <div className="flex min-w-0 flex-col gap-4 lg:flex-1">
         <CreatePost />
+        {filter && <BackLink />}
         {filter && <h1 className="text-xl font-semibold text-black/90">{reposts ? t("myReposts") : t("savedPosts")}</h1>}
         {!posts && <p className="text-sm text-red-600">{t("loadError")}</p>}
         {posts && posts.length === 0 && (

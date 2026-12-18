@@ -3,6 +3,7 @@ import { redirect } from "next/navigation"
 import { getTranslations } from "next-intl/server"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import BackLink from "@/components/layout/BackLink"
 import ProfileCard from "@/components/profile/ProfileCard"
 import { Card } from "@/components/ui/card"
 import ConnectionsList from "@/components/network/ConnectionsList"
@@ -13,7 +14,12 @@ import { getMe } from "@/server/auth.server.actions"
 import { getConnections, getRequests } from "@/server/connections.server.actions"
 import { getSuggestions } from "@/server/users.server.actions"
 
-export default async function NetworkPage() {
+interface NetworkPageProps {
+  searchParams: Promise<{ from?: string }>
+}
+
+export default async function NetworkPage({ searchParams }: NetworkPageProps) {
+  const { from } = await searchParams
   const t = await getTranslations("Network")
   const links = await getTranslations("Links")
   const user = await getMe()
@@ -29,6 +35,7 @@ export default async function NetworkPage() {
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_300px] lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
+        {from && <BackLink />}
         <RequestsList requests={requests} />
         <SuggestionsGrid users={suggestions} />
         <ConnectionsList connections={connections} />

@@ -1,6 +1,6 @@
 // OWNER: DEV 1 — Job model matching backend/data/jobs.json.
 
-export type JobType = "Full-time" | "Part-time" | "Remote" | "Internship" | "Contract"
+export type JobType = "Remote" | "Office" | "Hybrid"
 
 export interface Job {
   id: number

@@ -619,7 +619,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/jobs?q=react&type=Full-time&location=Dushanbe",
+              "raw": "{{baseUrl}}/jobs?q=developer&type=Office&location=Dushanbe",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -629,11 +629,11 @@
               "query": [
                 {
                   "key": "q",
-                  "value": "react"
+                  "value": "developer"
                 },
                 {
                   "key": "type",
-                  "value": "Full-time"
+                  "value": "Office"
                 },
                 {
                   "key": "location",

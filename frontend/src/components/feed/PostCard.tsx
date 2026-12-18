@@ -32,7 +32,7 @@ export default function PostCard({ post }: PostCardProps) {
   const [comments, setComments] = useState<Comment[] | null>(null)
   const [commentError, setCommentError] = useState("")
   const isOwner = post.authorId === user?.id
-  const date = new Date(post.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+  const date = new Date(post.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dushanbe" })
 
   const closeModal = () => {
     setError("")
@@ -288,7 +288,7 @@ function CommentList({ postId, comments, onAdded }: CommentListProps) {
                 {el.author && <p className="text-sm font-semibold wrap-anywhere text-black/90">{el.author.firstName} {el.author.lastName}</p>}
                 <p className="my-1 text-sm leading-5 whitespace-pre-wrap wrap-anywhere text-black/90">{el.text}</p>
                 <time dateTime={el.createdAt} className="block text-xs text-black/60">
-                  {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+                  {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dushanbe" })}
                 </time>
               </div>
             </li>
