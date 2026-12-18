@@ -97,15 +97,13 @@ export default function PostCard({ post }: PostCardProps) {
           </div>
           {isOwner && (
             <div className="flex shrink-0">
-              {!post.repost && (
-                <Button
-                  type="button" variant="ghost" size="icon-lg" aria-label={t("editPost")}
-                  className="rounded-full text-black/60"
-                  onClick={() => setModal("edit")}
-                >
-                  <Pencil className="size-[20px]" />
-                </Button>
-              )}
+              <Button
+                type="button" variant="ghost" size="icon-lg" aria-label={t("editPost")}
+                className="rounded-full text-black/60"
+                onClick={() => setModal("edit")}
+              >
+                <Pencil className="size-[20px]" />
+              </Button>
               <Button
                 type="button" variant="ghost" size="icon-lg" aria-label={t("deletePost")}
                 className="rounded-full text-black/60 hover:bg-red-50 hover:text-red-700"
@@ -116,22 +114,7 @@ export default function PostCard({ post }: PostCardProps) {
             </div>
           )}
         </div>
-        {post.repost && (
-          <>
-            <p className="flex items-center gap-2 text-sm text-black/60"><Repeat2 className="size-4" /> {t("repostedPost")}</p>
-            <div className="flex min-w-0 flex-col gap-3 rounded-lg border border-gray-300 p-3">
-              {post.repost.author && (
-                <Link href={`/profile/${post.repost.authorId}`} className="flex items-center gap-3 hover:text-[#0a66c2]!">
-                  <ProfileAvatar user={post.repost.author} size="sm" />
-                  <h3 className="text-base font-semibold wrap-anywhere">{post.repost.author.firstName} {post.repost.author.lastName}</h3>
-                </Link>
-              )}
-              <p className="text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90">{post.repost.text}</p>
-              {post.repost.imageUrl && <img src={post.repost.imageUrl} alt={t("postImage")} className="max-h-[65dvh] w-full rounded-lg bg-gray-50 object-contain" />}
-            </div>
-          </>
-        )}
-        {post.text && <p className="text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90">{post.text}</p>}
+        <p className="text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90">{post.text}</p>
         {post.imageUrl && <img src={post.imageUrl} alt={t("postImage")} className="max-h-[65dvh] w-full rounded-lg bg-gray-50 object-contain" />}
         <PostActions post={post} commentsOpen={comments !== null} onComment={handleComment} />
         {commentError && <p role="alert" className="text-sm text-red-600">{commentError}</p>}

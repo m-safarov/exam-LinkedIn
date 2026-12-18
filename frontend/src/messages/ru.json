@@ -71,14 +71,14 @@
     "postComment": "Отправить",
     "posted": "Опубликовано",
     "repost": "Репост",
-    "repostedPost": "Сделан репост",
-    "repostAdded": "Репост сделан",
+    "repostAdded": "Добавлено в «Мои репосты»",
     "repostRemoved": "Репост отменён",
     "bookmarkAdded": "Публикация сохранена",
     "bookmarkRemoved": "Удалено из сохранённых",
     "savedPosts": "Сохранённые",
     "allPosts": "Все публикации",
-    "more": "Показать ещё"
+    "more": "Показать ещё",
+    "myReposts": "Мои репосты"
   },
   "Jobs": {
     "title": "Вакансии",
@@ -204,7 +204,10 @@
     "follow": "Подписаться",
     "following": "Вы подписаны",
     "accept": "Принять",
-    "endorse": "Подтвердить {name}"
+    "endorse": "Подтвердить {name}",
+    "posts": "Публикации",
+    "reposts": "Репосты",
+    "noReposts": "Репостов пока нет"
   },
   "Auth": {
     "signInTitle": "Вход в LinkedIn",

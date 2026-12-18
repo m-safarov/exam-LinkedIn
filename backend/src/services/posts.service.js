@@ -60,14 +60,11 @@ export async function getPosts(userId) {
   const bookmarks = await readData("bookmarks")
   posts.sort((first, second) => Date.parse(second.createdAt) - Date.parse(first.createdAt) || second.id - first.id)
   return posts.map((el) => {
-    // Дар репост пости аслӣ нишон дода мешавад
-    const original = posts.find((p) => p.id === el.repostId)
     const reposts = posts.filter((p) => p.repostId === (el.repostId ?? el.id))
     return {
       ...el,
       author: getAuthor(users, el.authorId),
       commentsCount: comments.filter((c) => c.postId === el.id).length,
-      repost: original ? { ...original, author: getAuthor(users, original.authorId) } : null,
       repostsCount: reposts.length,
       reposted: reposts.find((p) => p.authorId === userId) !== undefined,
       bookmarked: bookmarks.find((b) => b.postId === el.id && b.userId === userId) !== undefined,

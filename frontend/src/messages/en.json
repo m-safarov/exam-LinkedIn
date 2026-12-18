@@ -71,14 +71,14 @@
     "postComment": "Post comment",
     "posted": "Post published",
     "repost": "Repost",
-    "repostedPost": "Reposted this",
-    "repostAdded": "Reposted",
+    "repostAdded": "Added to My reposts",
     "repostRemoved": "Repost removed",
     "bookmarkAdded": "Post saved",
     "bookmarkRemoved": "Post removed from saved",
     "savedPosts": "Saved posts",
     "allPosts": "All posts",
-    "more": "Show more"
+    "more": "Show more",
+    "myReposts": "My reposts"
   },
   "Jobs": {
     "title": "Jobs",
@@ -204,7 +204,10 @@
     "follow": "Follow",
     "following": "Following",
     "accept": "Accept",
-    "endorse": "Endorse {name}"
+    "endorse": "Endorse {name}",
+    "posts": "Posts",
+    "reposts": "Reposts",
+    "noReposts": "No reposts yet"
   },
   "Auth": {
     "signInTitle": "Sign in to LinkedIn",

@@ -71,14 +71,14 @@
     "postComment": "Фиристодан",
     "posted": "Пост нашр шуд",
     "repost": "Репост",
-    "repostedPost": "Репост кард",
-    "repostAdded": "Репост шуд",
+    "repostAdded": "Ба «Репостҳои ман» илова шуд",
     "repostRemoved": "Репост бекор шуд",
     "bookmarkAdded": "Пост захира шуд",
     "bookmarkRemoved": "Пост аз захира баромад",
     "savedPosts": "Постҳои захирашуда",
     "allPosts": "Ҳамаи постҳо",
-    "more": "Бештар"
+    "more": "Бештар",
+    "myReposts": "Репостҳои ман"
   },
   "Jobs": {
     "title": "Вакансияҳо",
@@ -204,7 +204,10 @@
     "follow": "Обуна шудан",
     "following": "Обуна шудед",
     "accept": "Қабул кардан",
-    "endorse": "Тасдиқи {name}"
+    "endorse": "Тасдиқи {name}",
+    "posts": "Постҳо",
+    "reposts": "Репостҳо",
+    "noReposts": "Репост нест"
   },
   "Auth": {
     "signInTitle": "Даромадан ба LinkedIn",

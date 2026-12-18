@@ -1,5 +1,5 @@
 // OWNER: DEV 2 — Main posts feed page (/feed) stub.
-import { Bookmark, BriefcaseBusiness, Newspaper, Users } from "lucide-react"
+import { Bookmark, BriefcaseBusiness, Newspaper, Repeat2, Users } from "lucide-react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { getTranslations } from "next-intl/server"
@@ -22,7 +22,8 @@ export default async function FeedPage({ searchParams }: FeedPageProps) {
   const user = await getMe()
   if (!user) redirect("/login")
 
-  const allPosts = await getPosts()
+  // Репостҳо дар лента нестанд, онҳо дар профил, дар «Фаъолият»
+  const allPosts = (await getPosts())?.filter((el) => !el.repostId)
   const posts = saved ? allPosts?.filter((el) => el.bookmarked) : allPosts
   // Дар як саҳифа 5 пост, «Бештар» боз 5-тои дигар мекушояд
   const pageNumber = Number(page) || 1
@@ -60,6 +61,9 @@ export default async function FeedPage({ searchParams }: FeedPageProps) {
             <Link href={saved ? "/feed" : "/feed?saved=1"} className="flex items-center gap-2 hover:underline">
               {saved ? <Newspaper className="size-4" /> : <Bookmark className="size-4" />}
               {saved ? t("allPosts") : t("savedPosts")}
+            </Link>
+            <Link href={`/profile/${user.id}?tab=reposts#activity`} className="mt-3 flex items-center gap-2 hover:underline">
+              <Repeat2 className="size-4" /> {t("myReposts")}
             </Link>
           </div>
         </Card>

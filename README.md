@@ -141,7 +141,8 @@ git pull
 | Тасдиқи малака (endorsements) | `/profile/[id]` |
 | Обуна (follow) бе контакт | `/profile/[id]` |
 | Шумораи паёмҳои нохонда | `/messages` |
-| Repost ва захираи пост | `/feed`, `/feed?saved=1` |
+| Repost: дар профил, дар «Фаъолият» | `/profile/[id]?tab=reposts` |
+| Захираи пост | `/feed?saved=1` |
 | Pagination: 5 пост, баъд «Бештар» | `/feed?page=` |
 | Темаи торик | менюи профил |
 | Skeleton ҳангоми loading, toast баъди амал | ҳамаи саҳифаҳо |
