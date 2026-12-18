@@ -204,10 +204,7 @@
     "follow": "Обуна шудан",
     "following": "Обуна шудед",
     "accept": "Қабул кардан",
-    "endorse": "Тасдиқи {name}",
-    "posts": "Постҳо",
-    "reposts": "Репостҳо",
-    "noReposts": "Репост нест"
+    "endorse": "Тасдиқи {name}"
   },
   "Auth": {
     "signInTitle": "Даромадан ба LinkedIn",

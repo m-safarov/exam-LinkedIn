@@ -13,18 +13,27 @@ import { getMe } from "@/server/auth.server.actions"
 import { getPosts } from "@/server/posts.server.actions"
 
 interface FeedPageProps {
-  searchParams: Promise<{ page?: string; saved?: string }>
+  searchParams: Promise<{ page?: string; saved?: string; reposts?: string }>
 }
 
 export default async function FeedPage({ searchParams }: FeedPageProps) {
-  const { page, saved } = await searchParams
+  const { page, saved, reposts } = await searchParams
   const t = await getTranslations("Feed")
   const user = await getMe()
   if (!user) redirect("/login")
 
-  // Репостҳо дар лента нестанд, онҳо дар профил, дар «Фаъолият»
+  // Репостҳо дар лента нестанд, онҳо дар «Репостҳои ман»: /feed?reposts=1
   const allPosts = (await getPosts())?.filter((el) => !el.repostId)
-  const posts = saved ? allPosts?.filter((el) => el.bookmarked) : allPosts
+  let posts = allPosts
+  let filter = ""
+  if (saved) {
+    posts = allPosts?.filter((el) => el.bookmarked)
+    filter = "saved=1&"
+  }
+  if (reposts) {
+    posts = allPosts?.filter((el) => el.reposted)
+    filter = "reposts=1&"
+  }
   // Дар як саҳифа 5 пост, «Бештар» боз 5-тои дигар мекушояд
   const pageNumber = Number(page) || 1
   const count = pageNumber * 5
@@ -57,19 +66,16 @@ export default async function FeedPage({ searchParams }: FeedPageProps) {
             <Link href="/network"><Users /> {t("myNetwork")}</Link>
             <Link href="/jobs"><BriefcaseBusiness /> {t("findJobs")}</Link>
           </div>
-          <div className="border-t-[1px] border-gray-200 px-4 py-3 font-semibold">
-            <Link href={saved ? "/feed" : "/feed?saved=1"} className="flex items-center gap-2 hover:underline">
-              {saved ? <Newspaper className="size-4" /> : <Bookmark className="size-4" />}
-              {saved ? t("allPosts") : t("savedPosts")}
-            </Link>
-            <Link href={`/profile/${user.id}?tab=reposts#activity`} className="mt-3 flex items-center gap-2 hover:underline">
-              <Repeat2 className="size-4" /> {t("myReposts")}
-            </Link>
+          <div className="grid gap-1 border-t-[1px] border-gray-200 px-4 py-3 font-semibold [&>a]:flex [&>a]:items-center [&>a]:gap-2 [&>a]:py-1 [&>a:hover]:underline [&>a[aria-current]]:text-[#0a66c2]! [&_svg]:size-4">
+            {filter && <Link href="/feed"><Newspaper /> {t("allPosts")}</Link>}
+            <Link href="/feed?saved=1" aria-current={saved ? "page" : undefined}><Bookmark /> {t("savedPosts")}</Link>
+            <Link href="/feed?reposts=1" aria-current={reposts ? "page" : undefined}><Repeat2 /> {t("myReposts")}</Link>
           </div>
         </Card>
       </aside>
       <div className="flex min-w-0 flex-col gap-4 lg:flex-1">
         <CreatePost />
+        {filter && <h1 className="text-xl font-semibold text-black/90">{reposts ? t("myReposts") : t("savedPosts")}</h1>}
         {!posts && <p className="text-sm text-red-600">{t("loadError")}</p>}
         {posts && posts.length === 0 && (
           <Card className="items-center text-center gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
@@ -82,7 +88,7 @@ export default async function FeedPage({ searchParams }: FeedPageProps) {
             {posts.slice(0, count).map((el) => <PostCard key={el.id} post={el} />)}
             {posts.length > count && (
               <Button asChild variant="outline" className="h-10 self-center rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50">
-                <Link href={saved ? `/feed?saved=1&page=${pageNumber + 1}` : `/feed?page=${pageNumber + 1}`} scroll={false}>{t("more")}</Link>
+                <Link href={`/feed?${filter}page=${pageNumber + 1}`} scroll={false}>{t("more")}</Link>
               </Button>
             )}
           </div>

@@ -213,7 +213,8 @@ input, textarea, select { font: inherit; padding: 8px 10px; border: 1px solid va
   .dark [class*="aria-pressed:text-[#0a66c2]"][aria-pressed="true"],
   .dark [class*="aria-expanded:text-[#0a66c2]"][aria-expanded="true"],
   .dark [class*="data-[state=open]:text-[#0a66c2]"][data-state="open"],
-  .dark [class*="[&_strong]:text-[#0a66c2]"] strong { color: #71b7fb !important; }
+  .dark [class*="[&_strong]:text-[#0a66c2]"] strong,
+  .dark [class*="[&>a[aria-current]]:text-[#0a66c2]"] > a[aria-current] { color: #71b7fb !important; }
   .dark .border-\[\#0a66c2\] { border-color: #71b7fb !important; }
   .dark .bg-\[\#edf3f8\] { background-color: #24415c !important; }
   .dark .bg-black\/45 { background-color: rgb(0 0 0 / 65%) !important; }

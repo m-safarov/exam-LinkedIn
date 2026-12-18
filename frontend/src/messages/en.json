@@ -204,10 +204,7 @@
     "follow": "Follow",
     "following": "Following",
     "accept": "Accept",
-    "endorse": "Endorse {name}",
-    "posts": "Posts",
-    "reposts": "Reposts",
-    "noReposts": "No reposts yet"
+    "endorse": "Endorse {name}"
   },
   "Auth": {
     "signInTitle": "Sign in to LinkedIn",

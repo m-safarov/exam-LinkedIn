@@ -204,10 +204,7 @@
     "follow": "Подписаться",
     "following": "Вы подписаны",
     "accept": "Принять",
-    "endorse": "Подтвердить {name}",
-    "posts": "Публикации",
-    "reposts": "Репосты",
-    "noReposts": "Репостов пока нет"
+    "endorse": "Подтвердить {name}"
   },
   "Auth": {
     "signInTitle": "Вход в LinkedIn",
