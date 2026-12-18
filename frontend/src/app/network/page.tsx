@@ -1,9 +1,32 @@
-// OWNER: DEV 1 — Network connections and requests page (/network) stub.
+// OWNER: DEV 1 — Network connections and requests page (/network).
+import { redirect } from "next/navigation"
+import ConnectionsList from "@/components/network/ConnectionsList"
+import NetworkStats from "@/components/network/NetworkStats"
+import RequestsList from "@/components/network/RequestsList"
+import SuggestionsGrid from "@/components/network/SuggestionsGrid"
+import { getMe } from "@/server/auth.server.actions"
+import { getConnections, getRequests } from "@/server/connections.server.actions"
+import { getSuggestions } from "@/server/users.server.actions"
 
-export default function NetworkPage() {
+export default async function NetworkPage() {
+  const user = await getMe()
+  if (!user) redirect("/login")
+
+  const connections = await getConnections()
+  const requests = await getRequests()
+  const suggestions = await getSuggestions()
+  if (!connections || !requests || !suggestions) {
+    return <p className="p-4 text-sm text-red-600">Could not load network</p>
+  }
+
   return (
-    <section className="page">
-      <h1>Network</h1>
-    </section>
-  );
+    <div className="grid gap-4 lg:grid-cols-[1fr_300px] lg:items-start">
+      <div className="flex min-w-0 flex-col gap-4">
+        <RequestsList requests={requests} />
+        <SuggestionsGrid users={suggestions} />
+        <ConnectionsList connections={connections} />
+      </div>
+      <NetworkStats connectionsCount={connections.length} requestsCount={requests.length} />
+    </div>
+  )
 }
