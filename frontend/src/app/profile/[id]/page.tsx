@@ -14,12 +14,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
   if (!user) redirect("/login")
 
   const profile = await getUserById(Number(id))
-  if (!profile) return <p className="p-4 text-sm text-red-600">User not found</p>
+  if (!profile) return <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 wrap-anywhere text-[#99251d]">User not found</p>
 
   const isOwner = user.id === profile.id
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_300px] lg:items-start">
+    <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_304px] lg:gap-6 lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
         <ProfileHeader profile={profile} isOwner={isOwner} />
         <ExperienceSection experience={profile.experience} isOwner={isOwner} />

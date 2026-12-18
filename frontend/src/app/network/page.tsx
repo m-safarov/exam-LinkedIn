@@ -16,11 +16,11 @@ export default async function NetworkPage() {
   const requests = await getRequests()
   const suggestions = await getSuggestions()
   if (!connections || !requests || !suggestions) {
-    return <p className="p-4 text-sm text-red-600">Could not load network</p>
+    return <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 wrap-anywhere text-[#99251d]">Could not load network</p>
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_300px] lg:items-start">
+    <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_304px] lg:gap-6 lg:items-start">
       <div className="flex min-w-0 flex-col gap-4">
         <RequestsList requests={requests} />
         <SuggestionsGrid users={suggestions} />

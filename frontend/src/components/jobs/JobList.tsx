@@ -8,7 +8,7 @@ interface JobListProps {
 
 export default function JobList({ jobs }: JobListProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="grid min-w-0 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
       {jobs.map((el) => (
         <JobCard key={el.id} job={el} />
       ))}
