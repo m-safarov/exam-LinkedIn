@@ -257,7 +257,7 @@ function PostActions({ post, commentsOpen, onComment }: PostActionsProps) {
         </Button>
         <Button type="button" variant="ghost" className="text-black/60 aria-pressed:bg-blue-50 aria-pressed:text-[#0a66c2] aria-pressed:[&_svg]:fill-current" aria-pressed={post.bookmarked} disabled={saving} onClick={handleBookmark}>
           <Bookmark className="size-[20px]" />
-          {common("save")}
+          {post.bookmarked ? common("saved") : common("save")}
         </Button>
       </div>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
