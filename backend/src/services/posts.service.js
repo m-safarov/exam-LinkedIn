@@ -1,6 +1,7 @@
 // OWNER: DEV 2 — Сервис постов, лайков и комментариев (posts.json, comments.json).
 import createNotification from "../utils/createNotification.js"
 import { nextId, readData, writeData } from "../utils/db.js"
+import { writeNotifications } from "./notifications.service.js"
 
 let pendingWrite = Promise.resolve()
 
@@ -102,7 +103,11 @@ export async function toggleLike(userId, id) {
 
     await writeData("posts", posts)
     try {
-      if (likedByMe) await createNotification(post.authorId, "like", userId, post.id)
+      if (likedByMe) {
+        await writeNotifications(async () => {
+          await createNotification(post.authorId, "like", userId, post.id)
+        })
+      }
     } catch (error) {
       post.likes = likes
       await writeData("posts", posts)
@@ -129,7 +134,9 @@ export async function addComment(userId, postId, text) {
     const comment = { id: nextId(comments), postId, authorId: userId, text, createdAt: new Date().toISOString() }
     await writeData("comments", [...comments, comment])
     try {
-      await createNotification(post.authorId, "comment", userId, postId)
+      await writeNotifications(async () => {
+        await createNotification(post.authorId, "comment", userId, postId)
+      })
     } catch (error) {
       await writeData("comments", comments)
       throw error

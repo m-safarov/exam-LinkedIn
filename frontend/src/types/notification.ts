@@ -1,21 +1,21 @@
 // OWNER: DEV 2 — Notification model matching backend/data/notifications.json.
 
-import type { UserSummary } from '@/types/user';
+import type { UserSummary } from "@/types/user"
 
-export type NotificationType = 'like' | 'comment' | 'request' | 'accepted';
+export type NotificationType = "like" | "comment" | "request" | "accepted"
 
 export interface Notification {
-  id: number;
-  userId: number;
-  type: NotificationType;
-  fromUserId: number;
-  postId: number | null;
-  read: boolean;
-  createdAt: string;
-  fromUser?: UserSummary;
+  id: number
+  userId: number
+  type: NotificationType
+  fromUserId: number
+  postId: number | null
+  read: boolean
+  createdAt: string
+  fromUser?: UserSummary | null
 }
 
 export interface NotificationsResponse {
-  notifications: Notification[];
-  unreadCount: number;
+  notifications: Notification[]
+  unreadCount: number
 }
