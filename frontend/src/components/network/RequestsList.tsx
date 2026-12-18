@@ -2,6 +2,7 @@
 "use client"
 
 import { UserRoundPlus } from "lucide-react"
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useState } from "react"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
@@ -15,6 +16,7 @@ interface RequestsListProps {
 }
 
 export default function RequestsList({ requests }: RequestsListProps) {
+  const t = useTranslations("Network")
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
 
@@ -36,12 +38,12 @@ export default function RequestsList({ requests }: RequestsListProps) {
     <Card className="relative gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
       <h2 className="flex items-center gap-2 text-xl font-semibold text-black/90">
         <UserRoundPlus className="size-5 text-black/60" />
-        Requests
+        {t("requests")}
       </h2>
       {error && <p className="text-sm text-red-600">{error}</p>}
       {requests.length === 0 && (
         <div>
-          <p className="pt-2 pr-24 text-sm text-gray-500">Дархост нест</p>
+          <p className="pt-2 pr-24 text-sm text-gray-500">{t("noRequests")}</p>
           <img src="/photos/studio-letters.webp" alt="" width={460} height={316} className="absolute top-1/2 right-4 h-auto w-20 -translate-y-1/2 md:right-6 md:w-28" />
         </div>
       )}
@@ -65,7 +67,7 @@ export default function RequestsList({ requests }: RequestsListProps) {
                 className="h-10 rounded-full px-4"
                 onClick={() => handleDecline(el.id)}
               >
-                Decline
+                {t("decline")}
               </Button>
               <Button
                 type="button"
@@ -73,7 +75,7 @@ export default function RequestsList({ requests }: RequestsListProps) {
                 className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! text-white! hover:bg-[#004182]"
                 onClick={() => handleAccept(el.id)}
               >
-                Accept
+                {t("accept")}
               </Button>
             </div>
           </li>

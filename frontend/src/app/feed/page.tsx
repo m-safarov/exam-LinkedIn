@@ -2,6 +2,7 @@
 import { BriefcaseBusiness, Newspaper, Users } from "lucide-react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { getTranslations } from "next-intl/server"
 import CreatePost from "@/components/feed/CreatePost"
 import PostCard from "@/components/feed/PostCard"
 import ProfileCard from "@/components/profile/ProfileCard"
@@ -11,6 +12,7 @@ import { getMe } from "@/server/auth.server.actions"
 import { getPosts } from "@/server/posts.server.actions"
 
 export default async function FeedPage() {
+  const t = await getTranslations("Feed")
   const user = await getMe()
   if (!user) redirect("/login")
 
@@ -34,25 +36,25 @@ export default async function FeedPage() {
           {ownPosts && (
             <Link href={`/profile/${user.id}#activity`} className="grid grid-cols-3 gap-2 border-t-[1px] border-gray-200 p-3 text-center text-xs hover:text-[#0a66c2]! lg:grid-cols-1 lg:p-4 lg:text-left lg:text-sm
               [&>p]:flex [&>p]:flex-col-reverse [&>p]:justify-between lg:[&>p]:flex-row [&_strong]:text-sm [&_strong]:text-[#0a66c2]">
-              <h2 className="mb-1 hidden text-base font-semibold text-black/90 lg:block">My activity</h2>
-              <p>Posts <strong>{ownPosts.length}</strong></p>
-              <p><span>Likes<span className="hidden lg:inline"> received</span></span> <strong>{likes}</strong></p>
-              <p><span>Comments<span className="hidden lg:inline"> received</span></span> <strong>{comments}</strong></p>
+              <h2 className="mb-1 hidden text-base font-semibold text-black/90 lg:block">{t("myActivity")}</h2>
+              <p>{t("posts")} <strong>{ownPosts.length}</strong></p>
+              <p><span className="lg:hidden">{t("likes")}</span><span className="hidden lg:inline">{t("likesReceived")}</span> <strong>{likes}</strong></p>
+              <p><span className="lg:hidden">{t("comments")}</span><span className="hidden lg:inline">{t("commentsReceived")}</span> <strong>{comments}</strong></p>
             </Link>
           )}
           <div className={`${ownPosts ? "hidden border-t-[1px]" : "grid"} gap-1 border-gray-200 px-4 py-3 font-semibold lg:grid [&>a]:flex [&>a]:items-center [&>a]:gap-2 [&>a]:py-1 [&>a:hover]:underline [&_svg]:size-4`}>
-            <Link href="/network"><Users /> My network</Link>
-            <Link href="/jobs"><BriefcaseBusiness /> Find jobs</Link>
+            <Link href="/network"><Users /> {t("myNetwork")}</Link>
+            <Link href="/jobs"><BriefcaseBusiness /> {t("findJobs")}</Link>
           </div>
         </Card>
       </aside>
       <div className="flex min-w-0 flex-col gap-4 lg:flex-1">
         <CreatePost />
-        {!posts && <p className="text-sm text-red-600">Could not load posts</p>}
+        {!posts && <p className="text-sm text-red-600">{t("loadError")}</p>}
         {posts && posts.length === 0 && (
           <Card className="items-center text-center gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
             <Newspaper className="size-9 text-black/60" />
-            <p className="p-4 text-sm text-gray-500">Пост нест</p>
+            <p className="p-4 text-sm text-gray-500">{t("empty")}</p>
           </Card>
         )}
         {posts && posts.length > 0 && (

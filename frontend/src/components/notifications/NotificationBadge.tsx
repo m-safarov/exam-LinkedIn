@@ -2,6 +2,7 @@
 "use client"
 
 import { CheckCheck } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Badge } from "@/components/ui/badge"
@@ -9,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { getNotifications, markAllRead } from "@/server/notifications.server.actions"
 
 export default function NotificationBadge() {
+  const t = useTranslations("Notifications")
   const [count, setCount] = useState(0)
   const pathname = usePathname()
 
@@ -32,7 +34,7 @@ export default function NotificationBadge() {
   return (
     <Badge
       role="status"
-      aria-label={`${count} unread notifications`}
+      aria-label={t("unreadCount", { count })}
       className="absolute top-1 left-1/2 h-5 min-w-5 rounded-full border-white bg-red-700 px-1 text-xs font-semibold text-white"
     >
       {count}
@@ -45,6 +47,7 @@ interface MarkAllReadButtonProps {
 }
 
 export function MarkAllReadButton({ disabled }: MarkAllReadButtonProps) {
+  const t = useTranslations("Notifications")
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
 
@@ -66,7 +69,7 @@ export function MarkAllReadButton({ disabled }: MarkAllReadButtonProps) {
         onClick={handleMarkAllRead}
       >
         <CheckCheck className="size-[18px]" />
-        Mark all as read
+        {t("markAll")}
       </Button>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
     </div>

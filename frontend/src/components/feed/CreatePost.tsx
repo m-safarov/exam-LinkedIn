@@ -2,6 +2,7 @@
 "use client"
 
 import { Plus } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useState, type FormEvent, type KeyboardEvent } from "react"
 import Modal from "@/components/ui/Modal"
 import { Button } from "@/components/ui/button"
@@ -11,6 +12,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { createPost } from "@/server/posts.server.actions"
 
 export default function CreatePost() {
+  const t = useTranslations("Feed")
+  const common = useTranslations("Common")
   const [open, setOpen] = useState(false)
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
@@ -42,7 +45,7 @@ export default function CreatePost() {
       <Button
         type="button"
         variant="outline"
-        aria-label="Start a post"
+        aria-label={t("startPost")}
         className="group fixed right-4 bottom-4 z-20 size-20 rounded-full border-gray-300 bg-white p-0 shadow-lg hover:bg-white lg:right-8 lg:bottom-8"
         onClick={() => setOpen(true)}
       >
@@ -54,14 +57,14 @@ export default function CreatePost() {
           <Plus className="size-[24px] motion-safe:transition-transform motion-safe:duration-[900ms] motion-safe:group-hover:rotate-180" />
         </span>
       </Button>
-      <Modal open={open} onClose={() => !saving && closePost()} title="Start a post">
+      <Modal open={open} onClose={() => !saving && closePost()} title={t("startPost")}>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex min-w-0 flex-col gap-1">
-            <Label htmlFor="post-text">Post text</Label>
+            <Label htmlFor="post-text">{t("postText")}</Label>
             <Textarea className="min-h-28 max-h-[42dvh] border-gray-300! text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100" id="post-text" name="text" required minLength={1} onKeyDown={handleKeyDown} />
           </div>
           <div className="flex min-w-0 flex-col gap-1">
-            <Label htmlFor="post-image">Image URL</Label>
+            <Label htmlFor="post-image">{t("imageUrl")}</Label>
             <Input className="h-11 border-gray-300! bg-white text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100" id="post-image" name="imageUrl" />
           </div>
           {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
@@ -71,14 +74,14 @@ export default function CreatePost() {
               className="h-10 rounded-full px-4"
               disabled={saving} onClick={closePost}
             >
-              Cancel
+              {common("cancel")}
             </Button>
             <Button
               type="submit"
               className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! text-white! hover:bg-[#004182]"
               disabled={saving}
             >
-              Post
+              {t("post")}
             </Button>
           </div>
         </form>

@@ -1,5 +1,6 @@
 // OWNER: DEV 2 — Direct messaging and conversations page (/messages) stub.
 import { redirect } from "next/navigation"
+import { getTranslations } from "next-intl/server"
 import ConversationList from "@/components/messages/ConversationList"
 import MessageList from "@/components/messages/MessageList"
 import { Card } from "@/components/ui/card"
@@ -11,6 +12,7 @@ interface MessagesPageProps {
 }
 
 export default async function MessagesPage({ searchParams }: MessagesPageProps) {
+  const t = await getTranslations("Messages")
   const user = await getMe()
   if (!user) redirect("/login")
 
@@ -33,7 +35,7 @@ export default async function MessagesPage({ searchParams }: MessagesPageProps) 
       {chatUserId === undefined && conversations && conversations.length > 0 && (
         <Card className="hidden items-center justify-center gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:flex md:p-6">
           <img src="/photos/studio-letters.webp" alt="" width={460} height={316} className="mt-4 h-auto w-full max-w-[160px]" />
-          <p className="p-4 text-sm text-gray-500">Select a conversation</p>
+          <p className="p-4 text-sm text-gray-500">{t("select")}</p>
         </Card>
       )}
     </section>

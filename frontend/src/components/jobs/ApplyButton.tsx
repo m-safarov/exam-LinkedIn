@@ -2,6 +2,7 @@
 "use client"
 
 import { Check, SendHorizontal } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import ApplyModal from "@/components/jobs/ApplyModal"
 import { Button } from "@/components/ui/button"
@@ -12,6 +13,7 @@ interface ApplyButtonProps {
 }
 
 export default function ApplyButton({ job }: ApplyButtonProps) {
+  const t = useTranslations("Jobs")
   const [open, setOpen] = useState(false)
 
   return (
@@ -24,9 +26,9 @@ export default function ApplyButton({ job }: ApplyButtonProps) {
       >
         <SendHorizontal className="group-disabled:hidden" />
         <Check className="hidden group-disabled:block" />
-        {job.applied ? "Applied" : "Apply"}
+        {job.applied ? t("applied") : t("apply")}
       </Button>
-      {job.applied && <p className="mt-2 text-sm text-green-800">Ариза фиристода шуд</p>}
+      {job.applied && <p className="mt-2 text-sm text-green-800">{t("sent")}</p>}
       {open && <ApplyModal jobId={job.id} onClose={() => setOpen(false)} />}
     </>
   )

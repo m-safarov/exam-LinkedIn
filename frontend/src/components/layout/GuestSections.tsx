@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react';
@@ -80,18 +81,18 @@ const GAMES: SectionLink[] = [
 
 const SLIDES = [
   {
-    title: 'Let recruiters know you’re looking for work',
-    text: 'Choose whether to share your availability with recruiters or with everyone in your network.',
+    title: 'slide1Title',
+    text: 'slide1Text',
     image: '/photos/studio-portfolio.webp',
   },
   {
-    title: 'Start a conversation with a colleague',
-    text: 'A short message can help you catch up with people you worked with and hear about new opportunities.',
+    title: 'slide2Title',
+    text: 'slide2Text',
     image: '/photos/studio-letters.webp',
   },
   {
-    title: 'Follow news in your field',
-    text: 'Read the latest posts and newsletters from people in your industry.',
+    title: 'slide3Title',
+    text: 'slide3Text',
     image: '/photos/studio-explore.webp',
   },
 ];
@@ -284,6 +285,9 @@ interface GuestSectionsProps {
 }
 
 export default function GuestSections({ mode, action }: GuestSectionsProps) {
+  const t = useTranslations('Auth');
+  const linkText = useTranslations('Links');
+  const errors = useTranslations('Errors');
   const registering = mode === 'register';
   const { user } = useAuth();
   const router = useRouter();
@@ -297,15 +301,15 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
   const success = motion?.success === true;
   const rejected = motion?.success === false;
   const faded = success ? 'pointer-events-none opacity-0' : 'opacity-100';
-  const title = registering ? 'Create account' : 'Sign in to LinkedIn';
-  const done = registering ? 'Account created' : 'Signed in';
-  let buttonText = registering ? 'Create account' : 'Sign in';
-  if (saving) buttonText = registering ? 'Creating account…' : 'Signing in…';
+  const title = registering ? t('createAccount') : t('signInTitle');
+  const done = registering ? t('accountCreated') : t('signedIn');
+  let buttonText = registering ? t('createAccount') : t('signIn');
+  if (saving) buttonText = registering ? t('creating') : t('signingIn');
   if (success) buttonText = done;
 
   let hint = '';
-  if (registering || (length > 0 && length < 6)) hint = 'At least 6 characters';
-  if (registering && length >= 6) hint = 'Password length is valid';
+  if (registering || (length > 0 && length < 6)) hint = t('hintLength');
+  if (registering && length >= 6) hint = t('hintValid');
 
   // Баъди вуруд аввал аниматсияро тамом мекунем.
   useEffect(() => {
@@ -332,7 +336,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
     if (!(input instanceof HTMLInputElement)) return;
     const count = input.value.length;
     if (count < 6) {
-      rejectPassword(input, 'Enter at least 6 characters.');
+      rejectPassword(input, t('short'));
       return;
     }
 
@@ -342,7 +346,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
     setSaving(true);
     try {
       const message = await action(new FormData(event.currentTarget));
-      if (message === 'Wrong email or password') {
+      if (message === errors('Wrong email or password')) {
         rejectPassword(input, message);
         return;
       }
@@ -352,7 +356,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
       }
       setMotion({ success: true, count });
     } catch {
-      setError('Could not connect. Please try again.');
+      setError(t('noConnection'));
     } finally {
       setSaving(false);
     }
@@ -365,7 +369,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
           <h1 className="text-[28px] leading-tight font-semibold tracking-tight text-black/90 lg:text-[32px]">
             {title}
           </h1>
-          <p className="mt-2 text-base text-black/60">{registering ? 'Join the community' : 'Welcome back!'}</p>
+          <p className="mt-2 text-base text-black/60">{registering ? t('joinText') : t('welcome')}</p>
         </div>
         <form
           method="post"
@@ -383,22 +387,22 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
               <>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="flex min-w-0 flex-col gap-1">
-                    <Label htmlFor="firstName">First name</Label>
+                    <Label htmlFor="firstName">{t('firstName')}</Label>
                     <Input id="firstName" name="firstName" autoComplete="given-name" required minLength={2} maxLength={50} className="px-3.5!" readOnly={saving} />
                   </div>
                   <div className="flex min-w-0 flex-col gap-1">
-                    <Label htmlFor="lastName">Last name</Label>
+                    <Label htmlFor="lastName">{t('lastName')}</Label>
                     <Input id="lastName" name="lastName" autoComplete="family-name" required minLength={2} maxLength={50} className="px-3.5!" readOnly={saving} />
                   </div>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <Label htmlFor="headline">Headline <span className="font-normal text-slate-500">(optional)</span></Label>
-                  <Input id="headline" name="headline" autoComplete="organization-title" placeholder="e.g. Frontend Developer" maxLength={100} className="px-3.5!" readOnly={saving} />
+                  <Label htmlFor="headline">{t('headline')} <span className="font-normal text-slate-500">{t('optional')}</span></Label>
+                  <Input id="headline" name="headline" autoComplete="organization-title" placeholder={t('headlineExample')} maxLength={100} className="px-3.5!" readOnly={saving} />
                 </div>
               </>
             )}
             <div className="flex flex-col gap-1">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('email')}</Label>
               <div className="relative">
                 <Mail aria-hidden className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-slate-500" />
                 <Input type="email" id="email" name="email" autoComplete={registering ? 'email' : 'username'} placeholder="name@example.com" required className="pl-11! pr-3.5!" readOnly={saving} />
@@ -406,7 +410,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
             </div>
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor="password" className={`transition-opacity motion-reduce:transition-none ${faded}`}>Password</Label>
+            <Label htmlFor="password" className={`transition-opacity motion-reduce:transition-none ${faded}`}>{t('password')}</Label>
             <div className="relative">
               <div className={`relative transition-opacity motion-reduce:transition-none ${faded}`}>
                 <LockKeyhole aria-hidden className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-slate-500" />
@@ -427,7 +431,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
                   onInvalid={(event) => {
                     if (event.currentTarget.validity.tooShort && event.currentTarget.form?.querySelector(':invalid') === event.currentTarget) {
                       event.preventDefault();
-                      rejectPassword(event.currentTarget, 'Enter at least 6 characters.');
+                      rejectPassword(event.currentTarget, t('short'));
                     }
                   }}
                 />
@@ -435,7 +439,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
                   type="button"
                   variant="ghost"
                   size="icon-lg"
-                  aria-label={visible ? 'Hide password' : 'Show password'}
+                  aria-label={visible ? t('hidePassword') : t('showPassword')}
                   aria-pressed={visible}
                   onClick={() => {
                     setMotion(null);
@@ -478,9 +482,9 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
           </Button>
         </form>
         <p className={`mt-5 text-center text-sm text-slate-600 transition-opacity motion-reduce:transition-none ${faded}`}>
-          {registering ? 'Already have an account?' : 'New to LinkedIn?'}{' '}
+          {registering ? t('haveAccount') : t('newHere')}{' '}
           <Link href={registering ? '/login' : '/register'} className="font-semibold text-[#0a66c2]! hover:underline" tabIndex={success ? -1 : 0}>
-            {registering ? 'Sign in' : 'Join now'}
+            {registering ? t('signIn') : t('joinNow')}
           </Link>
         </p>
         {success && (
@@ -500,21 +504,21 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
     <>
       {authForm}
       <p className="mx-auto max-w-2xl px-5 py-6 text-center text-xs leading-relaxed text-slate-600">
-        By signing in, you agree to the LinkedIn{' '}
+        {t('agree')}{' '}
         <a href="https://www.linkedin.com/legal/user-agreement" className="font-semibold text-[#0a66c2]! hover:underline">
-          User Agreement
+          {linkText('User Agreement')}
         </a>,{' '}
         <a href="https://www.linkedin.com/legal/privacy-policy" className="font-semibold text-[#0a66c2]! hover:underline">
-          Privacy Policy
-        </a> and{' '}
+          {linkText('Privacy Policy')}
+        </a> {t('and')}{' '}
         <a href="https://www.linkedin.com/legal/cookie-policy" className="font-semibold text-[#0a66c2]! hover:underline">
-          Cookie Policy
+          {linkText('Cookie Policy')}
         </a>.
       </p>
       <section className="bg-slate-50">
         <PillSection
-          title="Explore topics on LinkedIn"
-          text="Read posts from people who work in your field."
+          title={t('topicsTitle')}
+          text={t('topicsText')}
           links={TOPICS}
           allHref="https://www.linkedin.com/top-content/"
         />
@@ -522,7 +526,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
 
       <section>
         <PillSection
-          title="Find a job or internship"
+          title={t('jobsTitle')}
           links={jobsOpen ? JOBS : JOBS.slice(0, 10)}
           onMore={jobsOpen ? undefined : () => setJobsOpen(true)}
         />
@@ -530,21 +534,21 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
 
       <section className="bg-blue-50 px-4 py-8 text-center">
         <h2 className="mb-4 text-xl font-semibold text-black/90">
-          Looking for your next hire?
+          {t('hireTitle')}
         </h2>
         <Button
           asChild
           variant="outline"
           className="h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50"
         >
-          <a href="https://www.linkedin.com/talent/post-a-job">Post a job</a>
+          <a href="https://www.linkedin.com/talent/post-a-job">{t('postJob')}</a>
         </Button>
       </section>
 
       <section>
         <PillSection
-          title="Compare tools for work"
-          text="Find software recommended by people who use it."
+          title={t('productsTitle')}
+          text={t('productsText')}
           links={PRODUCTS}
           allHref="https://www.linkedin.com/products/home"
         />
@@ -552,8 +556,8 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
 
       <section>
         <PillSection
-          title="Play a daily game"
-          text="Take a break and compare scores with your connections."
+          title={t('gamesTitle')}
+          text={t('gamesText')}
           links={GAMES}
         />
       </section>
@@ -561,14 +565,14 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
       <section className="bg-slate-50 py-10">
         <div className="mx-auto max-w-[1128px] relative grid items-center gap-6 px-12 sm:px-16 md:grid-cols-2 lg:gap-12">
           <div>
-            <h2 className="text-xl font-semibold text-black/90">{SLIDES[slide].title}</h2>
-            <p className="mt-3 text-base leading-6 text-black/60">{SLIDES[slide].text}</p>
+            <h2 className="text-xl font-semibold text-black/90">{t(SLIDES[slide].title)}</h2>
+            <p className="mt-3 text-base leading-6 text-black/60">{t(SLIDES[slide].text)}</p>
           </div>
           <img src={SLIDES[slide].image} alt="" width={460} height={316} loading="lazy" className="mx-auto h-auto w-full max-w-[300px]" />
           {slide > 0 && (
             <Button
               type="button"
-              aria-label="Previous"
+              aria-label={t('previous')}
               variant="ghost"
               size="icon-lg"
               className="absolute top-1/2 left-2 -translate-y-1/2 rounded-full text-black/60"
@@ -580,7 +584,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
           {slide < SLIDES.length - 1 && (
             <Button
               type="button"
-              aria-label="Next"
+              aria-label={t('next')}
               variant="ghost"
               size="icon-lg"
               className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full text-black/60"
@@ -596,31 +600,31 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
         <div>
           <img src="/photos/studio-letters.webp" alt="" className="h-28 w-auto" loading="lazy" />
           <h2 className="my-4 text-xl font-semibold text-black/90">
-            Reconnect with people you know
+            {t('reconnect')}
           </h2>
           <Button
             asChild
             variant="outline"
             className="h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50"
           >
-            <a href="https://www.linkedin.com/pub/dir/+/+">Find people</a>
+            <a href="https://www.linkedin.com/pub/dir/+/+">{t('findPeople')}</a>
           </Button>
         </div>
         <div>
           <img src="/photos/studio-explore.webp" alt="" className="h-28 w-auto" loading="lazy" />
           <h2 className="my-4 text-xl font-semibold text-black/90">
-            Learn a new skill
+            {t('learn')}
           </h2>
           <details className="relative max-w-[360px]">
             <summary className="flex h-10 cursor-pointer list-none items-center justify-between rounded-full border border-gray-300 px-4 text-sm font-semibold text-black/90">
-              Choose a topic
+              {t('chooseTopic')}
               <ChevronDown className="size-[24px]" />
             </summary>
             <ul className="absolute inset-x-0 top-full z-[5] max-h-[300px] overflow-y-auto rounded-lg border border-black/10 bg-white py-2 shadow-lg">
               {COURSES.map((el) => (
                 <li key={el.label}>
                   <a href={el.href} className="block px-4 py-2 text-base hover:bg-gray-100">
-                    {el.label}
+                    {linkText(el.label)}
                   </a>
                 </li>
               ))}
@@ -633,17 +637,17 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
         <div className="mx-auto grid max-w-[1128px] items-center gap-6 px-4 py-10 md:grid-cols-2">
           <div>
             <h2 className="text-xl font-semibold text-black/90">
-              What brings you to LinkedIn?
+              {t('whyTitle')}
             </h2>
             <p className="mt-2 text-sm text-black/60">
-              Find people, opportunities and courses in your field.
+              {t('whyText')}
             </p>
             <ul className="mt-5 flex max-w-[360px] flex-col gap-2">
               {INTENTS.map((el) => (
                 <li key={el.label}>
                   <Button asChild variant="outline" className="w-full justify-between h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50">
                     <a href={el.href}>
-                      {el.label}
+                      {linkText(el.label)}
                       <ChevronRight className="size-4" />
                     </a>
                   </Button>
@@ -658,13 +662,13 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
       <section className="bg-white">
         <div className="mx-auto max-w-[1128px] px-4 pt-10 text-center">
           <h2 className="text-xl font-semibold text-black/90">
-            Join your colleagues and classmates on LinkedIn
+            {t('joinTitle')}
           </h2>
           <Button
             asChild
             className="mt-4 h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! text-white! hover:bg-[#004182]"
           >
-            <Link href="/register">Get started</Link>
+            <Link href="/register">{t('getStarted')}</Link>
           </Button>
         </div>
         <img src="/photos/studio-valley.webp" alt="" loading="lazy" className="mt-8 h-40 w-full object-cover lg:h-64" />
@@ -676,12 +680,12 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
             <img src="/linkedin-logo.svg" alt="LinkedIn" className="col-span-2 w-[84px] lg:col-span-1" />
             {DIRECTORY.map((el) => (
               <div key={el.title}>
-                <h3 className="mb-3 text-base leading-tight font-semibold text-black/90">{el.title}</h3>
+                <h3 className="mb-3 text-base leading-tight font-semibold text-black/90">{linkText(el.title)}</h3>
                 <ul className="flex flex-col gap-[6px]">
                   {el.links.map((el) => (
                     <li key={el.label} className="leading-none">
                       <a href={el.href} className="text-sm leading-5 text-black/60! hover:text-[#0a66c2]! hover:underline">
-                        {el.label}
+                        {linkText(el.label)}
                       </a>
                     </li>
                   ))}
@@ -697,7 +701,7 @@ export default function GuestSections({ mode, action }: GuestSectionsProps) {
           {LEGAL.map((el) => (
             <li key={el.label}>
               <a href={el.href} className="font-semibold hover:text-[#0a66c2]! hover:underline">
-                {el.label}
+                {linkText(el.label)}
               </a>
             </li>
           ))}

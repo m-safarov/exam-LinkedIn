@@ -2,8 +2,9 @@
 "use client"
 
 import { Building2, CalendarDays, GraduationCap, MapPin } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
+import { Button } from "@/components/ui/button"
 import EditProfileModal from "@/components/profile/EditProfileModal"
 import ProfileActions from "@/components/profile/ProfileActions"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
@@ -17,6 +18,8 @@ interface ProfileHeaderProps {
 }
 
 export default function ProfileHeader({ profile, isOwner }: ProfileHeaderProps) {
+  const t = useTranslations("Profile")
+  const common = useTranslations("Common")
   const [editOpen, setEditOpen] = useState(false)
   const job = profile.experience.find((el) => !el.endDate)
   const education = profile.education[0]
@@ -42,7 +45,7 @@ export default function ProfileHeader({ profile, isOwner }: ProfileHeaderProps) 
                 </p>
                 <p className="flex items-center gap-1.5">
                   <CalendarDays className="size-4 shrink-0" />
-                  Joined {new Date(profile.createdAt).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}
+                  {t("joined", { date: new Date(profile.createdAt).toLocaleDateString(common("dateLocale"), { month: "long", year: "numeric", timeZone: "UTC" }) })}
                 </p>
               </div>
             </div>
@@ -56,13 +59,13 @@ export default function ProfileHeader({ profile, isOwner }: ProfileHeaderProps) 
       </Card>
       {(profile.about || isOwner) && (
         <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
-          <h2 className="text-xl font-semibold text-black/90">About</h2>
+          <h2 className="text-xl font-semibold text-black/90">{t("about")}</h2>
           <p className="mt-2 text-sm leading-6 whitespace-pre-line wrap-anywhere text-black/90">
-            {profile.about || "Introduce yourself, share what you work on and describe what you want to do next."}
+            {profile.about || t("aboutEmpty")}
           </p>
           {!profile.about && (
             <Button type="button" variant="outline" className="mt-4 h-10 w-fit rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50" onClick={() => setEditOpen(true)}>
-              Add a summary
+              {t("addSummary")}
             </Button>
           )}
         </Card>

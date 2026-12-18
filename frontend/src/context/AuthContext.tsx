@@ -2,6 +2,7 @@
 'use client';
 
 import { createContext, useEffect, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 import type { User } from '@/types';
 
@@ -23,6 +24,7 @@ interface AuthProviderProps {
 
 // Провайдер: получает user из layout.tsx (сервер читает cookie) и редиректит гостей с приватных страниц на /login
 export function AuthProvider({ user, children }: AuthProviderProps) {
+  const t = useTranslations('Common');
   const pathname = usePathname();
   const router = useRouter();
 
@@ -36,7 +38,7 @@ export function AuthProvider({ user, children }: AuthProviderProps) {
     <AuthContext.Provider value={{ user }}>
       {isBlocked ? (
         <main className="container">
-          <p className="muted">Loading...</p>
+          <p className="muted">{t('loading')}</p>
         </main>
       ) : (
         children

@@ -1,6 +1,7 @@
 // OWNER: DEV 1 — Profile action buttons (Edit for own profile, Connect/Message for others).
 "use client"
 
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useState } from "react"
 import { Pencil, SendHorizontal, UserPlus } from "lucide-react"
@@ -14,6 +15,8 @@ interface ProfileActionsProps {
 }
 
 export default function ProfileActions({ profileId, isOwner, onEdit }: ProfileActionsProps) {
+  const t = useTranslations("Profile")
+  const common = useTranslations("Common")
   const [pending, setPending] = useState(false)
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
@@ -32,12 +35,12 @@ export default function ProfileActions({ profileId, isOwner, onEdit }: ProfileAc
       <Button
         type="button"
         variant="outline"
-        aria-label="Edit"
+        aria-label={t("edit")}
         className="col-start-2 row-start-1 h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50"
         onClick={onEdit}
       >
         <Pencil className="size-[20px]" />
-        Edit
+        {t("edit")}
       </Button>
     )
   }
@@ -52,7 +55,7 @@ export default function ProfileActions({ profileId, isOwner, onEdit }: ProfileAc
           onClick={handleConnect}
         >
           <UserPlus />
-          {pending ? "Pending" : "Connect"}
+          {pending ? common("pending") : common("connect")}
         </Button>
         <Button
           asChild
@@ -61,7 +64,7 @@ export default function ProfileActions({ profileId, isOwner, onEdit }: ProfileAc
         >
           <Link href={`/messages?user=${profileId}`}>
             <SendHorizontal />
-            Message
+            {t("message")}
           </Link>
         </Button>
       </div>

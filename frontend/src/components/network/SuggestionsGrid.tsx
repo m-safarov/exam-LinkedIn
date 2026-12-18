@@ -3,6 +3,7 @@
 
 import { useState } from "react"
 import { UserPlus } from "lucide-react"
+import { useTranslations } from "next-intl"
 import ProfileCard from "@/components/profile/ProfileCard"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -14,6 +15,7 @@ interface SuggestionsGridProps {
 }
 
 export default function SuggestionsGrid({ users }: SuggestionsGridProps) {
+  const common = useTranslations("Common")
   const [pendingId, setPendingId] = useState<number | null>(null)
   const [error, setError] = useState("")
 
@@ -28,7 +30,7 @@ export default function SuggestionsGrid({ users }: SuggestionsGridProps) {
 
   return (
     <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
-      <h2 className="text-xl font-semibold text-black/90">People you may know</h2>
+      <h2 className="text-xl font-semibold text-black/90">{common("suggestions")}</h2>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {users.map((el) => (
@@ -44,7 +46,7 @@ export default function SuggestionsGrid({ users }: SuggestionsGridProps) {
               onClick={() => handleConnect(el.id)}
             >
               <UserPlus />
-              {pendingId === el.id ? "Pending" : "Connect"}
+              {pendingId === el.id ? common("pending") : common("connect")}
             </Button>
           </Card>
         ))}

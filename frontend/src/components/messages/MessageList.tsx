@@ -1,6 +1,7 @@
 // OWNER: DEV 2 — Scrollable message thread with periodic polling for new messages.
 "use client"
 
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, SendHorizontal } from "lucide-react"
@@ -21,6 +22,7 @@ interface MessageListProps {
 }
 
 export default function MessageList({ messages, peer, userId }: MessageListProps) {
+  const t = useTranslations("Messages")
   const router = useRouter()
   const { user } = useAuth()
 
@@ -33,7 +35,7 @@ export default function MessageList({ messages, peer, userId }: MessageListProps
     <Card className="h-[clamp(360px,calc(100dvh_-_148px),780px)] min-w-0 gap-0 rounded-lg border border-gray-300 p-0 ring-0 md:h-[clamp(420px,calc(100dvh_-_112px),780px)]">
       <div className="flex min-w-0 shrink-0 items-center gap-3 border-b-[1px] border-gray-200 p-3 sm:px-5">
         <Button asChild variant="ghost" size="icon-lg" className="rounded-full text-black/60!">
-          <Link href="/messages" aria-label="Back to conversations">
+          <Link href="/messages" aria-label={t("back")}>
             <ArrowLeft className="size-[20px]" />
           </Link>
         </Button>
@@ -42,11 +44,11 @@ export default function MessageList({ messages, peer, userId }: MessageListProps
             <ProfileAvatar user={peer} size="sm" />
             <h2 className="line-clamp-2 text-base font-semibold wrap-anywhere text-black/90">{peer.firstName} {peer.lastName}</h2>
           </Link>
-        ) : <h2 className="text-base font-semibold text-black/90">Messaging</h2>}
+        ) : <h2 className="text-base font-semibold text-black/90">{t("title")}</h2>}
       </div>
-      {!messages && <p role="alert" className="p-4 text-sm text-red-600">Could not load messages</p>}
+      {!messages && <p role="alert" className="p-4 text-sm text-red-600">{t("messagesError")}</p>}
       {messages && messages.length === 0 && (
-        <p className="flex flex-1 items-center justify-center p-4 text-sm text-gray-500">Суҳбат нест</p>
+        <p className="flex flex-1 items-center justify-center p-4 text-sm text-gray-500">{t("empty")}</p>
       )}
       {messages && messages.length > 0 && (
         <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-4 sm:p-6" aria-live="polite">
@@ -74,6 +76,7 @@ interface MessageInputProps {
 }
 
 function MessageInput({ userId }: MessageInputProps) {
+  const t = useTranslations("Messages")
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
 
@@ -102,7 +105,7 @@ function MessageInput({ userId }: MessageInputProps) {
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 sm:gap-3">
       <div className="flex min-w-0 flex-col gap-1">
-        <Label htmlFor="message-text">Message</Label>
+        <Label htmlFor="message-text">{t("message")}</Label>
         <Textarea
           className="min-h-10 max-h-[min(144px,18dvh)] resize-none border-gray-300! text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100"
           id="message-text"
@@ -115,7 +118,7 @@ function MessageInput({ userId }: MessageInputProps) {
       </div>
       <Button type="submit" disabled={saving} className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]">
         <SendHorizontal />
-        Send
+        {t("send")}
       </Button>
       {error && <p role="alert" className="col-span-full text-sm text-red-600">{error}</p>}
     </form>

@@ -2,13 +2,13 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import {
   Bell,
   BriefcaseBusiness,
   ChevronDown,
-  Clock,
   House,
   Laptop,
   LogOut,
@@ -23,31 +23,33 @@ import {
 import { useAuth } from '@/hooks/useAuth';
 import ProfileAvatar from '@/components/profile/ProfileAvatar';
 import NotificationBadge from '@/components/notifications/NotificationBadge';
+import RecentList from '@/components/search/RecentList';
+import SelectLanguage from '@/components/layout/SelectLanguage';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { logout } from '@/server/auth.server.actions';
-import { getRecent, saveRecent } from '@/server/users.server.actions';
+import { getRecent, removeRecent, saveRecent } from '@/server/users.server.actions';
 import type { User } from '@/types';
 
 // Список пунктов меню для авторизованного пользователя
 const NAV_LINKS = [
-  { href: '/feed', label: 'Feed', icon: House },
-  { href: '/network', label: 'Network', icon: Users },
-  { href: '/jobs', label: 'Jobs', icon: BriefcaseBusiness },
-  { href: '/messages', label: 'Messages', icon: MessageCircleMore },
-  { href: '/notifications', label: 'Notifications', icon: Bell },
+  { href: '/feed', label: 'feed', icon: House },
+  { href: '/network', label: 'network', icon: Users },
+  { href: '/jobs', label: 'jobs', icon: BriefcaseBusiness },
+  { href: '/messages', label: 'messages', icon: MessageCircleMore },
+  { href: '/notifications', label: 'notifications', icon: Bell },
 ];
 
 // Пункты меню для гостя
 const GUEST_LINKS = [
-  { label: 'Explore', icon: Rocket, href: 'https://www.linkedin.com/top-content/' },
-  { label: 'People', icon: Users, href: 'https://www.linkedin.com/pub/dir/+/+' },
-  { label: 'Learning', icon: SquarePlay, href: 'https://www.linkedin.com/learning/' },
-  { label: 'Jobs', icon: BriefcaseBusiness, href: 'https://www.linkedin.com/jobs' },
-  { label: 'Games', icon: Puzzle, href: 'https://www.linkedin.com/games' },
-  { label: 'Get the app', icon: Laptop, href: 'https://members.linkedin.com/apps' },
+  { label: 'explore', icon: Rocket, href: 'https://www.linkedin.com/top-content/' },
+  { label: 'people', icon: Users, href: 'https://www.linkedin.com/pub/dir/+/+' },
+  { label: 'learning', icon: SquarePlay, href: 'https://www.linkedin.com/learning/' },
+  { label: 'jobs', icon: BriefcaseBusiness, href: 'https://www.linkedin.com/jobs' },
+  { label: 'games', icon: Puzzle, href: 'https://www.linkedin.com/games' },
+  { label: 'app', icon: Laptop, href: 'https://members.linkedin.com/apps' },
 ];
 
 interface ProfileMenuProps {
@@ -55,6 +57,7 @@ interface ProfileMenuProps {
 }
 
 function ProfileMenu({ user }: ProfileMenuProps) {
+  const t = useTranslations('Nav');
   const router = useRouter();
   // Открыто ли выпадающее меню под аватаркой
   const [menuOpen, setMenuOpen] = useState(false);
@@ -79,7 +82,7 @@ function ProfileMenu({ user }: ProfileMenuProps) {
       <Button
         type="button"
         variant="ghost"
-        aria-label="Me"
+        aria-label={t('me')}
         aria-expanded={menuOpen}
         className="h-13 w-9 flex-col gap-0.5 rounded-none p-0 text-xs! text-black/60 hover:bg-transparent hover:text-[#0a66c2] sm:w-12 md:h-[60px] lg:w-16"
         onClick={() => setMenuOpen(!menuOpen)}
@@ -88,7 +91,7 @@ function ProfileMenu({ user }: ProfileMenuProps) {
           <ProfileAvatar user={user} size="sm" />
         </span>
         <span className="hidden items-center lg:flex">
-          Me
+          {t('me')}
           <ChevronDown className={`size-4 motion-safe:transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
         </span>
       </Button>
@@ -103,15 +106,15 @@ function ProfileMenu({ user }: ProfileMenuProps) {
             </div>
           </div>
           <Button asChild variant="outline" className="mt-3 w-full h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50">
-            <Link href={`/profile/${user.id}`} onClick={() => setMenuOpen(false)}>My profile</Link>
+            <Link href={`/profile/${user.id}`} onClick={() => setMenuOpen(false)}>{t('myProfile')}</Link>
           </Button>
           <div className="my-3 grid gap-1 border-y-[1px] border-slate-200 py-2 [&>a]:flex [&>a]:items-center [&>a]:gap-3 [&>a]:rounded-lg [&>a]:p-2 [&>a:hover]:bg-blue-50 [&_svg]:size-4">
-            <Link href={`/profile/${user.id}#activity`} onClick={() => setMenuOpen(false)}><Newspaper /> My activity</Link>
-            <Link href="/network" onClick={() => setMenuOpen(false)}><Users /> My network</Link>
-            <Link href="/jobs" onClick={() => setMenuOpen(false)}><BriefcaseBusiness /> Jobs</Link>
+            <Link href={`/profile/${user.id}#activity`} onClick={() => setMenuOpen(false)}><Newspaper /> {t('myActivity')}</Link>
+            <Link href="/network" onClick={() => setMenuOpen(false)}><Users /> {t('myNetwork')}</Link>
+            <Link href="/jobs" onClick={() => setMenuOpen(false)}><BriefcaseBusiness /> {t('jobs')}</Link>
           </div>
           <Button type="button" variant="ghost" className="h-10 w-full justify-start gap-3 text-sm!" onClick={onLogout}>
-            <LogOut /> Logout
+            <LogOut /> {t('logout')}
           </Button>
         </Card>
       )}
@@ -121,6 +124,7 @@ function ProfileMenu({ user }: ProfileMenuProps) {
 
 // Общая шапка сайта: для гостя показывает Login/Register, для вошедшего — поиск, навигацию и аватар-меню
 export default function Header() {
+  const t = useTranslations('Nav');
   const { user } = useAuth();
   // Текущий URL, чтобы подсвечивать активную вкладку классом active
   const pathname = usePathname();
@@ -129,6 +133,8 @@ export default function Header() {
   const [query, setQuery] = useState('');
   // Последние поисковые запросы
   const [recent, setRecent] = useState<string[]>([]);
+  // Страница, с которой начали поиск
+  const [from, setFrom] = useState('/feed');
 
   // Через 1 секунду после ввода ищем и запоминаем запрос; новая буква сбрасывает таймер
   useEffect(() => {
@@ -136,22 +142,29 @@ export default function Header() {
     if (!q) return;
 
     const timer = setTimeout(async () => {
+      const page = window.location.pathname + window.location.search;
+      if (!page.startsWith('/search')) setFrom(page);
       router.push(`/search?q=${encodeURIComponent(q)}`);
-      setRecent(await saveRecent(q));
+      setRecent(await saveRecent('people', q));
     }, 1000);
 
     return () => clearTimeout(timer);
   }, [query, router]);
 
-  // Ввод текста; если поле очистили на /search — убираем старые результаты
+  // Ввод текста; если поле очистили на /search — возвращаемся на прежнюю страницу
   const onType = (value: string) => {
     setQuery(value);
-    if (!value && pathname === '/search') router.replace('/search');
+    if (!value && pathname === '/search') router.replace(from);
   };
 
   // Поле в фокусе: загружаем последние запросы
   const onSearchFocus = async () => {
-    setRecent(await getRecent());
+    setRecent(await getRecent('people'));
+  };
+
+  // Удаляем один запрос из списка
+  const onRemoveRecent = async (value: string) => {
+    setRecent(await removeRecent('people', value));
   };
 
   return (
@@ -161,34 +174,29 @@ export default function Header() {
           {user ? (
             <img src="/linkedin-icon.svg" alt="LinkedIn" className="size-[34px]" />
           ) : (
-            <img src="/linkedin-logo.svg" alt="LinkedIn" className="w-24 shrink-0 sm:w-[116px]" />
+            <>
+              <img src="/linkedin-icon.svg" alt="LinkedIn" className="size-[34px] sm:hidden" />
+              <img src="/linkedin-logo.svg" alt="LinkedIn" className="hidden w-[116px] shrink-0 sm:block" />
+            </>
           )}
         </Link>
 
         {user ? (
           <>
             <form onSubmit={(e) => e.preventDefault()} className="group relative order-last basis-full pb-2 md:order-none md:w-[252px] md:basis-auto md:pb-0 lg:w-[300px]">
-              <Label className="sr-only" htmlFor="people-search">Search people</Label>
+              <Label className="sr-only" htmlFor="people-search">{t('searchPeople')}</Label>
               <Search className="pointer-events-none absolute top-3 left-3.5 size-[16px] text-black/60" />
               <Input
                 id="people-search"
                 type="search"
                 className="h-10 rounded-full! border-slate-200! bg-slate-50 pl-10! text-base! focus-visible:border-[#0a66c2]! focus-visible:bg-white focus-visible:ring-blue-100 md:text-sm!"
-                placeholder="Search people"
+                placeholder={t('searchPeople')}
                 value={query}
                 onChange={(e) => onType(e.target.value)}
                 onFocus={onSearchFocus}
               />
               {!query && recent.length > 0 && (
-                <Card className="absolute inset-x-0 top-11 z-20 hidden gap-0 rounded-lg border border-gray-300 p-2 shadow-lg ring-0 group-focus-within:flex">
-                  <p className="px-2 py-1 text-sm font-semibold">Recent</p>
-                  {recent.map((el) => (
-                    <Button key={el} type="button" variant="ghost" className="h-10 min-w-0 justify-start text-sm!" onClick={() => onType(el)}>
-                      <Clock />
-                      <span className="truncate">{el}</span>
-                    </Button>
-                  ))}
-                </Card>
+                <RecentList recent={recent} onSelect={onType} onRemove={onRemoveRecent} />
               )}
             </form>
 
@@ -197,7 +205,7 @@ export default function Header() {
                 <Link
                   key={el.href}
                   href={el.href}
-                  aria-label={el.label}
+                  aria-label={t(el.label)}
                   aria-current={pathname.startsWith(el.href) ? 'page' : undefined}
                   className={`relative flex h-13 flex-1 flex-col items-center justify-center gap-0.5 border-b-2 text-xs sm:min-w-12 md:h-[60px] lg:min-w-[84px] ${
                     pathname.startsWith(el.href)
@@ -206,13 +214,14 @@ export default function Header() {
                   }`}
                 >
                   <el.icon className="size-[22px]" />
-                  <span className="hidden lg:block">{el.label}</span>
+                  <span className="hidden lg:block">{t(el.label)}</span>
                   {/* Счётчик непрочитанных уведомлений рядом с Notifications (реализует Dev 2) */}
                   {el.href === '/notifications' && <NotificationBadge />}
                 </Link>
               ))}
             </nav>
 
+            <SelectLanguage />
             <ProfileMenu key={pathname} user={user} />
           </>
         ) : (
@@ -225,23 +234,24 @@ export default function Header() {
                   className="flex flex-col items-center gap-1 px-3 text-xs font-medium whitespace-nowrap text-black/60! hover:text-[#0a66c2]!"
                 >
                   <el.icon className="size-5" />
-                  {el.label}
+                  {t(el.label)}
                 </a>
               ))}
             </nav>
             <div className="ml-auto flex items-center gap-1 sm:gap-3 lg:ml-4 lg:border-l-[1px] lg:border-gray-200 lg:pl-5">
+              <SelectLanguage />
               <Button
                 asChild
                 variant="ghost"
                 className="h-10 rounded-full px-2 text-sm! font-semibold! text-[#0a66c2]! hover:bg-blue-50 sm:px-4"
               >
-                <Link href="/register">Join now</Link>
+                <Link href="/register">{t('joinNow')}</Link>
               </Button>
               <Button
                 asChild
                 className="text-sm! h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! text-white! hover:bg-[#004182]"
               >
-                <Link href="/login">Sign in</Link>
+                <Link href="/login">{t('signIn')}</Link>
               </Button>
             </div>
           </>

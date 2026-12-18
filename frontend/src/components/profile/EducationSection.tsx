@@ -1,6 +1,7 @@
 // OWNER: DEV 1 — Profile education list section with add and delete actions.
 "use client"
 
+import { useTranslations } from "next-intl"
 import { useState, type FormEvent } from "react"
 import { GraduationCap, Plus, Trash2 } from "lucide-react"
 import Modal from "@/components/ui/Modal"
@@ -17,6 +18,8 @@ interface EducationSectionProps {
 }
 
 export default function EducationSection({ education, isOwner }: EducationSectionProps) {
+  const t = useTranslations("Profile")
+  const common = useTranslations("Common")
   const [addOpen, setAddOpen] = useState(false)
   const [deleteId, setDeleteId] = useState<number | null>(null)
   const [deleteError, setDeleteError] = useState("")
@@ -55,13 +58,13 @@ export default function EducationSection({ education, isOwner }: EducationSectio
   return (
     <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-black/90">Education</h2>
+        <h2 className="text-xl font-semibold text-black/90">{t("education")}</h2>
         {isOwner && (
           <Button
             type="button"
             variant="ghost"
             size="icon-lg"
-            aria-label="Add education"
+            aria-label={t("addEducation")}
             className="rounded-full text-black/60"
             onClick={() => setAddOpen(true)}
           >
@@ -70,7 +73,7 @@ export default function EducationSection({ education, isOwner }: EducationSectio
         )}
       </div>
       {isOwner && education.length === 0 && (
-        <p className="mt-2 text-sm text-black/60">Add your school, field of study and years of attendance.</p>
+        <p className="mt-2 text-sm text-black/60">{t("educationEmpty")}</p>
       )}
       <ul className="divide-y divide-gray-200">
         {education.map((el) => (
@@ -90,7 +93,7 @@ export default function EducationSection({ education, isOwner }: EducationSectio
                 type="button"
                 variant="ghost"
                 size="icon-lg"
-                aria-label="Delete education"
+                aria-label={t("deleteEducation")}
                 className="rounded-full text-black/60"
                 onClick={() => setDeleteId(el.id)}
               >
@@ -100,28 +103,28 @@ export default function EducationSection({ education, isOwner }: EducationSectio
           </li>
         ))}
       </ul>
-      <Modal open={addOpen} onClose={closeAdd} title="Add education">
+      <Modal open={addOpen} onClose={closeAdd} title={t("addEducation")}>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 [&_input]:h-10 [&_input]:border-gray-300! [&_input]:text-base! md:[&_input]:text-sm!
           [&_input]:focus-visible:border-[#0a66c2]! [&_input]:focus-visible:ring-blue-100">
           <div className="flex min-w-0 flex-col gap-1">
-            <Label htmlFor="school">School</Label>
+            <Label htmlFor="school">{t("school")}</Label>
             <Input id="school" name="school" required />
           </div>
           <div className="flex min-w-0 flex-col gap-1">
-            <Label htmlFor="degree">Degree</Label>
+            <Label htmlFor="degree">{t("degree")}</Label>
             <Input id="degree" name="degree" />
           </div>
           <div className="flex min-w-0 flex-col gap-1">
-            <Label htmlFor="field">Field of study</Label>
+            <Label htmlFor="field">{t("field")}</Label>
             <Input id="field" name="field" />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-1">
-              <Label htmlFor="startYear">Start year</Label>
+              <Label htmlFor="startYear">{t("startYear")}</Label>
               <Input id="startYear" type="number" name="startYear" min={1900} max={2100} required />
             </div>
             <div className="flex min-w-0 flex-col gap-1">
-              <Label htmlFor="endYear">End year</Label>
+              <Label htmlFor="endYear">{t("endYear")}</Label>
               <Input id="endYear" type="number" name="endYear" min={1900} max={2100} required />
             </div>
           </div>
@@ -131,15 +134,15 @@ export default function EducationSection({ education, isOwner }: EducationSectio
             disabled={saving}
             className="sm:self-end h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
           >
-            Save
+            {common("save")}
           </Button>
         </form>
       </Modal>
-      <Modal open={deleteId !== null} onClose={closeDelete} title="Delete education?">
+      <Modal open={deleteId !== null} onClose={closeDelete} title={t("deleteEducationTitle")}>
         {deleteError && <p className="mb-4 text-sm text-red-600">{deleteError}</p>}
         <div className="flex flex-wrap justify-end gap-2">
           <Button type="button" variant="outline" className="h-10 rounded-full px-4" onClick={closeDelete}>
-            Cancel
+            {common("cancel")}
           </Button>
           <Button
             type="button"
@@ -147,7 +150,7 @@ export default function EducationSection({ education, isOwner }: EducationSectio
             className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
             onClick={handleDelete}
           >
-            Delete
+            {common("delete")}
           </Button>
         </div>
       </Modal>

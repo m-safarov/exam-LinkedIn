@@ -1,5 +1,6 @@
 // OWNER: DEV 1 — User profile page (/profile/[id]).
 import { redirect } from "next/navigation"
+import { getTranslations } from "next-intl/server"
 import EducationSection from "@/components/profile/EducationSection"
 import ExperienceSection from "@/components/profile/ExperienceSection"
 import ProfileActivity from "@/components/profile/ProfileActivity"
@@ -11,12 +12,13 @@ import { getPosts } from "@/server/posts.server.actions"
 import { getUserById } from "@/server/users.server.actions"
 
 export default async function ProfilePage({ params }: { params: Promise<{ id: string }> }) {
+  const t = await getTranslations("Profile")
   const { id } = await params
   const user = await getMe()
   if (!user) redirect("/login")
 
   const profile = await getUserById(Number(id))
-  if (!profile) return <p className="p-4 text-sm text-red-600">User not found</p>
+  if (!profile) return <p className="p-4 text-sm text-red-600">{t("notFound")}</p>
 
   const isOwner = user.id === profile.id
   const posts = await getPosts()

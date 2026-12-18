@@ -3,6 +3,7 @@
 
 import { useState } from "react"
 import { UserPlus } from "lucide-react"
+import { useTranslations } from "next-intl"
 import ProfileCard from "@/components/profile/ProfileCard"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -14,6 +15,8 @@ interface SearchResultsProps {
 }
 
 export default function SearchResults({ users }: SearchResultsProps) {
+  const t = useTranslations("Search")
+  const common = useTranslations("Common")
   const [pendingIds, setPendingIds] = useState<number[]>([])
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
@@ -30,7 +33,7 @@ export default function SearchResults({ users }: SearchResultsProps) {
 
   return (
     <Card className="mx-auto w-full max-w-[880px] gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
-      <h2 className="text-xl font-semibold text-black/90">People</h2>
+      <h2 className="text-xl font-semibold text-black/90">{t("people")}</h2>
       {error && <p role="alert" className="mt-2 text-sm text-red-600">{error}</p>}
       <ul className="mt-2 divide-y divide-gray-200">
         {users.map((el) => (
@@ -50,7 +53,7 @@ export default function SearchResults({ users }: SearchResultsProps) {
               onClick={() => handleConnect(el.id)}
             >
               <UserPlus />
-              {pendingIds.includes(el.id) ? "Pending" : "Connect"}
+              {pendingIds.includes(el.id) ? common("pending") : common("connect")}
             </Button>
           </li>
         ))}

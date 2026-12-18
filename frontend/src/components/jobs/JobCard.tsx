@@ -1,5 +1,6 @@
 // OWNER: DEV 1 — Job summary card linking to /jobs/[id].
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { Building2, ChevronRight } from "lucide-react"
 import type { Job } from "@/types"
 
@@ -8,6 +9,8 @@ interface JobCardProps {
 }
 
 export default function JobCard({ job }: JobCardProps) {
+  const common = useTranslations("Common")
+
   return (
     <Link
       href={`/jobs/${job.id}`}
@@ -23,7 +26,7 @@ export default function JobCard({ job }: JobCardProps) {
           <p className="text-sm text-black/60">{job.location}</p>
         </div>
         <time dateTime={job.createdAt} className="shrink-0 text-xs text-black/60 sm:text-sm">
-          {new Date(job.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+          {new Date(job.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
         </time>
       </div>
       <ChevronRight className="size-5 shrink-0 text-black/60 group-hover:text-[#0a66c2]" />

@@ -55,7 +55,8 @@ export async function register(formData: FormData) {
 export async function logout() {
   const store = await cookies();
   store.delete(TOKEN_KEY);
-  store.delete('recent');
+  store.delete('recent-people');
+  store.delete('recent-jobs');
 }
 
 // GET /api/auth/me — текущий пользователь или null для гостя

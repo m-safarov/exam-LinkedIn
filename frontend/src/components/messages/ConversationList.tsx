@@ -2,6 +2,7 @@
 "use client"
 
 import { Search } from "lucide-react"
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useState } from "react"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
@@ -17,6 +18,8 @@ interface ConversationListProps {
 }
 
 export default function ConversationList({ conversations, selectedUserId }: ConversationListProps) {
+  const t = useTranslations("Messages")
+  const common = useTranslations("Common")
   const [search, setSearch] = useState("")
   const query = search.trim().toLowerCase()
   const filtered = conversations?.filter((el) => (
@@ -26,25 +29,25 @@ export default function ConversationList({ conversations, selectedUserId }: Conv
   return (
     <Card className="min-w-0 gap-0 rounded-lg border border-gray-300 p-0 ring-0 md:h-[clamp(420px,calc(100dvh_-_112px),780px)]">
       <div className="flex flex-col gap-3 border-b-[1px] border-gray-200 p-4">
-        <h1 className="text-xl font-semibold text-black/90">Messaging</h1>
+        <h1 className="text-xl font-semibold text-black/90">{t("title")}</h1>
         <div className="relative flex flex-col gap-1">
-          <Label htmlFor="conversation-search" className="sr-only">Search conversations</Label>
+          <Label htmlFor="conversation-search" className="sr-only">{t("search")}</Label>
           <Search className="pointer-events-none absolute top-3 left-3 size-[16px] text-black/60" />
           <Input
             className="h-10 rounded-full! border-gray-300! pl-9! text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100"
             id="conversation-search"
             type="search"
-            placeholder="Search conversations"
+            placeholder={t("search")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
       </div>
-      {!filtered && <p role="alert" className="p-4 text-sm text-red-600">Could not load conversations</p>}
+      {!filtered && <p role="alert" className="p-4 text-sm text-red-600">{t("conversationsError")}</p>}
       {filtered && filtered.length === 0 && (
         <div className="flex flex-col items-center p-4 md:p-6">
           <img src="/photos/studio-letters.webp" alt="" width={460} height={316} className="mt-4 h-auto w-full max-w-[160px]" />
-          <p className="p-4 text-sm text-gray-500">Суҳбат нест</p>
+          <p className="p-4 text-sm text-gray-500">{t("empty")}</p>
         </div>
       )}
       {filtered && filtered.length > 0 && (
@@ -66,7 +69,7 @@ export default function ConversationList({ conversations, selectedUserId }: Conv
                     <>
                       <p className="truncate text-sm text-black/60">{el.lastMessage.text}</p>
                       <time dateTime={el.lastMessage.createdAt} className="mt-1 block text-xs text-black/60">
-                        {new Date(el.lastMessage.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+                        {new Date(el.lastMessage.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
                       </time>
                     </>
                   )}

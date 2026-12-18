@@ -1,4 +1,5 @@
 // OWNER: DEV 1 — Profile activity card with the latest posts of the user.
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -11,22 +12,24 @@ interface ProfileActivityProps {
 }
 
 export default function ProfileActivity({ posts, profile, isOwner }: ProfileActivityProps) {
+  const t = useTranslations("Profile")
+  const common = useTranslations("Common")
   const activity = posts?.filter((el) => el.authorId === profile.id)
 
   return (
     <Card id="activity" className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 [scroll-margin-top:120px] md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold text-black/90">Activity</h2>
+        <h2 className="text-xl font-semibold text-black/90">{t("activity")}</h2>
         {isOwner && (
           <Button asChild variant="outline" className="h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50">
-            <Link href="/feed">Start a post</Link>
+            <Link href="/feed">{t("startPost")}</Link>
           </Button>
         )}
       </div>
-      {!activity && <p className="mt-2 text-sm text-red-600">Could not load posts</p>}
+      {!activity && <p className="mt-2 text-sm text-red-600">{t("postsError")}</p>}
       {activity && activity.length === 0 && (
         <p className="mt-2 text-sm text-black/60">
-          {isOwner ? "Your posts will appear here." : `${profile.firstName} hasn't posted yet.`}
+          {isOwner ? t("ownNoPosts") : t("noPosts", { name: profile.firstName })}
         </p>
       )}
       {activity && activity.length > 0 && (
@@ -38,9 +41,9 @@ export default function ProfileActivity({ posts, profile, isOwner }: ProfileActi
                 <div className="min-w-0">
                   <p className="line-clamp-2 text-sm leading-6 wrap-anywhere">{el.text}</p>
                   <p className="mt-1 text-xs text-black/60">
-                    {new Date(el.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
-                    {el.likes.length > 0 && ` · Likes ${el.likes.length}`}
-                    {el.commentsCount > 0 && ` · Comments ${el.commentsCount}`}
+                    {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+                    {el.likes.length > 0 && ` · ${t("likes", { count: el.likes.length })}`}
+                    {el.commentsCount > 0 && ` · ${t("comments", { count: el.commentsCount })}`}
                   </p>
                 </div>
               </Link>

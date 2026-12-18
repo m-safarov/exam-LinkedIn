@@ -2,6 +2,7 @@
 'use client';
 
 import { useEffect, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -15,6 +16,7 @@ interface ModalProps {
 
 // Универсальная модалка: закрывается по кнопке ×, клику на тёмный фон или клавише Escape
 export default function Modal({ open, onClose, title, children }: ModalProps) {
+  const t = useTranslations('Common');
   // Пока модалка открыта — слушаем нажатие Escape и закрываем окно; при закрытии снимаем слушатель
   useEffect(() => {
     if (!open) return;
@@ -38,7 +40,7 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
       <Card className="max-h-[90dvh] w-full max-w-[560px] gap-0 overflow-y-auto rounded-lg border border-gray-300 p-0 ring-0" role="dialog" aria-label={title} aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b-[1px] border-gray-200 bg-white px-4 py-3 md:px-6">
           <h2 className="text-xl font-semibold text-black/90">{title}</h2>
-          <Button type="button" variant="ghost" size="icon-lg" className="rounded-full text-black/60" onClick={onClose} aria-label="Close">
+          <Button type="button" variant="ghost" size="icon-lg" className="rounded-full text-black/60" onClick={onClose} aria-label={t('close')}>
             <X className="size-[16px]" />
           </Button>
         </div>

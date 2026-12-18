@@ -25,22 +25,32 @@ export async function searchUsers(q: string) {
   }
 }
 
-// Ҷустуҷӯҳои охирин аз cookie
-export async function getRecent(): Promise<string[]> {
+// Ҷустуҷӯҳои охирин аз cookie: одамон ва вакансияҳо алоҳида
+export async function getRecent(type: "people" | "jobs"): Promise<string[]> {
   const store = await cookies()
-  const recent = store.get("recent")
+  const recent = store.get(`recent-${type}`)
   if (!recent) return []
 
   return JSON.parse(recent.value)
 }
 
 // Ҷустуҷӯи нав аввал меистад, танҳо 5-тои охирин мемонад
-export async function saveRecent(q: string) {
-  const recent = await getRecent()
+export async function saveRecent(type: "people" | "jobs", q: string) {
+  const recent = await getRecent(type)
   const newRecent = [q, ...recent.filter((el) => el !== q)].slice(0, 5)
 
   const store = await cookies()
-  store.set("recent", JSON.stringify(newRecent), { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 7 })
+  store.set(`recent-${type}`, JSON.stringify(newRecent), { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 7 })
+  return newRecent
+}
+
+// Як ҷустуҷӯро аз рӯйхат нест мекунад
+export async function removeRecent(type: "people" | "jobs", q: string) {
+  const recent = await getRecent(type)
+  const newRecent = recent.filter((el) => el !== q)
+
+  const store = await cookies()
+  store.set(`recent-${type}`, JSON.stringify(newRecent), { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 7 })
   return newRecent
 }
 

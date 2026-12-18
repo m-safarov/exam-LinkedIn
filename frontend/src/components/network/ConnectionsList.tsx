@@ -2,6 +2,7 @@
 "use client"
 
 import { Users } from "lucide-react"
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useState } from "react"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
@@ -16,6 +17,8 @@ interface ConnectionsListProps {
 }
 
 export default function ConnectionsList({ connections }: ConnectionsListProps) {
+  const t = useTranslations("Network")
+  const common = useTranslations("Common")
   const [deleteId, setDeleteId] = useState<number | null>(null)
   const [deleteError, setDeleteError] = useState("")
   const [saving, setSaving] = useState(false)
@@ -38,9 +41,9 @@ export default function ConnectionsList({ connections }: ConnectionsListProps) {
     <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
       <h2 className="flex items-center gap-2 text-xl font-semibold text-black/90">
         <Users className="size-5 text-black/60" />
-        Connections
+        {t("connections")}
       </h2>
-      {connections.length === 0 && <p className="py-3 text-sm text-gray-500">Контакт нест</p>}
+      {connections.length === 0 && <p className="py-3 text-sm text-gray-500">{t("noConnections")}</p>}
       <ul className="divide-y divide-gray-200">
         {connections.map((el) => (
           <li key={el.id} className="grid grid-cols-[48px_minmax(0,1fr)] items-center gap-3 py-4 last:pb-0 sm:flex">
@@ -59,16 +62,16 @@ export default function ConnectionsList({ connections }: ConnectionsListProps) {
               className="col-span-2 h-10 rounded-full px-4"
               onClick={() => setDeleteId(el.id)}
             >
-              Remove
+              {t("remove")}
             </Button>
           </li>
         ))}
       </ul>
-      <Modal open={deleteId !== null} onClose={closeDelete} title="Remove connection?">
+      <Modal open={deleteId !== null} onClose={closeDelete} title={t("removeTitle")}>
         {deleteError && <p className="mb-4 text-sm text-red-600">{deleteError}</p>}
         <div className="flex flex-wrap justify-end gap-2">
           <Button type="button" variant="outline" className="h-10 rounded-full px-4" onClick={closeDelete}>
-            Cancel
+            {common("cancel")}
           </Button>
           <Button
             type="button"
@@ -76,7 +79,7 @@ export default function ConnectionsList({ connections }: ConnectionsListProps) {
             className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
             onClick={handleDelete}
           >
-            Remove
+            {t("remove")}
           </Button>
         </div>
       </Modal>

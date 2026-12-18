@@ -1,5 +1,6 @@
 // OWNER: DEV 1 — Detailed job view header showing title, company, location, type, and applicant count.
 import { Building2, MapPin, Users } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { Badge } from "@/components/ui/badge"
 import ApplyButton from "@/components/jobs/ApplyButton"
 import { Card } from "@/components/ui/card"
@@ -10,6 +11,9 @@ interface JobDetailProps {
 }
 
 export default function JobDetail({ job }: JobDetailProps) {
+  const t = useTranslations("Jobs")
+  const types = useTranslations("JobTypes")
+
   return (
     <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
       <div className="flex items-center gap-3">
@@ -26,9 +30,9 @@ export default function JobDetail({ job }: JobDetailProps) {
         </p>
         <p className="flex items-center gap-1.5">
           <Users className="size-4" />
-          Applications: {job.applicationsCount}
+          {t("applications", { count: job.applicationsCount ?? 0 })}
         </p>
-        <Badge className="bg-blue-50 text-[#004182]">{job.type}</Badge>
+        <Badge className="bg-blue-50 text-[#004182]">{types(job.type)}</Badge>
       </div>
       <ApplyButton job={job} />
     </Card>
