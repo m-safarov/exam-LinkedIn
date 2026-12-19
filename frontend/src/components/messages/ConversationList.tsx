@@ -27,14 +27,13 @@ export default function ConversationList({ conversations, selectedUserId }: Conv
   ))
 
   return (
-    <Card className="min-w-0 gap-0 rounded-lg border border-gray-300 p-0 ring-0 md:h-[clamp(420px,calc(100dvh_-_112px),780px)]">
-      <div className="flex flex-col gap-3 border-b-[1px] border-gray-200 p-4">
-        <h1 className="text-xl font-semibold text-black/90">{t("title")}</h1>
+    <Card className="min-w-0 gap-0 rounded-2xl border border-[#e5dce8] p-0 ring-0 md:max-h-[clamp(420px,calc(100dvh_-_220px),680px)] dark:border-[#544760]">
+      <div className="flex flex-col gap-3 p-4">
         <div className="relative flex flex-col gap-1">
           <Label htmlFor="conversation-search" className="sr-only">{t("search")}</Label>
           <Search className="pointer-events-none absolute top-3 left-3 size-[16px] text-black/60" />
           <Input
-            className="h-10 rounded-full! border-gray-300! pl-9! text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100"
+            className="h-10 rounded-xl! border-[#dfd5e7]! bg-[#fbf9fc] pl-9! text-base! focus-visible:border-[#806396]! focus-visible:ring-purple-100 dark:border-[#544760]! dark:bg-[#252031]"
             id="conversation-search"
             type="search"
             placeholder={t("search")}
@@ -51,16 +50,17 @@ export default function ConversationList({ conversations, selectedUserId }: Conv
         </div>
       )}
       {filtered && filtered.length > 0 && (
-        <ul className="min-h-0 divide-y divide-gray-200 overflow-y-auto overscroll-contain">
+        <ul className="flex min-h-0 flex-col gap-2 overflow-y-auto overscroll-contain px-4 pb-4">
           {filtered.map((el) => (
             <li key={el.user.id}>
               <Link
                 href={`/messages?user=${el.user.id}`}
                 prefetch={false}
                 aria-current={el.user.id === selectedUserId ? "page" : undefined}
-                className="flex items-center gap-3 border-l-[3px] border-transparent p-4 pl-3 hover:bg-gray-50
-                  aria-[current=page]:border-[#0a66c2] aria-[current=page]:bg-blue-50
-                  focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0a66c2]"
+                className="flex items-center gap-3 rounded-xl border border-transparent bg-[#faf8fb] p-3 hover:bg-[#f3edf7]
+                  aria-[current=page]:border-[#d7c8e4] aria-[current=page]:bg-[#eee5f6]
+                  focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#573a78]
+                  dark:bg-[#252031] dark:hover:bg-[#30263c] dark:aria-[current=page]:border-[#665478] dark:aria-[current=page]:bg-[#372a45]"
               >
                 <ProfileAvatar user={el.user} size="sm" />
                 <div className="min-w-0 flex-1">
@@ -75,7 +75,7 @@ export default function ConversationList({ conversations, selectedUserId }: Conv
                   )}
                 </div>
                 {el.unreadCount > 0 && (
-                  <Badge className="h-6 min-w-6 rounded-full bg-[#0a66c2] px-1.5 font-semibold text-white">{el.unreadCount}</Badge>
+                  <Badge className="h-6 min-w-6 rounded-full bg-[#573a78] px-1.5 font-semibold text-white">{el.unreadCount}</Badge>
                 )}
               </Link>
             </li>

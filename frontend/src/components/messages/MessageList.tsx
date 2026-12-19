@@ -33,9 +33,9 @@ export default function MessageList({ messages, peer, userId }: MessageListProps
   }, [router])
 
   return (
-    <Card className="h-[clamp(360px,calc(100dvh_-_148px),780px)] min-w-0 gap-0 rounded-lg border border-gray-300 p-0 ring-0 md:h-[clamp(420px,calc(100dvh_-_112px),780px)]">
-      <div className="flex min-w-0 shrink-0 items-center gap-3 border-b-[1px] border-gray-200 p-3 sm:px-5">
-        <Button asChild variant="ghost" size="icon-lg" className="rounded-full text-black/60!">
+    <Card className="h-[clamp(360px,calc(100dvh_-_148px),780px)] min-w-0 gap-0 overflow-hidden rounded-2xl border border-[#e5dce8] p-0 ring-0 md:h-[clamp(420px,calc(100dvh_-_220px),680px)] dark:border-[#544760]">
+      <div className="flex min-w-0 shrink-0 items-center gap-3 bg-[#f2edf8] p-4 sm:px-5 dark:bg-[#30263c]">
+        <Button asChild variant="ghost" size="icon-lg" className="rounded-xl bg-white text-[#573a78]! hover:bg-[#e6d8f0] dark:text-[#e7d2f8]! dark:hover:bg-[#443255]">
           <Link href="/messages" aria-label={t("back")}>
             <ArrowLeft className="size-[20px]" />
           </Link>
@@ -52,20 +52,20 @@ export default function MessageList({ messages, peer, userId }: MessageListProps
         <p className="flex flex-1 items-center justify-center p-4 text-sm text-gray-500">{t("empty")}</p>
       )}
       {messages && messages.length > 0 && (
-        <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-4 sm:p-6" aria-live="polite">
+        <ul className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-[#fbf9fc] p-4 sm:p-6 dark:bg-[#252031]" aria-live="polite">
           {messages.map((el) => (
             <li
               key={el.id}
               className={el.senderId === user?.id
-                ? "max-w-[88%] shrink-0 self-end rounded-2xl rounded-br-[4px] bg-[#0a66c2] px-4 py-2 text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-white sm:max-w-[74%]"
-                : "max-w-[88%] shrink-0 self-start rounded-2xl rounded-bl-[4px] bg-gray-100 px-4 py-2 text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90 sm:max-w-[74%]"}
+                ? "max-w-[88%] shrink-0 self-end rounded-2xl rounded-br-[4px] bg-[#573a78] px-4 py-2 text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-white sm:max-w-[74%]"
+                : "max-w-[88%] shrink-0 self-start rounded-2xl rounded-bl-[4px] border border-[#e5dce8] bg-white dark:border-[#544760] px-4 py-2 text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90 sm:max-w-[74%]"}
             >
               {el.text}
             </li>
           ))}
         </ul>
       )}
-      <div hidden={!messages} className="shrink-0 border-t-[1px] border-gray-200 p-3 sm:p-4">
+      <div hidden={!messages} className="shrink-0 border-t-[1px] border-[#e5dce8] p-3 sm:p-4 dark:border-[#544760]">
         <MessageInput key={userId} userId={userId} />
       </div>
     </Card>
@@ -106,7 +106,7 @@ function MessageInput({ userId }: MessageInputProps) {
       <div className="flex min-w-0 flex-col gap-1">
         <Label htmlFor="message-text">{t("message")}</Label>
         <Textarea
-          className="min-h-10 max-h-[min(144px,18dvh)] resize-none border-gray-300! text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100"
+          className="min-h-10 max-h-[min(144px,18dvh)] resize-none rounded-xl! border-[#dfd5e7]! bg-[#fbf9fc] text-base! focus-visible:border-[#806396]! focus-visible:ring-purple-100 dark:border-[#544760]! dark:bg-[#252031]"
           id="message-text"
           readOnly={isSubmitting}
           aria-invalid={errors.text !== undefined}
@@ -114,7 +114,7 @@ function MessageInput({ userId }: MessageInputProps) {
           onKeyDown={handleKeyDown}
         />
       </div>
-      <Button type="submit" disabled={isSubmitting} className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]">
+      <Button type="submit" disabled={isSubmitting} className="h-10 rounded-xl bg-[#573a78] px-4 font-semibold! text-white hover:bg-[#442d60]">
         <SendHorizontal />
         {t("send")}
       </Button>

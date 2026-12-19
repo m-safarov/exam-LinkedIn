@@ -63,15 +63,14 @@ export function MarkAllReadButton({ disabled }: MarkAllReadButtonProps) {
     <div className="flex min-w-0 flex-col gap-2">
       <Button
         type="button"
-        variant="outline"
-        className="h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50 disabled:border-gray-300 disabled:text-black/60! disabled:opacity-100"
+        className="h-[44px] gap-2 rounded-xl bg-[#ffd8b4] px-4 font-semibold! text-[#29223b] hover:bg-[#ffe5cf]"
         disabled={disabled || saving}
         onClick={handleMarkAllRead}
       >
         <CheckCheck className="size-[18px]" />
         {t("markAll")}
       </Button>
-      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="rounded-lg bg-[#faedf1] px-3 py-2 text-sm text-[#9a334d]">{error}</p>}
     </div>
   )
 }
