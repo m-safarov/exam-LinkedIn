@@ -74,13 +74,19 @@ export default function PostCard({ post }: PostCardProps) {
     closeModal()
   }
 
-  const handleComment = async () => {
+  const loadComments = async (onlyWhileOpen = false) => {
     setCommentError("")
-    if (comments) return setComments(null)
-
     const data = await getComments(post.id)
     if (!data) return setCommentError(t("commentsError"))
-    setComments(data)
+    setComments((current) => onlyWhileOpen && current === null ? null : data)
+  }
+
+  const handleComment = async () => {
+    if (comments) {
+      setCommentError("")
+      return setComments(null)
+    }
+    await loadComments()
   }
 
   return (
@@ -125,7 +131,7 @@ export default function PostCard({ post }: PostCardProps) {
         {post.imageUrl && <img src={post.imageUrl} alt={t("postImage")} className="max-h-[65dvh] w-full rounded-xl bg-[#f6f2f8] object-contain dark:bg-[#252031]" />}
         <PostActions post={post} commentsOpen={comments !== null} onComment={handleComment} />
         {commentError && <p role="alert" className="text-sm text-red-600">{commentError}</p>}
-        {comments && <CommentList postId={post.id} comments={comments} onAdded={() => setComments(null)} />}
+        {comments && <CommentList postId={post.id} comments={comments} onAdded={() => loadComments(true)} />}
       </article>
       <Modal open={modal === "edit"} onClose={() => !isSubmitting && closeModal()} title={t("editPost")}>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -263,21 +269,22 @@ interface CommentForm {
 interface CommentListProps {
   postId: number
   comments: Comment[]
-  onAdded: () => void
+  onAdded: () => Promise<void>
 }
 
 function CommentList({ postId, comments, onAdded }: CommentListProps) {
   const t = useTranslations("Feed")
   const common = useTranslations("Common")
   const errorText = useTranslations("Errors")
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<CommentForm>()
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<CommentForm>()
   const [error, setError] = useState("")
 
   const onSubmit = async (data: CommentForm) => {
     setError("")
     const message = await addComment(postId, data.text)
     if (message) return setError(message)
-    onAdded()
+    reset()
+    await onAdded()
   }
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
