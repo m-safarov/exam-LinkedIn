@@ -4,7 +4,8 @@
 import { Search } from "lucide-react"
 import { useTranslations } from "next-intl"
 import Link from "next/link"
-import { useState } from "react"
+import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
@@ -20,11 +21,17 @@ interface ConversationListProps {
 export default function ConversationList({ conversations, selectedUserId }: ConversationListProps) {
   const t = useTranslations("Messages")
   const common = useTranslations("Common")
+  const router = useRouter()
   const [search, setSearch] = useState("")
   const query = search.trim().toLowerCase()
   const filtered = conversations?.filter((el) => (
     `${el.user.firstName} ${el.user.lastName}`.toLowerCase().includes(query)
   ))
+
+  useEffect(() => {
+    const timer = setInterval(() => router.refresh(), 4000)
+    return () => clearInterval(timer)
+  }, [router])
 
   return (
     <Card className="min-w-0 gap-0 rounded-2xl border border-[#e5dce8] p-0 ring-0 md:max-h-[clamp(420px,calc(100dvh_-_220px),680px)] dark:border-[#544760]">

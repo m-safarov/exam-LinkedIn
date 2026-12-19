@@ -3,9 +3,8 @@
 
 import { useTranslations } from "next-intl"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { ArrowLeft, SendHorizontal } from "lucide-react"
-import { useEffect, useState, type KeyboardEvent } from "react"
+import { useState, type KeyboardEvent } from "react"
 import { useForm } from "react-hook-form"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
 import { Button } from "@/components/ui/button"
@@ -24,13 +23,7 @@ interface MessageListProps {
 
 export default function MessageList({ messages, peer, userId }: MessageListProps) {
   const t = useTranslations("Messages")
-  const router = useRouter()
   const { user } = useAuth()
-
-  useEffect(() => {
-    const timer = setInterval(() => router.refresh(), 4000)
-    return () => clearInterval(timer)
-  }, [router])
 
   return (
     <Card className="h-[clamp(360px,calc(100dvh_-_148px),780px)] min-w-0 gap-0 overflow-hidden rounded-2xl border border-[#e5dce8] p-0 ring-0 md:h-[clamp(420px,calc(100dvh_-_220px),680px)] dark:border-[#544760]">
