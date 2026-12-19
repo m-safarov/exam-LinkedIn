@@ -3,7 +3,7 @@
 
 import { refresh } from "next/cache"
 import { api } from "@/lib/api"
-import type { Comment, Post } from "@/types"
+import type { Comment, Post, PostPayload } from "@/types"
 
 export async function getPosts() {
   try {
@@ -13,24 +13,18 @@ export async function getPosts() {
   }
 }
 
-export async function createPost(formData: FormData) {
+export async function createPost(data: PostPayload) {
   try {
-    await api.post("/posts", {
-      text: formData.get("text"),
-      imageUrl: formData.get("imageUrl") ?? "",
-    })
+    await api.post("/posts", data)
     refresh()
   } catch (error) {
     return (error as Error).message
   }
 }
 
-export async function updatePost(id: number, formData: FormData) {
+export async function updatePost(id: number, data: PostPayload) {
   try {
-    await api.put(`/posts/${id}`, {
-      text: formData.get("text"),
-      imageUrl: formData.get("imageUrl") ?? "",
-    })
+    await api.put(`/posts/${id}`, data)
     refresh()
   } catch (error) {
     return (error as Error).message
@@ -55,6 +49,24 @@ export async function toggleLike(id: number) {
   }
 }
 
+export async function toggleRepost(id: number) {
+  try {
+    await api.post(`/posts/${id}/repost`)
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
+}
+
+export async function toggleBookmark(id: number) {
+  try {
+    await api.post(`/posts/${id}/bookmark`)
+    refresh()
+  } catch (error) {
+    return (error as Error).message
+  }
+}
+
 export async function getComments(id: number) {
   try {
     return await api.get<Comment[]>(`/posts/${id}/comments`)
@@ -63,9 +75,9 @@ export async function getComments(id: number) {
   }
 }
 
-export async function addComment(id: number, formData: FormData) {
+export async function addComment(id: number, text: string) {
   try {
-    await api.post(`/posts/${id}/comments`, { text: formData.get("text") })
+    await api.post(`/posts/${id}/comments`, { text })
     refresh()
   } catch (error) {
     return (error as Error).message

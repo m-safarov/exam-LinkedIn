@@ -1,8 +1,8 @@
 // OWNER: SHARED — HTTP-клиент на axios для Server Actions: базовый URL, Bearer-токен из cookie и единый формат ошибок.
 import axios from 'axios';
 import { cookies } from 'next/headers';
+import { getTranslations } from 'next-intl/server';
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 export const TOKEN_KEY = 'token';
 
 // Тип ошибки API: обычный Error + HTTP-статус (400, 401, 404, 500 или 0)
@@ -17,10 +17,14 @@ export function createApiError(message: string, status: number): ApiError {
   return err;
 }
 
-const client = axios.create({ baseURL: API_URL });
+const client = axios.create();
 
 // Перед каждым запросом подставляем JWT-токен из cookie
 client.interceptors.request.use(async (config) => {
+  const backend = process.env.BACKEND_URL;
+  config.baseURL = backend
+    ? new URL('api/', backend.endsWith('/') ? backend : backend + '/').href
+    : process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
   const store = await cookies();
   const token = store.get(TOKEN_KEY)?.value;
   if (token) {
@@ -32,19 +36,21 @@ client.interceptors.request.use(async (config) => {
 // Преобразует любую ошибку axios в понятный ApiError с текстом { message } от backend
 client.interceptors.response.use(
   (res) => res,
-  (err) => {
+  async (err) => {
     if (!axios.isAxiosError<{ message?: string; errors?: Record<string, string> }>(err)) {
       return Promise.reject(err);
     }
+    // Тексты ошибок backend переводим по messages → Errors
+    const t = await getTranslations('Errors');
     if (!err.response) {
       return Promise.reject(
-        createApiError('Backend-ро ёфта натавонистем. Оё backend кор мекунад (npm run dev)?', 0),
+        createApiError(t('Backend is not available'), 0),
       );
     }
     // При ошибке валидации показываем текст первого неверного поля
     const { message, errors } = err.response.data;
     const text = Object.values(errors ?? {})[0] ?? message ?? `Request failed (${err.response.status})`;
-    return Promise.reject(createApiError(text, err.response.status));
+    return Promise.reject(createApiError(t.has(text) ? t(text) : text, err.response.status));
   },
 );
 

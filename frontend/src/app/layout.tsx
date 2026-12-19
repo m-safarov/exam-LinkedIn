@@ -2,6 +2,10 @@
 
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { cookies } from 'next/headers';
+import { Toaster } from 'sonner';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale } from 'next-intl/server';
 import { AuthProvider } from '@/context/AuthContext';
 import Header from '@/components/layout/Header';
 import { getMe } from '@/server/auth.server.actions';
@@ -21,17 +25,24 @@ export const metadata: Metadata = {
 // Корневой компонент Next.js: рендерится один раз вокруг любой текущей страницы (children)
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const user = await getMe();
+  const locale = await getLocale();
+  const store = await cookies();
+  // Темаи торик танҳо баъди вуруд: саҳифаи меҳмон ҳамеша равшан аст
+  const dark = user !== null && store.get('theme')?.value === 'dark';
 
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
+    <html lang={locale === 'tj' ? 'tg' : locale} className={cn("font-sans", geist.variable, dark && "dark")}>
       <body>
         {/* AuthProvider даёт доступ к user в любом компоненте внутри */}
-        <AuthProvider user={user}>
-          {/* Шапка видна на всех страницах */}
-          <Header />
-          {/* Сюда Next.js подставляет активную страницу (/login, /feed, /jobs и т.д.) */}
-          <main className="container has-[[data-guest]]:max-w-none! has-[[data-guest]]:p-0!">{children}</main>
-        </AuthProvider>
+        <NextIntlClientProvider>
+          <AuthProvider user={user}>
+            {/* Шапка видна на всех страницах */}
+            <Header dark={dark} />
+            {/* Сюда Next.js подставляет активную страницу (/login, /feed, /jobs и т.д.) */}
+            <main className="container has-[[data-guest]]:max-w-none! has-[[data-guest]]:p-0!">{children}</main>
+          </AuthProvider>
+          <Toaster position="bottom-left" theme={dark ? 'dark' : 'light'} richColors />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

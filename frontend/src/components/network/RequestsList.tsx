@@ -1,6 +1,8 @@
 // OWNER: DEV 1 — Incoming pending connection requests list with accept and decline buttons.
 "use client"
 
+import { UserRoundPlus } from "lucide-react"
+import { useTranslations } from "next-intl"
 import Link from "next/link"
 import { useState } from "react"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
@@ -14,6 +16,7 @@ interface RequestsListProps {
 }
 
 export default function RequestsList({ requests }: RequestsListProps) {
+  const t = useTranslations("Network")
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
 
@@ -32,39 +35,49 @@ export default function RequestsList({ requests }: RequestsListProps) {
   }
 
   return (
-    <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
-      <h2 className="text-xl font-semibold text-black/90">Requests</h2>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
-      {requests.length === 0 && <p className="p-4 text-sm text-gray-500">Дархост нест</p>}
+    <Card className="relative gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
+      <h2 className="flex items-center gap-2 text-xl font-semibold text-black/90">
+        <UserRoundPlus className="size-5 text-black/60" />
+        {t("requests")}
+      </h2>
+      {error && <p className="text-sm text-red-600">{error}</p>}
+      {requests.length === 0 && (
+        <div>
+          <p className="pt-2 pr-24 text-sm text-gray-500">{t("noRequests")}</p>
+          <img src="/photos/studio-letters.webp" alt="" width={460} height={316} className="absolute top-1/2 right-4 h-auto w-20 -translate-y-1/2 md:right-6 md:w-28" />
+        </div>
+      )}
       <ul className="divide-y divide-gray-200">
         {requests.map((el) => (
-          <li key={el.id} className="flex items-center gap-3 py-4 last:pb-0">
+          <li key={el.id} className="grid grid-cols-[48px_minmax(0,1fr)] items-center gap-3 py-4 last:pb-0 sm:flex">
             <ProfileAvatar user={el.user} size="sm" />
             <div className="min-w-0 flex-1">
-              <h3 className="text-base font-semibold wrap-break-word">
-                <Link href={`/profile/${el.user.id}`}>
+              <h3 className="text-base font-semibold wrap-anywhere">
+                <Link className="hover:text-[#0a66c2]! hover:underline" href={`/profile/${el.user.id}`}>
                   {el.user.firstName} {el.user.lastName}
                 </Link>
               </h3>
-              <p className="text-sm text-black/60">{el.user.headline}</p>
+              <p className="text-sm wrap-anywhere text-black/60">{el.user.headline}</p>
             </div>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={saving}
-              className="rounded-full px-4"
-              onClick={() => handleDecline(el.id)}
-            >
-              Decline
-            </Button>
-            <Button
-              type="button"
-              disabled={saving}
-              className="rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
-              onClick={() => handleAccept(el.id)}
-            >
-              Accept
-            </Button>
+            <div className="col-span-2 grid grid-cols-2 gap-2 sm:flex">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={saving}
+                className="h-10 rounded-full px-4"
+                onClick={() => handleDecline(el.id)}
+              >
+                {t("decline")}
+              </Button>
+              <Button
+                type="button"
+                disabled={saving}
+                className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! text-white! hover:bg-[#004182]"
+                onClick={() => handleAccept(el.id)}
+              >
+                {t("accept")}
+              </Button>
+            </div>
           </li>
         ))}
       </ul>

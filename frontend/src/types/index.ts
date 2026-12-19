@@ -1,6 +1,7 @@
 // OWNER: SHARED — Re-exports all TypeScript models from src/types/.
 
 export type {
+  AuthInput,
   Education,
   EducationInput,
   Experience,

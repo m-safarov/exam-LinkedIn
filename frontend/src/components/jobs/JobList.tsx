@@ -1,5 +1,6 @@
 // OWNER: DEV 1 — Renders the list of JobCard items.
 import JobCard from "@/components/jobs/JobCard"
+import { Card } from "@/components/ui/card"
 import type { Job } from "@/types"
 
 interface JobListProps {
@@ -8,10 +9,14 @@ interface JobListProps {
 
 export default function JobList({ jobs }: JobListProps) {
   return (
-    <div className="flex flex-col gap-2">
-      {jobs.map((el) => (
-        <JobCard key={el.id} job={el} />
-      ))}
-    </div>
+    <Card className="gap-0 rounded-lg border border-gray-300 p-0 ring-0">
+      <ul className="divide-y divide-gray-200">
+        {jobs.map((el) => (
+          <li key={el.id}>
+            <JobCard job={el} />
+          </li>
+        ))}
+      </ul>
+    </Card>
   )
 }

@@ -3,7 +3,7 @@
     "id": 1,
     "authorId": 1,
     "text": "Салом! Ин пости аввалини ман аст.",
-    "imageUrl": "",
+    "imageUrl": "/photos/dushanbe.webp",
     "likes": [
       2,
       3
@@ -15,7 +15,7 @@
     "id": 2,
     "authorId": 2,
     "text": "Имрӯз useEffect-ро фаҳмидам.",
-    "imageUrl": "",
+    "imageUrl": "/photos/workspace.webp",
     "likes": [],
     "createdAt": "2026-12-03T09:00:00.000Z",
     "updatedAt": "2026-12-03T09:00:00.000Z"
@@ -33,7 +33,7 @@
     "id": 4,
     "authorId": 4,
     "text": "Дизайни нав барои портфолио.",
-    "imageUrl": "",
+    "imageUrl": "/photos/design.webp",
     "likes": [
       2,
       3
@@ -63,7 +63,7 @@
     "id": 7,
     "authorId": 2,
     "text": "Лоиҳаи нав оғоз шуд!",
-    "imageUrl": "",
+    "imageUrl": "/photos/coworking.webp",
     "likes": [
       2,
       3
@@ -84,7 +84,7 @@
     "id": 9,
     "authorId": 4,
     "text": "Ҷустуҷӯи кор: Junior Frontend.",
-    "imageUrl": "",
+    "imageUrl": "/photos/architecture.webp",
     "likes": [],
     "createdAt": "2026-12-10T09:00:00.000Z",
     "updatedAt": "2026-12-10T09:00:00.000Z"
@@ -93,7 +93,7 @@
     "id": 10,
     "authorId": 5,
     "text": "Ҳафтаи хуб ба ҳама!",
-    "imageUrl": "",
+    "imageUrl": "/photos/pamir.webp",
     "likes": [
       2,
       3

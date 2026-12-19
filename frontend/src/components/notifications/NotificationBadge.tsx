@@ -1,6 +1,8 @@
 // OWNER: DEV 2 — Unread notification counter badge rendered inside the shared Header.
 "use client"
 
+import { CheckCheck } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Badge } from "@/components/ui/badge"
@@ -8,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import { getNotifications, markAllRead } from "@/server/notifications.server.actions"
 
 export default function NotificationBadge() {
+  const t = useTranslations("Notifications")
   const [count, setCount] = useState(0)
   const pathname = usePathname()
 
@@ -31,8 +34,8 @@ export default function NotificationBadge() {
   return (
     <Badge
       role="status"
-      aria-label={`${count} unread notifications`}
-      className="absolute top-[4px] right-[2px] min-w-[18px] bg-red-600 px-1 text-white lg:right-[21px]"
+      aria-label={t("unreadCount", { count })}
+      className="absolute top-1 left-1/2 h-5 min-w-5 rounded-full border-white bg-red-700 px-1 text-xs font-semibold text-white"
     >
       {count}
     </Badge>
@@ -44,6 +47,7 @@ interface MarkAllReadButtonProps {
 }
 
 export function MarkAllReadButton({ disabled }: MarkAllReadButtonProps) {
+  const t = useTranslations("Notifications")
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
 
@@ -56,15 +60,16 @@ export function MarkAllReadButton({ disabled }: MarkAllReadButtonProps) {
   }
 
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="flex min-w-0 flex-col gap-2">
       <Button
         type="button"
         variant="outline"
-        className="rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50"
+        className="h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50 disabled:border-gray-300 disabled:text-black/60! disabled:opacity-100"
         disabled={disabled || saving}
         onClick={handleMarkAllRead}
       >
-        Mark all as read
+        <CheckCheck className="size-[18px]" />
+        {t("markAll")}
       </Button>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
     </div>

@@ -10,6 +10,7 @@ router.use(authMiddleware)
 
 router.get("/", jobsController.getJobs)
 router.get("/:id", jobsController.getJobById)
+router.post("/:id/save", jobsController.toggleSave)
 router.post("/:id/apply", validate(applySchema), jobsController.applyToJob)
 
 export default router

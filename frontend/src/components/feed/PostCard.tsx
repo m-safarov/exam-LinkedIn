@@ -2,8 +2,11 @@
 "use client"
 
 import Link from "next/link"
-import { MessageSquareText, Pencil, ThumbsUp, Trash2 } from "lucide-react"
-import { useState, type FormEvent } from "react"
+import { Bookmark, MessageSquareText, Pencil, Repeat2, ThumbsUp, Trash2 } from "lucide-react"
+import { useTranslations } from "next-intl"
+import { useState, type KeyboardEvent } from "react"
+import { useForm } from "react-hook-form"
+import { toast } from "sonner"
 import ProfileAvatar from "@/components/profile/ProfileAvatar"
 import Modal from "@/components/ui/Modal"
 import { Button } from "@/components/ui/button"
@@ -13,36 +16,52 @@ import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 import { useAuth } from "@/hooks/useAuth"
-import { addComment, deletePost, getComments, toggleLike, updatePost } from "@/server/posts.server.actions"
-import type { Comment, Post } from "@/types"
+import { addComment, deletePost, getComments, toggleBookmark, toggleLike, toggleRepost, updatePost } from "@/server/posts.server.actions"
+import type { Comment, Post, PostPayload } from "@/types"
 
 interface PostCardProps {
   post: Post
 }
 
 export default function PostCard({ post }: PostCardProps) {
+  const t = useTranslations("Feed")
+  const common = useTranslations("Common")
+  const errorText = useTranslations("Errors")
   const { user } = useAuth()
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<PostPayload>({
+    defaultValues: { text: post.text, imageUrl: post.imageUrl },
+  })
   const [modal, setModal] = useState<"edit" | "delete" | null>(null)
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
   const [comments, setComments] = useState<Comment[] | null>(null)
   const [commentError, setCommentError] = useState("")
   const isOwner = post.authorId === user?.id
-  const date = new Date(post.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+  const date = new Date(post.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dushanbe" })
+
+  const openEdit = () => {
+    reset({ text: post.text, imageUrl: post.imageUrl })
+    setModal("edit")
+  }
 
   const closeModal = () => {
     setError("")
     setModal(null)
   }
 
-  const handleEdit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setSaving(true)
-    const message = await updatePost(post.id, new FormData(e.currentTarget))
-    setSaving(false)
+  const onSubmit = async (data: PostPayload) => {
+    const message = await updatePost(post.id, data)
     if (message) return setError(message)
 
+    toast.success(common("saved"))
     closeModal()
+  }
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return
+
+    e.preventDefault()
+    if (!isSubmitting) e.currentTarget.form?.requestSubmit()
   }
 
   const handleDelete = async () => {
@@ -51,88 +70,109 @@ export default function PostCard({ post }: PostCardProps) {
     setSaving(false)
     if (message) return setError(message)
 
+    toast.success(common("deleted"))
     closeModal()
   }
 
-  const loadComments = async (onlyIfOpen = false) => {
-    setCommentError("")
-    const data = await getComments(post.id)
-    if (!data) return setCommentError("Could not load comments")
-
-    setComments((current) => onlyIfOpen && !current ? current : data)
-  }
-
   const handleComment = async () => {
-    if (comments) {
-      setComments(null)
-      setCommentError("")
-      return
-    }
-    await loadComments()
+    setCommentError("")
+    if (comments) return setComments(null)
+
+    const data = await getComments(post.id)
+    if (!data) return setCommentError(t("commentsError"))
+    setComments(data)
   }
 
   return (
-    <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 md:p-6">
-      <article className="flex min-w-0 flex-col gap-3">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
+    <Card className="gap-0 rounded-lg border border-gray-300 p-4 ring-0 pb-2 md:px-6 md:pt-5">
+      <article id={`post-${post.id}`} className="flex min-w-0 flex-col gap-3 [scroll-margin-top:120px]">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0 [&:has(a)_time]:ml-[60px]">
             {post.author && (
-              <Link href={`/profile/${post.authorId}`} className="flex items-center gap-3">
+              <Link
+                href={`/profile/${post.authorId}`}
+                className="flex items-start gap-3 rounded-lg hover:text-[#0a66c2]!"
+              >
                 <ProfileAvatar user={post.author} size="sm" />
                 <div className="min-w-0">
-                  <h3 className="text-base font-semibold wrap-break-word">{post.author.firstName} {post.author.lastName}</h3>
-                  {post.author.headline && <p className="text-sm text-black/60 wrap-break-word">{post.author.headline}</p>}
+                  <h3 className="text-base font-semibold wrap-anywhere">{post.author.firstName} {post.author.lastName}</h3>
+                  {post.author.headline && <p className="line-clamp-2 text-sm wrap-anywhere text-black/60">{post.author.headline}</p>}
                 </div>
               </Link>
             )}
-            <time dateTime={post.createdAt} className="text-xs text-black/60">{date}</time>
+            <time dateTime={post.createdAt} className="block text-xs text-black/60">{date}</time>
           </div>
           {isOwner && (
-            <div className="flex gap-1">
-              <Button type="button" variant="ghost" size="icon-lg" aria-label="Edit post" className="rounded-full text-black/60" onClick={() => setModal("edit")}>
+            <div className="flex shrink-0">
+              <Button
+                type="button" variant="ghost" size="icon-lg" aria-label={t("editPost")}
+                className="rounded-full text-black/60"
+                onClick={openEdit}
+              >
                 <Pencil className="size-[20px]" />
               </Button>
-              <Button type="button" variant="ghost" size="icon-lg" aria-label="Delete post" className="rounded-full text-black/60" onClick={() => setModal("delete")}>
+              <Button
+                type="button" variant="ghost" size="icon-lg" aria-label={t("deletePost")}
+                className="rounded-full text-black/60 hover:bg-red-50 hover:text-red-700"
+                onClick={() => setModal("delete")}
+              >
                 <Trash2 className="size-[20px]" />
               </Button>
             </div>
           )}
         </div>
-        <p className="whitespace-pre-wrap wrap-break-word text-sm text-black/90">{post.text}</p>
-        {post.imageUrl && <img src={post.imageUrl} alt="Post image" className="w-full rounded-lg object-contain" />}
-        <PostActions post={post} onComment={handleComment} />
+        <p className="text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90">{post.text}</p>
+        {post.imageUrl && <img src={post.imageUrl} alt={t("postImage")} className="max-h-[65dvh] w-full rounded-lg bg-gray-50 object-contain" />}
+        <PostActions post={post} commentsOpen={comments !== null} onComment={handleComment} />
         {commentError && <p role="alert" className="text-sm text-red-600">{commentError}</p>}
-        {comments && <CommentList postId={post.id} comments={comments} onAdded={() => loadComments(true)} />}
+        {comments && <CommentList postId={post.id} comments={comments} onAdded={() => setComments(null)} />}
       </article>
-      <Modal open={modal === "edit"} onClose={() => !saving && closeModal()} title="Edit post">
-        <form onSubmit={handleEdit} className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <Label htmlFor={`edit-text-${post.id}`}>Post text</Label>
-            <Textarea id={`edit-text-${post.id}`} name="text" defaultValue={post.text} required minLength={1} />
+      <Modal open={modal === "edit"} onClose={() => !isSubmitting && closeModal()} title={t("editPost")}>
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-1">
+            <Label htmlFor={`edit-text-${post.id}`}>{t("postText")}</Label>
+            <Textarea className="min-h-28 max-h-[42dvh] border-gray-300! text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100" id={`edit-text-${post.id}`} aria-invalid={errors.text !== undefined} {...register("text", { required: errorText("Post text is required") })} onKeyDown={handleKeyDown} />
+            {errors.text && <p role="alert" className="text-sm text-red-600">{errors.text.message}</p>}
           </div>
-          <div className="flex flex-col gap-1">
-            <Label htmlFor={`edit-image-${post.id}`}>Image URL</Label>
-            <Input id={`edit-image-${post.id}`} name="imageUrl" defaultValue={post.imageUrl} />
+          <div className="flex min-w-0 flex-col gap-1">
+            <Label htmlFor={`edit-image-${post.id}`}>{t("imageUrl")}</Label>
+            <Input className="h-11 border-gray-300! bg-white text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100" id={`edit-image-${post.id}`} {...register("imageUrl")} />
           </div>
           {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" className="rounded-full px-4" disabled={saving} onClick={closeModal}>
-              Cancel
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button
+              type="button" variant="outline"
+              className="h-10 rounded-full px-4"
+              disabled={isSubmitting} onClick={closeModal}
+            >
+              {common("cancel")}
             </Button>
-            <Button type="submit" className="rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]" disabled={saving}>
-              Save
+            <Button
+              type="submit"
+              className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! text-white! hover:bg-[#004182]"
+              disabled={isSubmitting}
+            >
+              {common("save")}
             </Button>
           </div>
         </form>
       </Modal>
-      <Modal open={modal === "delete"} onClose={() => !saving && closeModal()} title="Delete post?">
+      <Modal open={modal === "delete"} onClose={() => !saving && closeModal()} title={t("deleteTitle")}>
         {error && <p role="alert" className="mb-4 text-sm text-red-600">{error}</p>}
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="outline" className="rounded-full px-4" disabled={saving} onClick={closeModal}>
-            Cancel
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button
+            type="button" variant="outline"
+            className="h-10 rounded-full px-4"
+            disabled={saving} onClick={closeModal}
+          >
+            {common("cancel")}
           </Button>
-          <Button type="button" className="rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]" disabled={saving} onClick={handleDelete}>
-            Delete
+          <Button
+            type="button"
+            className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]"
+            disabled={saving} onClick={handleDelete}
+          >
+            {common("delete")}
           </Button>
         </div>
       </Modal>
@@ -142,13 +182,17 @@ export default function PostCard({ post }: PostCardProps) {
 
 interface PostActionsProps {
   post: Post
+  commentsOpen: boolean
   onComment: () => Promise<void>
 }
 
-function PostActions({ post, onComment }: PostActionsProps) {
+function PostActions({ post, commentsOpen, onComment }: PostActionsProps) {
+  const t = useTranslations("Feed")
+  const common = useTranslations("Common")
   const { user } = useAuth()
   const [liking, setLiking] = useState(false)
   const [commenting, setCommenting] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
   const liked = user ? post.likes.includes(user.id) : false
 
@@ -160,6 +204,26 @@ function PostActions({ post, onComment }: PostActionsProps) {
     if (message) setError(message)
   }
 
+  const handleRepost = async () => {
+    setError("")
+    setSaving(true)
+    const message = await toggleRepost(post.id)
+    setSaving(false)
+    if (message) return setError(message)
+
+    toast.success(post.reposted ? t("repostRemoved") : t("repostAdded"))
+  }
+
+  const handleBookmark = async () => {
+    setError("")
+    setSaving(true)
+    const message = await toggleBookmark(post.id)
+    setSaving(false)
+    if (message) return setError(message)
+
+    toast.success(post.bookmarked ? t("bookmarkRemoved") : t("bookmarkAdded"))
+  }
+
   const handleComment = async () => {
     setCommenting(true)
     await onComment()
@@ -169,14 +233,22 @@ function PostActions({ post, onComment }: PostActionsProps) {
   return (
     <div>
       <Separator />
-      <div className="flex flex-wrap gap-2 pt-2">
-        <Button type="button" variant="ghost" className={liked ? "text-[#0a66c2]!" : "text-black/60"} aria-pressed={liked} disabled={liking} onClick={handleLike}>
-          <ThumbsUp className="size-[20px]" />
-          Like {post.likes.length}
+      <div className="grid grid-cols-4 gap-1 pt-2 [&>button]:h-13 [&>button]:min-w-0 [&>button]:flex-col [&>button]:gap-1 [&>button]:rounded-lg [&>button]:px-0 [&>button]:text-xs! [&>button]:font-semibold! sm:gap-2 sm:[&>button]:h-10 sm:[&>button]:flex-row sm:[&>button]:gap-2 sm:[&>button]:rounded-full">
+        <Button type="button" variant="ghost" className={liked ? "group bg-blue-50 text-[#0a66c2]! [&_svg]:fill-blue-200" : "group text-black/60"} aria-pressed={liked} disabled={liking} onClick={handleLike}>
+          <ThumbsUp className="size-[20px] motion-safe:transition-transform motion-safe:group-hover:scale-110" />
+          {t("like")} {post.likes.length}
         </Button>
-        <Button type="button" variant="ghost" className="text-black/60" disabled={commenting} onClick={handleComment}>
+        <Button type="button" variant="ghost" className="text-black/60 aria-expanded:bg-blue-50 aria-expanded:text-[#0a66c2]" aria-expanded={commentsOpen} disabled={commenting} onClick={handleComment}>
           <MessageSquareText className="size-[20px]" />
-          Comment
+          {t("comment")} {post.commentsCount > 0 && post.commentsCount}
+        </Button>
+        <Button type="button" variant="ghost" className="text-black/60 aria-pressed:bg-blue-50 aria-pressed:text-[#0a66c2]" aria-pressed={post.reposted} disabled={saving} onClick={handleRepost}>
+          <Repeat2 className="size-[20px]" />
+          {t("repost")} {post.repostsCount > 0 && post.repostsCount}
+        </Button>
+        <Button type="button" variant="ghost" className="text-black/60 aria-pressed:bg-blue-50 aria-pressed:text-[#0a66c2] aria-pressed:[&_svg]:fill-current" aria-pressed={post.bookmarked} disabled={saving} onClick={handleBookmark}>
+          <Bookmark className="size-[20px]" />
+          {post.bookmarked ? common("saved") : common("save")}
         </Button>
       </div>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
@@ -184,59 +256,69 @@ function PostActions({ post, onComment }: PostActionsProps) {
   )
 }
 
+interface CommentForm {
+  text: string
+}
+
 interface CommentListProps {
   postId: number
   comments: Comment[]
-  onAdded: () => Promise<void>
+  onAdded: () => void
 }
 
 function CommentList({ postId, comments, onAdded }: CommentListProps) {
+  const t = useTranslations("Feed")
+  const common = useTranslations("Common")
+  const errorText = useTranslations("Errors")
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<CommentForm>()
   const [error, setError] = useState("")
-  const [saving, setSaving] = useState(false)
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const form = e.currentTarget
+  const onSubmit = async (data: CommentForm) => {
     setError("")
-    setSaving(true)
-    const message = await addComment(postId, new FormData(form))
-    if (message) {
-      setSaving(false)
-      return setError(message)
-    }
+    const message = await addComment(postId, data.text)
+    if (message) return setError(message)
+    onAdded()
+  }
 
-    form.reset()
-    await onAdded()
-    setSaving(false)
+  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return
+
+    e.preventDefault()
+    if (!isSubmitting) e.currentTarget.form?.requestSubmit()
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 pb-2">
       {comments.length > 0 && (
-        <ul className="divide-y divide-gray-200">
+        <ul className="flex flex-col gap-3">
           {comments.map((el) => (
-            <li key={el.id} className="flex gap-3 py-4 last:pb-0">
+            <li key={el.id} className="flex items-start gap-3 [&_[data-slot=avatar]]:size-9 [&_[data-slot=avatar-fallback]]:text-sm">
               {el.author && <ProfileAvatar user={el.author} size="sm" />}
-              <div className="min-w-0">
-                {el.author && <p className="text-sm font-semibold wrap-break-word">{el.author.firstName} {el.author.lastName}</p>}
-                <p className="whitespace-pre-wrap wrap-break-word text-sm text-black/90">{el.text}</p>
-                <time dateTime={el.createdAt} className="text-xs text-black/60">
-                  {new Date(el.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}
+              <div className="min-w-0 rounded-lg bg-slate-100 px-3 py-2">
+                {el.author && <p className="text-sm font-semibold wrap-anywhere text-black/90">{el.author.firstName} {el.author.lastName}</p>}
+                <p className="my-1 text-sm leading-5 whitespace-pre-wrap wrap-anywhere text-black/90">{el.text}</p>
+                <time dateTime={el.createdAt} className="block text-xs text-black/60">
+                  {new Date(el.createdAt).toLocaleDateString(common("dateLocale"), { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Dushanbe" })}
                 </time>
               </div>
             </li>
           ))}
         </ul>
       )}
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <Label htmlFor={`comment-${postId}`}>Add a comment</Label>
-          <Textarea id={`comment-${postId}`} name="text" required minLength={1} />
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-1">
+          <Label htmlFor={`comment-${postId}`}>{t("addComment")}</Label>
+          <Textarea className="min-h-20 max-h-[42dvh] border-gray-300! text-base! focus-visible:border-[#0a66c2]! focus-visible:ring-blue-100" id={`comment-${postId}`} aria-invalid={errors.text !== undefined} {...register("text", { required: errorText("Comment text is required") })} onKeyDown={handleKeyDown} />
+          {errors.text && <p role="alert" className="text-sm text-red-600">{errors.text.message}</p>}
         </div>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         <div className="flex justify-end">
-          <Button type="submit" className="rounded-full bg-[#0a66c2] px-4 font-semibold! hover:bg-[#004182]" disabled={saving}>
-            Post comment
+          <Button
+            type="submit"
+            className="h-10 rounded-full bg-[#0a66c2] px-4 font-semibold! text-white! hover:bg-[#004182]"
+            disabled={isSubmitting}
+          >
+            {t("postComment")}
           </Button>
         </div>
       </form>

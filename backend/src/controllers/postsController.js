@@ -2,7 +2,7 @@
 import * as postsService from "../services/posts.service.js"
 
 export async function getPosts(req, res) {
-  res.json(await postsService.getPosts())
+  res.json(await postsService.getPosts(req.user.id))
 }
 
 export async function createPost(req, res) {
@@ -19,6 +19,14 @@ export async function deletePost(req, res) {
 
 export async function toggleLike(req, res) {
   res.json(await postsService.toggleLike(req.user.id, Number(req.params.id)))
+}
+
+export async function toggleRepost(req, res) {
+  res.json(await postsService.toggleRepost(req.user.id, Number(req.params.id)))
+}
+
+export async function toggleBookmark(req, res) {
+  res.json(await postsService.toggleBookmark(req.user.id, Number(req.params.id)))
 }
 
 export async function getComments(req, res) {

@@ -52,7 +52,7 @@ npm run dev
 Тайёр, агар дар терминал `Ready` бароред. Ин терминалро ҳам **напӯшед**.
 
 ### Қадами 5. Сайтро кушоед
-http://localhost:3000 → **Войти с помощью адреса эл. почты** → бо account-и тестӣ дароед:
+Дар http://localhost:3000 бо account-и тестӣ дароед:
 
 | Email | Парол | Ном |
 |---|---|---|
@@ -87,7 +87,7 @@ git pull
 | Хато | Ҳал |
 |---|---|
 | `EADDRINUSE: address already in use :::5000` ё `Port 3000 is in use` | Сервер аллакай кор мекунад. Терминали кӯҳнаро бо `Ctrl + C` пӯшед |
-| `Backend-ро ёфта натавонистем` | Backend кор намекунад, қадами 3-ро такрор кунед |
+| `Backend is not available` (ё ҳамин матн бо забони интихобшуда) | Backend кор намекунад, қадами 3-ро такрор кунед |
 | Login: `secretOrPrivateKey must have a value` | Файли `backend/.env` нест. `cp .env.example .env`, баъд backend-ро аз нав ба кор андозед |
 | `Cannot find module ...` | Дар ҳамон папка `npm install` кунед |
 | PowerShell: `npm.ps1 cannot be loaded` | Ба ҷои `npm` нависед `npm.cmd` ё дар `cmd` кор кунед |
@@ -128,7 +128,25 @@ git pull
 | Messaging | `/messages` | Dev 2 |
 | Notifications | `/notifications` | Dev 2 |
 
-Дар `main` ҳоло Login ва Register тайёранд. Саҳифаи дигар баъди merge-и branch-и соҳибаш пайдо мешавад, то он вақт ҷояш холӣ аст.
+Ҳамаи саҳифаҳо дар `main` тайёранд. Сайти зинда: https://exam-linkedin.vercel.app
+
+## Бонусҳо
+
+| Бонус | Дар куҷо |
+|---|---|
+| Debounce: ҷустуҷӯ 1 сония баъди навиштан | Search, Jobs |
+| Ҷустуҷӯи постҳо | `/search?q=` |
+| Филтри вакансия аз рӯи навъ ва ҷой | `/jobs` |
+| Вакансияҳои захирашуда | `/jobs`, `/jobs/[id]` |
+| Тасдиқи малака (endorsements) | `/profile/[id]` |
+| Обуна (follow) бе контакт | `/profile/[id]` |
+| Шумораи паёмҳои нохонда | `/messages` |
+| Repost, саҳифаи «Репостҳои ман» | `/feed?reposts=1` |
+| Захираи пост | `/feed?saved=1` |
+| Pagination: 5 пост, баъд «Бештар» | `/feed?page=` |
+| Темаи торик | менюи профил |
+| Skeleton ҳангоми loading, toast баъди амал | ҳамаи саҳифаҳо |
+| 3 забон: EN, RU, TJ | Header |
 
 ## Сохтор
 
@@ -136,7 +154,8 @@ git pull
 exam-LinkedIn/
 ├── backend/
 │   ├── data/                  маълумот: users, connections, jobs, applications,
-│   │                          posts, comments, messages, notifications (.json)
+│   │                          posts, comments, messages, notifications,
+│   │                          follows, endorsements, savedJobs, bookmarks (.json)
 │   └── src/
 │       ├── app.js             оғози сервер ва ҳамаи route-ҳо
 │       ├── routes/            суроғаҳо
@@ -151,6 +170,7 @@ exam-LinkedIn/
         ├── app/               саҳифаҳо, layout.tsx, loading.tsx
         ├── components/        қисмҳои саҳифаҳо, ui/ (shadcn ва Modal), layout/ (Header)
         ├── server/            Server Actions: ҳамаи дархостҳо ба API
+        ├── messages/, i18n/   матнҳо бо 3 забон (next-intl)
         ├── lib/               api.ts (axios, танҳо дар server), utils.ts
         ├── context/, hooks/   user барои client-компонентҳо
         └── types/             типҳои TypeScript
@@ -161,7 +181,7 @@ exam-LinkedIn/
 page.tsx → server/*.server.actions.ts → lib/api.ts → Express route → controller → service → data/*.json
 ```
 - Саҳифаҳо Server Component ҳастанд, маълумотро бо `await` мегиранд.
-- Формаҳо: `FormData` + Server Action, баъд `refresh()`.
+- Ҳамаи формаҳо: `react-hook-form`, баъд Server Action ва `refresh()`.
 - Token дар httpOnly cookie аст, JavaScript-и браузер онро намебинад.
 
 ## API
@@ -172,14 +192,14 @@ page.tsx → server/*.server.actions.ts → lib/api.ts → Express route → con
 |---|---|
 | Auth | `POST /api/auth/register` · `POST /api/auth/login` · `GET /api/auth/me` |
 | Profile | `GET /api/users/:id` · `PUT /api/users/me` · `POST` `PUT` `DELETE /api/users/me/experience(/:expId)` · `POST` `DELETE /api/users/me/education(/:eduId)` · `POST` `DELETE /api/users/me/skills` |
-| Одамон | `GET /api/users/search?q=` · `GET /api/users/suggestions` |
+| Одамон | `GET /api/users/search?q=` · `GET /api/users/suggestions` · `POST /api/users/:id/follow` · `POST /api/users/:id/endorsements` |
 | Network | `GET /api/connections` · `GET /api/connections/requests` · `POST /api/connections/:userId` · `PUT /api/connections/:id/accept` · `PUT /api/connections/:id/decline` · `DELETE /api/connections/:id` |
-| Jobs | `GET /api/jobs` · `GET /api/jobs/:id` · `POST /api/jobs/:id/apply` |
-| Feed | `GET` `POST /api/posts` · `PUT` `DELETE /api/posts/:id` · `POST /api/posts/:id/like` · `GET` `POST /api/posts/:id/comments` |
+| Jobs | `GET /api/jobs?q=&type=&location=` · `GET /api/jobs/:id` · `POST /api/jobs/:id/save` · `POST /api/jobs/:id/apply` |
+| Feed | `GET` `POST /api/posts` · `PUT` `DELETE /api/posts/:id` · `POST /api/posts/:id/like` · `POST /api/posts/:id/repost` · `POST /api/posts/:id/bookmark` · `GET` `POST /api/posts/:id/comments` |
 | Messaging | `GET /api/conversations` · `GET` `POST /api/conversations/:userId/messages` |
 | Notifications | `GET /api/notifications` · `PUT /api/notifications/read-all` |
 
-Ин рӯйхати пурраи лоиҳа аст. Endpoint-и саҳифае, ки ҳанӯз merge нашудааст, 404 медиҳад.
+Ин рӯйхати пурраи лоиҳа аст. Барои Postman: [backend/LinkedIn.postman_collection.json](backend/LinkedIn.postman_collection.json)-ро Import кунед ва аввал Auth → Login-ро иҷро кунед, token худаш захира мешавад. `follow`, `endorsements`, `save`, `like`, `repost` ва `bookmark` бори дуюм амалро бекор мекунанд.
 
 ## Барои даста
 

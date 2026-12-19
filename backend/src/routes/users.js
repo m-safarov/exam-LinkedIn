@@ -25,5 +25,7 @@ router.post("/me/skills", validate(skillSchema), usersController.addSkill)
 router.delete("/me/skills", validate(skillSchema), usersController.deleteSkill)
 
 router.get("/:id", usersController.getUserById)
+router.post("/:id/follow", usersController.toggleFollow)
+router.post("/:id/endorsements", validate(skillSchema), usersController.toggleEndorsement)
 
 export default router

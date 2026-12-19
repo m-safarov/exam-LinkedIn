@@ -13,6 +13,8 @@ router.post("/", validate(postSchema), postsController.createPost)
 router.put("/:id", validate(postSchema), postsController.updatePost)
 router.delete("/:id", postsController.deletePost)
 router.post("/:id/like", postsController.toggleLike)
+router.post("/:id/repost", postsController.toggleRepost)
+router.post("/:id/bookmark", postsController.toggleBookmark)
 router.get("/:id/comments", postsController.getComments)
 router.post("/:id/comments", validate(commentSchema), postsController.addComment)
 

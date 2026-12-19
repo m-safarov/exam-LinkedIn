@@ -1,6 +1,7 @@
 // OWNER: DEV 1 — Profile cover banner image with edit action for own profile.
 
-import { Pencil } from "lucide-react"
+import { Camera } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 
 interface ProfileCoverProps {
@@ -10,18 +11,21 @@ interface ProfileCoverProps {
 }
 
 export default function ProfileCover({ coverUrl, isOwner, onEdit }: ProfileCoverProps) {
+  const t = useTranslations("Profile")
+
   return (
-    <div className="relative h-[100px] bg-[#a0b4b7] md:h-[200px]">
-      {coverUrl && <img src={coverUrl} alt="" className="size-full object-cover" />}
+    <div className="relative h-32 overflow-hidden bg-slate-100 md:h-48">
+      <img src={coverUrl || "/photos/studio-valley.webp"} alt="" className="size-full object-cover" />
       {isOwner && (
         <Button
           type="button"
-          size="icon"
-          aria-label="Change cover"
-          className="absolute top-[16px] right-[16px] rounded-full bg-white text-[#0a66c2] hover:bg-gray-100"
+          variant="ghost"
+          size="icon-lg"
+          aria-label={t("changeCover")}
+          className="absolute top-4 right-4 rounded-full bg-white text-black/60 hover:bg-blue-50 hover:text-[#0a66c2]"
           onClick={onEdit}
         >
-          <Pencil />
+          <Camera className="size-[18px]" />
         </Button>
       )}
     </div>

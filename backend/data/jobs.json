@@ -4,14 +4,15 @@
     "title": "Junior Frontend Developer",
     "company": "Somon Tech",
     "location": "Dushanbe",
-    "type": "Full-time",
+    "type": "Office",
     "description": "Somon Tech ба Junior Frontend Developer ҷустуҷӯ мекунад.",
     "requirements": [
       "Git",
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-05T09:00:00.000Z"
+    "createdAt": "2026-12-05T09:00:00.000Z",
+    "logoUrl": "/companies/somon-tech.webp"
   },
   {
     "id": 2,
@@ -25,77 +26,83 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-06T09:00:00.000Z"
+    "createdAt": "2026-12-06T09:00:00.000Z",
+    "logoUrl": "/companies/pamir-soft.webp"
   },
   {
     "id": 3,
     "title": "Node.js Developer",
     "company": "Khujand IT",
     "location": "Khujand",
-    "type": "Full-time",
+    "type": "Hybrid",
     "description": "Khujand IT ба Node.js Developer ҷустуҷӯ мекунад.",
     "requirements": [
       "Git",
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-07T09:00:00.000Z"
+    "createdAt": "2026-12-07T09:00:00.000Z",
+    "logoUrl": "/companies/khujand-it.webp"
   },
   {
     "id": 4,
     "title": "UI/UX Designer",
     "company": "Design Lab",
     "location": "Dushanbe",
-    "type": "Part-time",
+    "type": "Hybrid",
     "description": "Design Lab ба UI/UX Designer ҷустуҷӯ мекунад.",
     "requirements": [
       "Git",
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-08T09:00:00.000Z"
+    "createdAt": "2026-12-08T09:00:00.000Z",
+    "logoUrl": "/companies/design-lab.webp"
   },
   {
     "id": 5,
     "title": "QA Engineer",
     "company": "Quality Hub",
     "location": "Remote",
-    "type": "Contract",
+    "type": "Remote",
     "description": "Quality Hub ба QA Engineer ҷустуҷӯ мекунад.",
     "requirements": [
       "Git",
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-09T09:00:00.000Z"
+    "createdAt": "2026-12-09T09:00:00.000Z",
+    "logoUrl": "/companies/quality-hub.webp"
   },
   {
     "id": 6,
     "title": "Full Stack Developer",
     "company": "Orion Systems",
     "location": "Dushanbe",
-    "type": "Full-time",
+    "type": "Office",
     "description": "Orion Systems ба Full Stack Developer ҷустуҷӯ мекунад.",
     "requirements": [
       "Git",
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-10T09:00:00.000Z"
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "logoUrl": "/companies/orion-systems.webp"
   },
   {
     "id": 7,
     "title": "Frontend Intern",
     "company": "Start Academy",
     "location": "Dushanbe",
-    "type": "Internship",
+    "type": "Office",
     "description": "Start Academy ба Frontend Intern ҷустуҷӯ мекунад.",
     "requirements": [
       "Git",
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-11T09:00:00.000Z"
+    "createdAt": "2026-12-11T09:00:00.000Z",
+    "logoUrl": "/companies/start-academy.webp"
   },
   {
     "id": 8,
@@ -109,6 +116,7 @@
       "Кор дар даста",
       "Англисӣ (хондан)"
     ],
-    "createdAt": "2026-12-12T09:00:00.000Z"
+    "createdAt": "2026-12-12T09:00:00.000Z",
+    "logoUrl": "/companies/cloud-nine.webp"
   }
 ]

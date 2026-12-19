@@ -1,5 +1,6 @@
 // OWNER: SHARED — Як қисми саҳифаи меҳмон: сарлавҳа ва рӯйхати link-ҳо.
 
+import { useTranslations } from 'next-intl';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -14,22 +15,25 @@ interface PillSectionProps {
 }
 
 export default function PillSection({ title, text, links, allHref, onMore }: PillSectionProps) {
+  const t = useTranslations('Auth');
+  const linkText = useTranslations('Links');
+
   return (
-    <div className="mx-auto max-w-[1160px] px-4 grid gap-6 py-[40px] lg:grid-cols-[429px_565px] lg:gap-[72px] lg:py-[60px]">
+    <div className="mx-auto grid max-w-[1128px] gap-5 px-4 py-8 md:grid-cols-[2fr_3fr] md:gap-12 lg:py-12">
       <div>
-        <h2 className="text-2xl text-black/90 lg:text-[32px] lg:leading-[40px]">{title}</h2>
-        {text && <p className="mt-3 text-base text-black/90 lg:text-xl lg:leading-[30px]">{text}</p>}
+        <h2 className="text-xl font-semibold text-black/90">{title}</h2>
+        {text && <p className="mt-2 text-sm leading-6 text-black/60">{text}</p>}
       </div>
       <div>
-        <ul className="flex flex-wrap gap-x-2 gap-y-3">
-          {links.map((link) => (
-            <li key={link.label}>
+        <ul className="flex flex-wrap gap-2">
+          {links.map((el) => (
+            <li key={el.label}>
               <Button
                 asChild
                 variant="outline"
-                className="h-auto rounded-3xl border-black/75 bg-transparent px-[23px] py-[11px] text-left text-base leading-normal font-semibold whitespace-normal text-black/75! hover:bg-black/5"
+                className="h-auto min-h-10 rounded-full border-gray-300 px-4 py-2 text-left text-sm! font-semibold! whitespace-normal text-black/90! hover:bg-gray-50"
               >
-                <a href={link.href}>{link.label}</a>
+                <a href={el.href}>{linkText(el.label)}</a>
               </Button>
             </li>
           ))}
@@ -38,9 +42,9 @@ export default function PillSection({ title, text, links, allHref, onMore }: Pil
               <Button
                 asChild
                 variant="outline"
-                className="h-auto rounded-3xl border-[#0a66c2] bg-transparent px-[23px] py-[11px] text-left text-base leading-normal font-semibold whitespace-normal text-[#0a66c2]! hover:bg-blue-50"
+                className="h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50"
               >
-                <a href={allHref}>Показать все</a>
+                <a href={allHref}>{t('showAll')}</a>
               </Button>
             </li>
           )}
@@ -49,10 +53,10 @@ export default function PillSection({ title, text, links, allHref, onMore }: Pil
           <Button
             type="button"
             variant="outline"
-            className="mt-5 h-[36px] gap-1 rounded-3xl border-black/75 bg-transparent px-4 text-sm! font-semibold! text-black/75 hover:bg-black/5"
+            className="mt-3 h-10 rounded-full border-[#0a66c2] px-4 font-semibold! text-[#0a66c2]! hover:bg-blue-50"
             onClick={onMore}
           >
-            Показать еще
+            {t('showMore')}
             <ChevronDown className="size-[16px]" />
           </Button>
         )}

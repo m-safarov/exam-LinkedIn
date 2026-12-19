@@ -8,9 +8,14 @@ export interface Post {
   text: string
   imageUrl: string
   likes: number[]
+  commentsCount: number
   createdAt: string
   updatedAt: string
   author?: UserSummary | null
+  repostId?: number
+  repostsCount: number
+  reposted: boolean
+  bookmarked: boolean
 }
 
 export interface PostPayload {
