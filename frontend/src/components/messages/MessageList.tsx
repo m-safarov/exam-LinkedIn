@@ -45,18 +45,20 @@ export default function MessageList({ messages, peer, userId }: MessageListProps
         <p className="flex flex-1 items-center justify-center p-4 text-sm text-gray-500">{t("empty")}</p>
       )}
       {messages && messages.length > 0 && (
-        <ul className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain bg-[#fbf9fc] p-4 sm:p-6 dark:bg-[#252031]" aria-live="polite">
-          {messages.map((el) => (
-            <li
-              key={el.id}
-              className={el.senderId === user?.id
-                ? "max-w-[88%] shrink-0 self-end rounded-2xl rounded-br-[4px] bg-[#573a78] px-4 py-2 text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-white sm:max-w-[74%]"
-                : "max-w-[88%] shrink-0 self-start rounded-2xl rounded-bl-[4px] border border-[#e5dce8] bg-white dark:border-[#544760] px-4 py-2 text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90 sm:max-w-[74%]"}
-            >
-              {el.text}
-            </li>
-          ))}
-        </ul>
+        <div key={userId} className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto overscroll-contain bg-[#fbf9fc] dark:bg-[#252031]">
+          <ul className="flex grow shrink-0 flex-col gap-3 p-4 sm:p-6" aria-live="polite">
+            {messages.map((el) => (
+              <li
+                key={el.id}
+                className={el.senderId === user?.id
+                  ? "max-w-[88%] shrink-0 self-end rounded-2xl rounded-br-[4px] bg-[#573a78] px-4 py-2 text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-white sm:max-w-[74%]"
+                  : "max-w-[88%] shrink-0 self-start rounded-2xl rounded-bl-[4px] border border-[#e5dce8] bg-white dark:border-[#544760] px-4 py-2 text-sm leading-6 whitespace-pre-wrap wrap-anywhere text-black/90 sm:max-w-[74%]"}
+              >
+                {el.text}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       <div hidden={!messages} className="shrink-0 border-t-[1px] border-[#e5dce8] p-3 sm:p-4 dark:border-[#544760]">
         <MessageInput key={userId} userId={userId} />
