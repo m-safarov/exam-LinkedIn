@@ -3,7 +3,7 @@
 
 import { CheckCheck } from "lucide-react"
 import { useTranslations } from "next-intl"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -13,6 +13,7 @@ export default function NotificationBadge() {
   const t = useTranslations("Notifications")
   const [count, setCount] = useState(0)
   const pathname = usePathname()
+  const router = useRouter()
 
   useEffect(() => {
     let active = true
@@ -22,12 +23,15 @@ export default function NotificationBadge() {
     }
 
     load()
-    const timer = setInterval(load, 30000)
+    const timer = setInterval(async () => {
+      await load()
+      if (active && pathname === "/notifications") router.refresh()
+    }, 30000)
     return () => {
       active = false
       clearInterval(timer)
     }
-  }, [pathname])
+  }, [pathname, router])
 
   if (count === 0) return null
 
